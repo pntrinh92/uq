@@ -1,0 +1,20 @@
+{
+ "agree": 0.8202000260353088,
+ "top5_agree": 0.967199981212616,
+ "kl": 0.3646976053714752,
+ "rel_e1": 0.28872475028038025,
+ "acc": 0.765999972820282,
+ "tag": "ode8_main_ce",
+ "adapter_rank": 0,
+ "data": [
+  "train",
+  "train2",
+  "train3a",
+  "train3b",
+  "train3c"
+ ],
+ "init": "/ephemeral/trinhpn_uq/ckpt/ode8_full120k_flownet.pt",
+ "lam_kl": 0.1,
+ "params_M": 66.329856,
+ "ckpt": "/ephemeral/trinhpn_uq/ckpt/ode8_main_ce_step10000_flownet.pt"
+}

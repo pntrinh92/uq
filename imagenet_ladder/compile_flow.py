@@ -47,6 +47,9 @@ ROLL_BATCH = int(os.environ.get("COMPILE_ROLL_BATCH", "4"))
 ROLL_CKPT = os.environ.get("COMPILE_ROLL_CKPT", "0") == "1"
 # Extra checkpoints kept at these steps (full-data run: compare with the 318k-image arm at equal steps).
 SNAPSHOTS = {int(v) for v in os.environ.get("COMPILE_SNAPSHOTS", "").split(",") if v}
+# 12-10 night: rollouts at several Euler step counts, cycled by training step (e.g. "12,24"). The states are matched at
+# the block times (every n/12-th step) and the logits at t = 1, so that finer grids keep the 12-step map. Unset: 12 only.
+ROLL_MULTI = [int(v) for v in os.environ.get("COMPILE_ROLL_MULTI", "").split(",") if v]
 # `final` scores this checkpoint instead of <TAG>_flownet.pt when set (results go to compile_final_<TAG>_<suffix>.json).
 EVAL_CKPT = os.environ.get("COMPILE_EVAL_CKPT", "")
 
@@ -156,6 +159,288 @@ class FlowNet(nn.Module):
         return self.v_sigma[k][:, None] * self.raw(x, t) + self.v_mu[k][:, None]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Time-routed experts (2026-12-10). The ViT already is the Euler discretization (step 1/12) of
+# ds/dt = 12 f_{floor(12 t)}(s); a weight-shared field of depth d run at the ViT's FLOPs has the unique parameters of d
+# blocks to imitate 12 block functions that are nearly independent beyond 1-2 blocks (symmetry-invariant circuit cosines:
+# adjacent 0.26-0.40, >= 4 apart ~0). Here the field instead routes each time t to one of E experts (one ViT-sized block
+# each, adaLN time modulation), so every Euler step costs one block (12 steps = the ViT's FLOPs) while the parameters
+# scale with E. Contiguous block groups come from a DP on those cosines; each expert starts as the group's medoid block
+# (LayerNorm affine folded into qkv / fc1, modulation at scale 0, shift 0, gate 1), so E = 12 reproduces the ViT exactly.
+EXPERTS = int(os.environ.get("COMPILE_EXPERTS", "0"))
+EXPERT_INTERP = os.environ.get("COMPILE_EXPERT_INTERP", "0") == "1"   # InterpExpertFlowNet: continuous in t
+# 12-11: COMPILE_NO_ADA=1 removes the time modulation of InterpExpertFlowNet (no adaLN, no t_mlp: zero parameters
+# beyond the 12 ViT blocks; the field is the depth-interpolated ViT). COMPILE_DROPPATH=p: stochastic depth on the
+# attention and MLP branches during training (the noisy self-distillation control).
+NO_ADA = os.environ.get("COMPILE_NO_ADA") == "1"
+DROPPATH = float(os.environ.get("COMPILE_DROPPATH", "0"))
+NO_FM = os.environ.get("COMPILE_NO_FM") == "1"   # train(): rollout terms only (the noisy self-distillation control)
+# 12-11: training seed (0 = the original runs: torch default seed, data rng 1000 + start); other values reseed torch
+# (t-MLP init, flow-matching u) and the data sampling
+SEED = int(os.environ.get("COMPILE_SEED", "0"))
+
+
+class ExpertBlock(nn.Module):
+    """Pre-LN ViT block with adaLN time modulation; exactly a given ViT block at initialization (load_vit_block)."""
+
+    def __init__(self, d=768, heads=12, mlp_ratio=4):
+        super().__init__()
+        self.heads = heads
+        self.norm1 = nn.LayerNorm(d, elementwise_affine=False, eps=1e-6)
+        self.qkv = nn.Linear(d, 3 * d)
+        self.proj = nn.Linear(d, d)
+        self.norm2 = nn.LayerNorm(d, elementwise_affine=False, eps=1e-6)
+        self.fc1 = nn.Linear(d, mlp_ratio * d)
+        self.fc2 = nn.Linear(mlp_ratio * d, d)
+        self.ada = nn.Linear(d, 6 * d)   # shift1, scale1, gate1, shift2, scale2, gate2
+        nn.init.zeros_(self.ada.weight)
+        with torch.no_grad():
+            self.ada.bias.zero_()
+            self.ada.bias[2 * d:3 * d] = 1.0
+            self.ada.bias[5 * d:] = 1.0
+
+    def forward(self, x, c):
+        sh1, sc1, g1, sh2, sc2, g2 = self.ada(F.silu(c))[:, None].chunk(6, dim=-1)
+        h = self.norm1(x) * (1 + sc1) + sh1
+        B, N, D = h.shape
+        q, k, v = self.qkv(h).view(B, N, 3, self.heads, D // self.heads).permute(2, 0, 3, 1, 4)
+        a = F.scaled_dot_product_attention(q, k, v).transpose(1, 2).reshape(B, N, D)
+        x = x + g1 * self.proj(a)
+        h = self.norm2(x) * (1 + sc2) + sh2
+        return x + g2 * self.fc2(F.gelu(self.fc1(h)))
+
+    @torch.no_grad()
+    def load_vit_block(self, blk):
+        """Copy a timm ViT block, folding LayerNorm gain/bias into the following linear layer:
+        W (g * n + b) + c = (W diag(g)) n + (W b + c)."""
+        for lin, src, ln in ((self.qkv, blk.attn.qkv, blk.norm1), (self.fc1, blk.mlp.fc1, blk.norm2)):
+            lin.weight.copy_(src.weight * ln.weight[None])
+            lin.bias.copy_(src.bias + src.weight @ ln.bias)
+        self.proj.load_state_dict(blk.attn.proj.state_dict())
+        self.fc2.load_state_dict(blk.mlp.fc2.state_dict())
+
+
+class TimeExpertFlowNet(nn.Module):
+    """F(x, t) = 12 (Expert_e(x, t) - x) with e = group_of_block[k], k = floor(12 t): one Euler step of size 1/12 at
+    t = k/12 is exactly the expert's block map. raw / v_mu / v_sigma as FlowNet, so compile_director's losses apply."""
+
+    def __init__(self, n_experts, d=768, heads=12):
+        super().__init__()
+        self.t_mlp = nn.Sequential(nn.Linear(256, d), nn.SiLU(), nn.Linear(d, d))
+        self.experts = nn.ModuleList([ExpertBlock(d, heads) for _ in range(n_experts)])
+        self.register_buffer("group_of_block", torch.zeros(N_BLOCKS, dtype=torch.long))
+        self.register_buffer("v_mu", torch.zeros(N_BLOCKS, d))
+        self.register_buffer("v_sigma", torch.ones(N_BLOCKS, d))
+
+    def block_index(self, t):
+        # + 1e-4: float32 k/12 * 12 can land just below k (e.g. 7/12), which would pick the previous block's expert
+        return (t * N_BLOCKS + 1e-4).floor().long().clamp(0, N_BLOCKS - 1)
+
+    def forward(self, x, t):
+        c = self.t_mlp(timestep_embedding(t))
+        e = self.group_of_block[self.block_index(t)]
+        if bool((e == e[0]).all()):   # rollouts: one expert for the whole batch
+            y = self.experts[int(e[0])](x, c)
+        else:                        # flow matching: samples at different t, one call per expert present
+            y = torch.empty_like(x)
+            for ee in e.unique().tolist():
+                m = e == ee
+                y[m] = self.experts[ee](x[m], c[m]).to(y.dtype)
+        return N_BLOCKS * (y - x)
+
+    def raw(self, x, t):
+        k = self.block_index(t)
+        return (self.forward(x, t) - self.v_mu[k][:, None]) / self.v_sigma[k][:, None]
+
+    @torch.no_grad()
+    def init_from_vit(self, vit, groups):
+        """groups: [(first_block, last_block, source_block), ...], contiguous and in order, covering blocks 0..11."""
+        assert len(groups) == len(self.experts) and groups[0][0] == 0 and groups[-1][1] == N_BLOCKS - 1
+        for e, (a, b, src) in enumerate(groups):
+            self.experts[e].load_vit_block(vit.blocks[src])
+            self.group_of_block[a:b + 1] = e
+
+
+@torch.no_grad()
+def block_similarity(vit):
+    """12 x 12 mean cosine similarity of the blocks' symmetry-invariant circuits (LayerNorm gains folded in):
+    W_O W_V (OV), W_Q^T W_K (QK), fc2 fc1 (linear part of the MLP). Invariant to head / hidden-unit permutations and
+    per-head rotations, unlike raw weights (adjacent raw blocks differ by ~sqrt(2) |W|, as if unrelated)."""
+    d = vit.blocks[0].attn.proj.weight.shape[0]
+    mats = {"ov": [], "qk": [], "mlp": []}
+    for blk in vit.blocks:
+        qkv = blk.attn.qkv.weight.float() * blk.norm1.weight.float()[None]
+        wq, wk, wv = qkv[:d], qkv[d:2 * d], qkv[2 * d:]
+        mats["ov"].append(blk.attn.proj.weight.float() @ wv)
+        mats["qk"].append(wq.T @ wk)
+        mats["mlp"].append(blk.mlp.fc2.weight.float() @ (blk.mlp.fc1.weight.float() * blk.norm2.weight.float()[None]))
+    S = 0
+    for v in mats.values():
+        A = torch.stack(v).flatten(1)
+        A = A / A.norm(dim=1, keepdim=True)
+        S = S + A @ A.T
+    return (S / len(mats)).cpu()
+
+
+def expert_groups(S, n_experts):
+    """Partition blocks 0..n-1 into n_experts contiguous segments maximizing sum_seg sum_{k in seg} S[k, medoid(seg)]
+    (dynamic programming); the medoid (most central block of the segment) initializes the segment's expert."""
+    n = S.shape[0]
+
+    def seg(a, b):
+        idx = list(range(a, b + 1))
+        scores = [sum(float(S[k, m]) for k in idx) for m in idx]
+        j = int(np.argmax(scores))
+        return scores[j], idx[j]
+
+    best = {(0, 0): (0.0, [])}   # (blocks covered, segments used) -> (score, groups)
+    for used in range(1, n_experts + 1):
+        for end in range(used, n + 1):
+            cands = []
+            for start in range(used - 1, end):
+                if (start, used - 1) in best:
+                    sc, src = seg(start, end - 1)
+                    prev = best[(start, used - 1)]
+                    cands.append((prev[0] + sc, prev[1] + [(start, end - 1, src)]))
+            if cands:
+                best[(end, used)] = max(cands, key=lambda c: c[0])
+    return best[(n, n_experts)][1]
+
+
+class InterpExpertFlowNet(nn.Module):
+    """Time-routed experts with weights interpolated in t (2026-12-10), so F is continuous (Lipschitz) in t.
+
+    Expert e sits at knot tau_e = (its init block) / 12; between consecutive knots the block's parameters are the
+    linear interpolation of the two experts' (hat functions phi_e(t), constant before the first / after the last knot):
+    F(x, t) = 12 (Block[W(t)](x, t) - x), W(t) = sum_e phi_e(t) W_e. A rollout step (one t for the whole batch) mixes
+    the weights once and runs one block, so the FLOPs stay one block per Euler step. With knots at every block
+    (E = 12) the field is the ViT at initialization; the hard-routed TimeExpertFlowNet is the same field with
+    piecewise-constant phi."""
+
+    def __init__(self, n_experts, d=768, heads=12, mlp_ratio=4):
+        super().__init__()
+        self.heads, E, h = heads, n_experts, mlp_ratio * d
+        self.t_mlp = nn.Sequential(nn.Linear(256, d), nn.SiLU(), nn.Linear(d, d))
+        shapes = {"qkv": (3 * d, d), "proj": (d, d), "fc1": (h, d), "fc2": (d, h), "ada": (6 * d, d)}
+        self.w = nn.ParameterDict({k: nn.Parameter(torch.zeros(E, *v)) for k, v in shapes.items()})
+        self.b = nn.ParameterDict({k: nn.Parameter(torch.zeros(E, v[0])) for k, v in shapes.items()})
+        with torch.no_grad():
+            self.b["ada"][:, 2 * d:3 * d] = 1.0   # gate1
+            self.b["ada"][:, 5 * d:] = 1.0        # gate2
+        self.norm = nn.LayerNorm(d, elementwise_affine=False, eps=1e-6)
+        self.register_buffer("knots", torch.arange(E, dtype=torch.float32))   # in units of 12 t
+        self.register_buffer("group_of_block", torch.zeros(N_BLOCKS, dtype=torch.long))   # init groups (record only)
+        self.register_buffer("v_mu", torch.zeros(N_BLOCKS, d))
+        self.register_buffer("v_sigma", torch.ones(N_BLOCKS, d))
+        if NO_ADA:
+            for prm in [self.w["ada"], self.b["ada"], *self.t_mlp.parameters()]:
+                prm.requires_grad_(False)
+
+    def block_index(self, t):
+        return (t * N_BLOCKS + 1e-4).floor().long().clamp(0, N_BLOCKS - 1)
+
+    def phi(self, t):
+        """(B, E) hat-function weights at times t."""
+        K, E = self.knots, self.knots.numel()
+        out = torch.zeros(t.shape[0], E, device=t.device)
+        if E == 1:
+            return out + 1
+        s = (t.float() * N_BLOCKS).clamp(float(K[0]), float(K[-1]))
+        j = (torch.searchsorted(K, s.contiguous(), right=True) - 1).clamp(0, E - 2)
+        lam = (s - K[j]) / (K[j + 1] - K[j])
+        out.scatter_(1, j[:, None], (1 - lam)[:, None])
+        out.scatter_add_(1, (j + 1)[:, None], lam[:, None])
+        return out
+
+    def lin(self, name, h, w, groups):
+        """Linear layer with interpolated weights. groups None (all samples share t): one mixed matrix, summed over all
+        experts (zero weights included: no host sync); else [(e, idx_e)]: a per-sample blend of the outputs of the experts
+        in use, each run on its own samples only (linear in the weights, so identical)."""
+        W, b = self.w[name], self.b[name]
+        if groups is None:
+            return F.linear(h, torch.einsum("e,eoi->oi", w[0], W), w[0] @ b)
+        shape = (-1,) + (1,) * (h.dim() - 1)
+        out = None
+        for e, idx in groups:
+            ye = w[idx, e].reshape(shape) * F.linear(h[idx], W[e], b[e])
+            out = (ye.new_zeros((h.shape[0],) + ye.shape[1:]) if out is None else out).index_add(0, idx, ye)
+        return out
+
+    def forward(self, x, t):
+        c = None if NO_ADA else self.t_mlp(timestep_embedding(t))
+        w = self.phi(t)
+        groups = None   # one host sync per call; the per-sample expert indices once per call, not per layer
+        if not bool((t == t[0]).all()):
+            groups = [(e, (w[:, e] > 0).nonzero().flatten()) for e in (w.sum(0) > 0).nonzero().flatten().tolist()]
+        if NO_ADA:   # the ada parameters stay at their identity init (frozen), so this is the same function
+            sh1 = sc1 = sh2 = sc2 = 0.0
+            g1 = g2 = 1.0
+        else:
+            sh1, sc1, g1, sh2, sc2, g2 = self.lin("ada", F.silu(c), w, groups)[:, None].chunk(6, dim=-1)
+        h = self.norm(x) * (1 + sc1) + sh1
+        B, N, D = h.shape
+        keep1 = keep2 = 1.0
+        if self.training and DROPPATH > 0:
+            keep1 = (torch.rand(B, 1, 1, device=x.device) >= DROPPATH).to(x.dtype) / (1 - DROPPATH)
+            keep2 = (torch.rand(B, 1, 1, device=x.device) >= DROPPATH).to(x.dtype) / (1 - DROPPATH)
+        q, k, v = self.lin("qkv", h, w, groups).view(B, N, 3, self.heads, D // self.heads).permute(2, 0, 3, 1, 4)
+        a = F.scaled_dot_product_attention(q, k, v).transpose(1, 2).reshape(B, N, D)
+        y = x + keep1 * g1 * self.lin("proj", a, w, groups)
+        h = self.norm(y) * (1 + sc2) + sh2
+        y = y + keep2 * g2 * self.lin("fc2", F.gelu(self.lin("fc1", h, w, groups)), w, groups)
+        return N_BLOCKS * (y - x)
+
+    def raw(self, x, t):
+        k = self.block_index(t)
+        return (self.forward(x, t) - self.v_mu[k][:, None]) / self.v_sigma[k][:, None]
+
+    @torch.no_grad()
+    def init_from_vit(self, vit, groups):
+        """groups as TimeExpertFlowNet; expert e = block src_e (LayerNorm folded), knot at src_e."""
+        assert len(groups) == self.knots.numel()
+        for e, (a, b_, src) in enumerate(groups):
+            blk = vit.blocks[src]
+            for name, lin, ln in (("qkv", blk.attn.qkv, blk.norm1), ("fc1", blk.mlp.fc1, blk.norm2)):
+                self.w[name][e] = lin.weight * ln.weight[None]
+                self.b[name][e] = lin.bias + lin.weight @ ln.bias
+            for name, lin in (("proj", blk.attn.proj), ("fc2", blk.mlp.fc2)):
+                self.w[name][e] = lin.weight
+                self.b[name][e] = lin.bias
+            self.knots[e] = float(src)
+            self.group_of_block[a:b_ + 1] = e
+
+
+def net_from_state(sd):
+    """An empty field of the right class and size for a saved state dict."""
+    if "knots" in sd:
+        return InterpExpertFlowNet(sd["knots"].numel())
+    if "group_of_block" in sd:
+        return TimeExpertFlowNet(1 + int(sd["group_of_block"].max()))
+    return FlowNet()
+
+
+def new_net(vit, device):
+    """The field to train: TimeExpertFlowNet(EXPERTS) when COMPILE_EXPERTS is set, else FlowNet; ViT-initialized."""
+    if EXPERTS:
+        assert K0 == 0, "time-routed experts compile all 12 blocks (COMPILE_FROM=0)"
+        groups = expert_groups(block_similarity(vit), EXPERTS)
+        net = (InterpExpertFlowNet if EXPERT_INTERP else TimeExpertFlowNet)(EXPERTS).to(device)
+        net.init_from_vit(vit, groups)
+        print(f"[{TAG}] {EXPERTS} time-routed experts{' (weights interpolated in t)' if EXPERT_INTERP else ''}, groups (first, last, init block; 0-indexed): {groups}", flush=True)
+        return net
+    net = FlowNet().to(device)
+    net.init_from_vit(vit)
+    return net
+
+
+def load_net(path, device):
+    """A trained field from its state dict (expert checkpoints carry group_of_block)."""
+    sd = torch.load(path, map_location=device)
+    net = net_from_state(sd).to(device)
+    net.load_state_dict(sd)
+    return net
+
+
 @torch.no_grad()
 def velocity_stats(vit, x0_all, device, n=2000, bs=50):
     """Per-block, per-channel mean and std of 12 (s_{k+1} - s_k) over images and tokens."""
@@ -191,6 +476,22 @@ def euler_rollout(net, x0, n_steps=None, keep_states=False, ckpt=False):
     for k in range(n_steps):
         t = torch.full((x.shape[0],), t_start + k * dt, device=x.device)
         x = x + dt * (checkpoint(net, x, t, use_reentrant=False) if ckpt else net(x, t))
+        if keep_states:
+            states.append(x)
+    return x, states
+
+
+def midpoint_rollout(net, x0, n_steps=None, keep_states=False, ckpt=False):
+    """As euler_rollout, with the midpoint rule of the Latent Flow Transformer (arXiv 2505.14513, Eq. 5):
+    x_{t+d} = x_t + d * F(x_t + d/2 * F(x_t, t), t + d/2). Two field evaluations per step."""
+    n_steps = n_steps or N_BLOCKS - K0
+    x, states = x0, []
+    t_start = K0 / N_BLOCKS
+    dt = (1.0 - t_start) / n_steps
+    f = (lambda x_, t_: checkpoint(net, x_, t_, use_reentrant=False)) if ckpt else net
+    for k in range(n_steps):
+        t = torch.full((x.shape[0],), t_start + k * dt, device=x.device)
+        x = x + dt * f(x + 0.5 * dt * f(x, t), t + 0.5 * dt)
         if keep_states:
             states.append(x)
     return x, states
@@ -236,9 +537,10 @@ def train(steps=10_000, batch=32, roll_batch=ROLL_BATCH, lr=LR, lam_kl=LAM_KL, l
     """Flow matching (Eq. 7) from step 0; rollout terms (state and KL to the FM, plus label CE when lam_ce > 0)
     from rollout_start."""
     device = pick_gpu(int(os.environ.get("COMPILE_MIN_FREE_MB", "3000")))
+    if SEED:
+        torch.manual_seed(SEED)
     vit = load_models(device)
-    net = FlowNet().to(device)
-    net.init_from_vit(vit)
+    net = new_net(vit, device)
     x0_all = X0Pool(DATA_SETS)
     n = len(x0_all)
     # Labels aligned with the pooled x0 caches (same set order and row order as X0Pool).
@@ -246,7 +548,8 @@ def train(steps=10_000, batch=32, roll_batch=ROLL_BATCH, lr=LR, lam_kl=LAM_KL, l
     assert y_all is None or len(y_all) == n, (len(y_all), n)
     print(f"[{TAG}] data {DATA_SETS} = {n} images, adapter rank {ADAPTER_RANK}, init {INIT or 'ViT block 6'}, "
           f"steps {steps}, lr {lr}, lam_kl {lam_kl}, lam_ce {lam_ce}, roll_batch {roll_batch}, "
-          f"roll_ckpt {ROLL_CKPT}", flush=True)
+          f"roll_ckpt {ROLL_CKPT}" + (f", rollout step counts {ROLL_MULTI}" if ROLL_MULTI else ""), flush=True)
+    assert all(m % (N_BLOCKS - K0) == 0 for m in ROLL_MULTI), ROLL_MULTI
     mu, sigma, state_sigma = velocity_stats(vit, x0_all, device)
     net.v_mu.copy_(mu)
     net.v_sigma.copy_(sigma)
@@ -269,11 +572,16 @@ def train(steps=10_000, batch=32, roll_batch=ROLL_BATCH, lr=LR, lam_kl=LAM_KL, l
         sched.load_state_dict(st0["sched"])
         start, log = st0["step"] + 1, st0["log"]
         print(f"resumed at step {start}", flush=True)
-    rng = np.random.default_rng(1000 + start)
+    rng = np.random.default_rng(1000 + start) if not SEED else np.random.default_rng([SEED, 1000 + start])
+    if SEED:
+        torch.manual_seed(SEED * 100_003 + start)   # resumed runs: fresh but reproducible stream
     t0 = time.time()
     for step in range(start, steps + 1):
         idx = np.sort(rng.choice(n, batch + roll_batch, replace=False))
         x0 = torch.from_numpy(x0_all[idx]).to(device)
+        if EXPERTS:   # (12-10) the rollout images were always the largest pool indices (idx sorted); shuffle the split
+            perm = rng.permutation(len(idx))
+            idx, x0 = idx[perm], x0[torch.from_numpy(perm).to(device)]
         y_roll = torch.from_numpy(y_all[idx][batch:]).to(device) if y_all is not None else None
         with torch.autocast("cuda", dtype=torch.bfloat16):
             s = teacher_states(vit, x0)
@@ -288,10 +596,14 @@ def train(steps=10_000, batch=32, roll_batch=ROLL_BATCH, lr=LR, lam_kl=LAM_KL, l
             v = N_BLOCKS * (sk1 - sk)
             # Regression in normalized units: (v - mu_k) / sigma_k, so every block and channel counts.
             target = (v - net.v_mu[kappa][:, None]) / net.v_sigma[kappa][:, None]
-            fm_loss = ((net.raw(xt, (kappa + u) / N_BLOCKS).float() - target) ** 2).mean()
+            fm_loss = (torch.zeros((), device=device) if NO_FM
+                       else ((net.raw(xt, (kappa + u) / N_BLOCKS).float() - target) ** 2).mean())
             # Rollout term (lambda of Eq. 7): match block states (per-channel normalized) and FM logits
             # along the integrated ODE path; switched on after the flow-matching warm-up.
-            xr, states = euler_rollout(net, s[K0][batch:].float(), keep_states=True, ckpt=ROLL_CKPT)
+            n_roll = ROLL_MULTI[step % len(ROLL_MULTI)] if ROLL_MULTI else N_BLOCKS - K0
+            xr, states = euler_rollout(net, s[K0][batch:].float(), n_roll, keep_states=True, ckpt=ROLL_CKPT)
+            r = n_roll // (N_BLOCKS - K0)
+            states = states[r - 1::r]   # the states at the block times
             _, lg_s = readout(vit, xr)
             _, lg_t = readout(vit, s[-1][batch:])
             kl = F.kl_div(F.log_softmax(lg_s.float(), -1), F.log_softmax(lg_t.float(), -1), log_target=True,
@@ -326,14 +638,17 @@ def train(steps=10_000, batch=32, roll_batch=ROLL_BATCH, lr=LR, lam_kl=LAM_KL, l
 
 
 @torch.no_grad()
-def fidelity(net, vit, x0, device, n_steps=None, labels=None):
-    """Top-1 and top-5 agreement with the FM, KL(p_FM || q), relative final-state error, accuracy."""
+def fidelity(net, vit, x0, device, n_steps=None, labels=None, rollout=None):
+    """Top-1 and top-5 agreement with the FM, KL(p_FM || q), relative final-state error, accuracy.
+    rollout: the integrator (default euler_rollout; midpoint_rollout for the LFT variants)."""
     agree, top5, kl, rel, correct = [], [], [], [], []
+    was_training = net.training
+    net.eval()   # 12-11: no drop-path (COMPILE_DROPPATH) in the fidelity probe
     for i, xb in enumerate(x0.split(100)):
         xb = xb.to(device)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             s = teacher_states(vit, xb)
-            xr, _ = euler_rollout(net, s[K0].float(), n_steps)
+            xr, _ = (rollout or euler_rollout)(net, s[K0].float(), n_steps)
             _, lg_s = readout(vit, xr)
             _, lg_t = readout(vit, s[-1])
         lq, lp = F.log_softmax(lg_s.float(), -1), F.log_softmax(lg_t.float(), -1)
@@ -348,6 +663,7 @@ def fidelity(net, vit, x0, device, n_steps=None, labels=None):
            "kl": torch.cat(kl).mean().item(), "rel_e1": torch.cat(rel).mean().item()}
     if labels is not None:
         out["acc"] = torch.cat(correct).mean().item()
+    net.train(was_training)
     return out
 
 
@@ -356,8 +672,7 @@ def final_eval(n=10_000):
     """Fidelity of the trained field on the first n test images (Euler step per compiled block)."""
     device = pick_gpu()
     vit = load_models(device)
-    net = FlowNet().to(device)
-    net.load_state_dict(torch.load(EVAL_CKPT or f"{CKPT}/{TAG}_flownet.pt", map_location=device))
+    net = load_net(EVAL_CKPT or f"{CKPT}/{TAG}_flownet.pt", device)
     net.eval()
     idx = np.sort(val_split()["test"][:n])
     x0 = torch.from_numpy(np.asarray(get_npy("val_x0")[idx], dtype=np.float32))
@@ -380,8 +695,7 @@ def rollout(sets):
     """
     device = pick_gpu()
     vit = load_models(device)
-    net = FlowNet().to(device)
-    net.load_state_dict(torch.load(f"{CKPT}/{TAG}_flownet.pt", map_location=device))
+    net = load_net(f"{CKPT}/{TAG}_flownet.pt", device)
     net.eval()
     for name in sets:
         x0 = get_npy(f"{name}_x0")
@@ -413,13 +727,14 @@ def step_sweep():
     """Fidelity of the compiled ODE as a function of the number of Euler steps (the epsilon knob)."""
     device = pick_gpu()
     vit = load_models(device)
-    net = FlowNet().to(device)
-    net.load_state_dict(torch.load(f"{CKPT}/{TAG}_flownet.pt", map_location=device))
+    net = load_net(f"{CKPT}/{TAG}_flownet.pt", device)
     net.eval()
     idx = np.sort(val_split()["test"][:5000])
     x0 = torch.from_numpy(np.asarray(get_npy("val_x0")[idx], dtype=np.float32))
     r = N_BLOCKS - K0
     steps_list = sorted({max(1, r // 4), max(1, r // 2), r, 2 * r, 4 * r})
+    if os.environ.get("COMPILE_SWEEP_STEPS"):
+        steps_list = [int(v) for v in os.environ["COMPILE_SWEEP_STEPS"].split(",")]
     out = {n: fidelity(net, vit, x0, device, n) for n in steps_list}
     save_json(out, f"compile_step_sweep_{TAG}.json")
     print(out)

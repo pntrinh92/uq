@@ -1,0 +1,16 @@
+{
+ "agree": 0.9860000014305115,
+ "top5_agree": 0.9998999834060669,
+ "kl": 0.03449919447302818,
+ "rel_e1": 0.3684331476688385,
+ "acc": 0.9825000166893005,
+ "tag": "ode_dset_ourloss",
+ "adapter_rank": 0,
+ "data": [
+  "train"
+ ],
+ "init": "",
+ "lam_kl": 0.1,
+ "params_M": 66.329856,
+ "ckpt": "/ephemeral/trinhpn_uq/cifar10/ckpt/ode_dset_ourloss_last_flownet.pt"
+}

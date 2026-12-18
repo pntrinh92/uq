@@ -15,6 +15,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 import numpy as np
 import torch
@@ -45,7 +46,7 @@ NLP_SEED = int(os.environ.get("NLP_SEED", "0"))
 REGEN_LAYERS = [1, 3, 5, 7, 9, "z"]          # ViT-B/16: CLS after blocks 2, 4, 6, 8, 10, then z
 if LADDER == "imagenet":
     FEAT = f"{WORK}/features"
-    CKPT = f"{WORK}/ckpt"
+    CKPT = os.environ.get("UQ_CKPT_DIR") or f"{WORK}/ckpt"   # 12-11: /ephemeral is full; new runs write to /data
     RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
     NUM_CLASSES = 1000
     CORRUPTIONS = ["gaussian_noise", "gaussian_blur", "contrast", "jpeg"]
@@ -76,7 +77,11 @@ else:
 
 
 # GPUs our jobs must never use; override with GPU_EXCLUDE="3,5" (or GPU_EXCLUDE="" for none).
-EXCLUDED_GPUS = {int(g) for g in os.environ.get("GPU_EXCLUDE", "3").replace(" ", "").split(",") if g}
+EXCLUDED_GPUS = {int(g) for g in os.environ.get("GPU_EXCLUDE", "0,1,3,4,5,6,7").replace(" ", "").split(",") if g}
+# 2026-12-04 (user): run on GPUs 1 and 7, keep the other cards for the lab. pick_gpu uses only these unless
+# GPU_FALLBACK=1; jobs wait (runner retries on "no GPU with") when both are full.
+# 2026-12-12 (user): the lab registration is now GPU 2 only, 35 GiB in total (12-10: 65 GiB on GPUs 2 and 5)
+PREFERRED_GPUS = [int(g) for g in os.environ.get("GPU_PREFER", "2").replace(" ", "").split(",") if g]
 
 
 def pick_gpu(min_free_mb=3000):
@@ -92,25 +97,32 @@ def pick_gpu(min_free_mb=3000):
     os.makedirs(claims_dir, exist_ok=True)
     with open(f"{claims_dir}/.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        claimed = set()
+        claimed, pending = set(), {}
         for f in os.listdir(claims_dir):
             if f.startswith("."):
                 continue
             pid = int(f)
             if pid != os.getpid() and os.path.exists(f"/proc/{pid}"):
-                claimed.add(int(open(f"{claims_dir}/{f}").read()))
+                parts = open(f"{claims_dir}/{f}").read().split()      # "gpu [reserved_mb claim_time]"
+                claimed.add(int(parts[0]))
+                if len(parts) == 3 and time.time() - float(parts[2]) < 300:   # still starting: not yet allocated
+                    pending[int(parts[0])] = pending.get(int(parts[0]), 0) + int(parts[1])
             elif pid != os.getpid():
                 os.remove(f"{claims_dir}/{f}")
         out = subprocess.run(["nvidia-smi", "--query-gpu=index,memory.free", "--format=csv,noheader,nounits"],
                              capture_output=True, text=True).stdout.strip().splitlines()
-        skip = set() if os.environ.get("GPU_ALLOW_SHARED") == "1" else set(claimed)
-        skip |= EXCLUDED_GPUS  # never ours to use (2026-11-26: GPU 3 is off-limits)
-        free = sorted(((int(f), int(i)) for i, f in (l.split(",") for l in out) if int(i) not in skip),
-                      reverse=True)
+        avail = {int(i): int(f) - pending.get(int(i), 0) for i, f in (l.split(",") for l in out)}
+        # preferred cards: shared by our jobs, free memory (minus claims still starting up) is the check
+        free = sorted(((avail[g], g) for g in PREFERRED_GPUS if g in avail and g not in EXCLUDED_GPUS), reverse=True)
+        if (not free or free[0][0] < min_free_mb) and os.environ.get("GPU_FALLBACK") == "1":
+            skip = set() if os.environ.get("GPU_ALLOW_SHARED") == "1" else set(claimed)
+            skip |= EXCLUDED_GPUS  # never ours to use (2026-11-26: GPU 3 is off-limits)
+            free = sorted(((m, i) for i, m in avail.items() if i not in skip), reverse=True)
         if not free or free[0][0] < min_free_mb:
-            raise RuntimeError(f"no GPU with {min_free_mb} MB free (excluding our claims {claimed} and {sorted(EXCLUDED_GPUS)}): {free}")
+            raise RuntimeError(f"no GPU with {min_free_mb} MB free (preferred {PREFERRED_GPUS}, excluded "
+                               f"{sorted(EXCLUDED_GPUS)}, our claims {claimed}): {free}")
         with open(f"{claims_dir}/{os.getpid()}", "w") as f:
-            f.write(str(free[0][1]))
+            f.write(f"{free[0][1]} {min_free_mb} {time.time()}")
     os.environ["CUDA_VISIBLE_DEVICES"] = str(free[0][1])
     print(f"using GPU {free[0][1]} ({free[0][0]} MB free)", flush=True)
     return torch.device("cuda")

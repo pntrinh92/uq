@@ -1,0 +1,20 @@
+{
+ "agree": 0.9544000029563904,
+ "top5_agree": 0.9983999729156494,
+ "kl": 0.030428573489189148,
+ "rel_e1": 0.20583027601242065,
+ "acc": 0.8162000179290771,
+ "tag": "ode_exp12i",
+ "adapter_rank": 0,
+ "data": [
+  "train",
+  "train2",
+  "train3a",
+  "train3b",
+  "train3c"
+ ],
+ "init": "",
+ "lam_kl": 0.1,
+ "params_M": 128.328192,
+ "ckpt": "/ephemeral/trinhpn_uq/ckpt/ode_exp12i_flownet.pt"
+}

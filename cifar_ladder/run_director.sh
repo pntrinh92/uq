@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # All-12-block compile of ViT-B/16 on CIFAR under DIRECTOR's training setting (2026-11-26); see compile_director.py.
-#   bash run_director.sh <director|ours> <cifar10|cifar100> [...]    # run inside tmux "pnt"
+#   bash run_director.sh <director|ours|ours_ce> <cifar10|cifar100> [...]    # run inside tmux "pnt"
 # Tags: ode_dset_dirloss (DIRECTOR's loss: 0.8 mean matching + 0.2 label CE) and ode_dset_ourloss (our label-free
-# objective), same budget, data, augmentation, optimizer, schedule and best-held-out-accuracy selection.
+# objective) and ode_dset_ource (ours + 0.3 label CE on the rollout logits, 2026-11-27), same budget, data, augmentation, optimizer, schedule and best-held-out-accuracy selection.
 # Per dataset: train -> compile_flow.py final (10k test: agreement, top-5, KL, acc) -> sweep -> rollout -> ladder_eval.
 # Prints DSET_<loss>_<ladder>_DONE / _FAILED per dataset.
 set -uo pipefail
@@ -12,7 +12,8 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True COMPILE_FROM=0 COMPILE_D
 export COMPILE_DATA=train COMPILE_INIT="" COMPILE_LAM_KL=0.1 COMPILE_ROLLOUT_START=1000
 LOSS=${1:?usage: run_director.sh director|ours cifar10|cifar100 ...}; shift
 export DIR_LOSS=$LOSS
-TAG=ode_dset_$([ "$LOSS" = "director" ] && echo dirloss || echo ourloss)
+case $LOSS in director) TAG=ode_dset_dirloss ;; ours) TAG=ode_dset_ourloss ;; ours_ce) TAG=ode_dset_ource ;;
+  *) echo "unknown loss $LOSS"; exit 1 ;; esac
 export COMPILE_TAG=$TAG
 
 retry_gpu() {   # retry_gpu <log name> <command...>   (as run_cifar.sh; resumes from the state file after OOM)

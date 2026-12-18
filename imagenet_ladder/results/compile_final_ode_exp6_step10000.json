@@ -1,0 +1,20 @@
+{
+ "agree": 0.7742000222206116,
+ "top5_agree": 0.9373000264167786,
+ "kl": 0.5498678088188171,
+ "rel_e1": 0.5711341500282288,
+ "acc": 0.7236999869346619,
+ "tag": "ode_exp6",
+ "adapter_rank": 0,
+ "data": [
+  "train",
+  "train2",
+  "train3a",
+  "train3b",
+  "train3c"
+ ],
+ "init": "",
+ "lam_kl": 0.1,
+ "params_M": 64.55808,
+ "ckpt": "/ephemeral/trinhpn_uq/ckpt/ode_exp6_step10000_flownet.pt"
+}
