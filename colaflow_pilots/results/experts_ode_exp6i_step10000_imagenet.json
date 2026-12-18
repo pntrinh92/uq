@@ -1,0 +1,34 @@
+{
+ "ladder": "imagenet",
+ "n_test": 40000,
+ "steps": [
+  12,
+  24
+ ],
+ "integrator": "euler",
+ "depth": 1,
+ "teacher": {
+  "acc": 0.81665,
+  "nll": 0.6945017521190493,
+  "ece": 0.04011653599723329
+ },
+ "ode_exp6i_step10000": {
+  "ckpt": "/ephemeral/trinhpn_uq/ckpt/ode_exp6i_step10000_flownet.pt",
+  "steps": {
+   "12": {
+    "acc": 0.70785,
+    "nll": 1.1651074112079187,
+    "ece": 0.04012118269946606,
+    "agree": 0.756775,
+    "flops_vs_vit": 1.0
+   },
+   "24": {
+    "acc": 0.660475,
+    "nll": 1.4275353933222061,
+    "ece": 0.07033676917024284,
+    "agree": 0.70135,
+    "flops_vs_vit": 2.0
+   }
+  }
+ }
+}

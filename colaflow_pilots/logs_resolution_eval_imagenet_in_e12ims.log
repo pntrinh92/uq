@@ -1,0 +1,17 @@
+using GPU 5 (28238 MB free)
+[06:10:09] /ephemeral/trinhpn_uq/ckpt/ode_exp12i_ms_flownet.pt: knots [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0], N = [12, 24]
+[06:10:58] calB: 5000 images, N = [12, 24], 49 s
+[06:12:35] test: 10000 images, N = [12, 24], 97 s
+[06:14:59] shift: 20000 images, N = [12, 24], 143 s
+[06:15:14] imagenet_o: 2000 images, N = [12, 24], 15 s
+[06:15:57] dtd: 5640 images, N = [12, 24], 44 s
+[06:16:10] noise: 2000 images, N = [12, 24], 13 s
+[06:16:10] RESOLUTION_EVAL_DONE /ephemeral/trinhpn_uq/features/../colaflow_pilots/resolution_eval_in_e12ims.npz
+imagenet in_e12ims: n = {'calB': 5000, 'test': 10000, 'shift': 20000, 'imagenet_o': 2000, 'dtd': 5640, 'noise': 2000}
+model     acc     nll   ece  miscA |  C-acc   C-nll C-ece | OOD AUROC ent (msp) per set, mean
+vit     81.72  0.6931  3.79  87.67 |  67.05  1.4014  6.30 | 87.42 87.82 99.31 | 91.52 (88.93)
+n12     81.84  0.6771  2.49  87.75 |  67.07  1.3788  3.88 | 86.01 89.14 99.81 | 91.66 (89.09)
+n24     81.74  0.6879  2.78  87.62 |  67.20  1.3770  4.67 | 84.18 88.48 99.85 | 90.84 (88.16)
+shift acc per corruption: gaussian_noise: 67.1 66.5 65.8 | gaussian_blur: 59.5 60.0 60.5 | contrast: 69.7 69.5 69.9 | jpeg: 71.8 72.3 72.7
+skl12v24: OOD imagenet_o 79.51 dtd 84.12 noise 92.13 mean 85.26 | misc 82.69
+   median sKL: calB 4.80e-03 test 4.70e-03 shift 4.63e-02 imagenet_o 8.90e-02 dtd 1.56e-01 noise 2.23e-01

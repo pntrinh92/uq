@@ -1,0 +1,56 @@
+using GPU 5 (25286 MB free)
+Traceback (most recent call last):
+  File "/home/ai4life/trinhpn/uq/colaflow_pilots/resolution_eval.py", line 191, in <module>
+    run(ARGS[0], ARGS[1], ns_)
+  File "/home/ai4life/trinhpn/uq/colaflow_pilots/resolution_eval.py", line 63, in run
+    net = load_net(ckpt, device).eval().requires_grad_(False)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ai4life/trinhpn/uq/colaflow_pilots/../imagenet_ladder/compile_flow.py", line 418, in load_net
+    sd = torch.load(path, map_location=device)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/trinhpn/uq_ckpt/imagenet/ode_exp12i_flownet.pt'
+using GPU 5 (25286 MB free)
+[05:55:58] /ephemeral/trinhpn_uq/ckpt/ode_exp12i_flownet.pt: knots [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0], N = [12, 24]
+Traceback (most recent call last):
+  File "/home/ai4life/trinhpn/uq/colaflow_pilots/resolution_eval.py", line 191, in <module>
+    run(ARGS[0], ARGS[1], ns_)
+  File "/home/ai4life/trinhpn/uq/colaflow_pilots/resolution_eval.py", line 81, in run
+    np.savez(out_path + ".tmp.npz", **out)
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py", line 673, in savez
+    _savez(file, args, kwds, False, allow_pickle=allow_pickle)
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/zipfile.py", line 1337, in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/ephemeral/trinhpn_uq/features/../colaflow_pilots/resolution_eval_in_e12i.npz.tmp.npz'
+using GPU 5 (25166 MB free)
+[06:02:09] /ephemeral/trinhpn_uq/ckpt/ode_exp12i_flownet.pt: knots [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0], N = [12, 24]
+[06:02:59] calB: 5000 images, N = [12, 24], 49 s
+[06:04:33] test: 10000 images, N = [12, 24], 95 s
+[06:07:58] shift: 20000 images, N = [12, 24], 204 s
+[06:08:19] imagenet_o: 2000 images, N = [12, 24], 21 s
+[06:09:16] dtd: 5640 images, N = [12, 24], 58 s
+[06:09:37] noise: 2000 images, N = [12, 24], 21 s
+[06:09:37] RESOLUTION_EVAL_DONE /ephemeral/trinhpn_uq/features/../colaflow_pilots/resolution_eval_in_e12i.npz
+imagenet in_e12i: n = {'calB': 5000, 'test': 10000, 'shift': 20000, 'imagenet_o': 2000, 'dtd': 5640, 'noise': 2000}
+model     acc     nll   ece  miscA |  C-acc   C-nll C-ece | OOD AUROC ent (msp) per set, mean
+vit     81.72  0.6931  3.79  87.67 |  67.05  1.4014  6.30 | 87.42 87.82 99.31 | 91.52 (88.93)
+n12     81.81  0.6681  2.62  88.01 |  67.77  1.3401  3.41 | 85.92 89.02 99.84 | 91.59 (89.05)
+n24     79.25  0.7997  3.06  87.07 |  61.78  1.6625  4.81 | 80.52 87.03 99.44 | 88.99 (86.01)
+shift acc per corruption: gaussian_noise: 67.1 67.0 54.9 | gaussian_blur: 59.5 61.0 59.0 | contrast: 69.7 70.4 63.7 | jpeg: 71.8 72.7 69.5
+skl12v24: OOD imagenet_o 76.90 dtd 82.10 noise 93.68 mean 84.23 | misc 80.38
+   median sKL: calB 1.73e-02 test 1.90e-02 shift 1.70e-01 imagenet_o 2.24e-01 dtd 3.81e-01 noise 7.85e-01

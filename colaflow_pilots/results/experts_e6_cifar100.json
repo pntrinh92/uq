@@ -1,0 +1,26 @@
+{
+ "ladder": "cifar100",
+ "n_test": 10000,
+ "steps": [
+  12
+ ],
+ "integrator": "euler",
+ "depth": 1,
+ "teacher": {
+  "acc": 0.925,
+  "nll": 0.264699008185677,
+  "ece": 0.011859009144241952
+ },
+ "ode_exp6": {
+  "ckpt": "/data/trinhpn/uq_ckpt/cifar100/ode_exp6_flownet.pt",
+  "steps": {
+   "12": {
+    "acc": 0.892,
+    "nll": 0.39029956343841066,
+    "ece": 0.013910932048676612,
+    "agree": 0.9171,
+    "flops_vs_vit": 1.0
+   }
+  }
+ }
+}

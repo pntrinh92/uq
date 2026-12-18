@@ -1,0 +1,8 @@
+using GPU 2 (19400 MB free)
+/data/trinhpn/uq_ckpt/cifar10/ode_exp12i_ms_last_flownet.pt: 2000 test images, s_0 channel std median 0.330, max 1.391
+sigma 0.00: vit: acc 99.25 agree-with-clean 100.00 | flow: acc 99.30 agree-with-clean 100.00  (7 s)
+sigma 0.25: vit: acc 99.35 agree-with-clean 99.90 | flow: acc 99.20 agree-with-clean 99.85  (6 s)
+sigma 0.50: vit: acc 99.20 agree-with-clean 99.55 | flow: acc 98.90 agree-with-clean 99.25  (6 s)
+sigma 1.00: vit: acc 97.95 agree-with-clean 98.10 | flow: acc 98.20 agree-with-clean 98.45  (6 s)
+sigma 1.50: vit: acc 92.35 agree-with-clean 92.45 | flow: acc 92.90 agree-with-clean 93.10  (6 s)
+sigma 2.00: vit: acc 63.10 agree-with-clean 63.05 | flow: acc 64.95 agree-with-clean 65.00  (6 s)

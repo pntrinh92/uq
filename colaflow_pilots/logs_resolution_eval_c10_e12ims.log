@@ -1,0 +1,23 @@
+using GPU 5 (25326 MB free)
+[05:27:03] /data/trinhpn/uq_ckpt/cifar10/ode_exp12i_ms_last_flownet.pt: knots [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0], N = [12, 24, 48]
+[05:27:56] calB: 2500 images, N = [12, 24, 48], 54 s
+[05:31:26] test: 10000 images, N = [12, 24, 48], 210 s
+[05:36:38] shift: 15000 images, N = [12, 24, 48], 311 s
+[05:37:19] svhn: 2000 images, N = [12, 24, 48], 41 s
+[05:38:01] cifar100: 2000 images, N = [12, 24, 48], 42 s
+[05:38:43] lsun: 2000 images, N = [12, 24, 48], 42 s
+[05:39:23] dtd: 2000 images, N = [12, 24, 48], 41 s
+[05:40:06] noise: 2000 images, N = [12, 24, 48], 43 s
+[05:40:06] RESOLUTION_EVAL_DONE /ephemeral/trinhpn_uq/cifar10/features/../colaflow_pilots/resolution_eval_c10_e12ims.npz
+model         acc    nll   ece |  C-acc  C-nll C-ece | OOD mean AUROC (msp / ent / mi) | misc AUROC test (msp/ent/mi) | misc CIFAR-C
+vit         98.11 0.0639  0.91 |  85.43 0.5823  8.46 | 98.15 / 98.47                  | 96.51 / 96.43              | 89.64 / 89.89
+n12         98.90 0.0368  0.34 |  90.61 0.3170  3.63 | 99.02 / 99.18                  | 96.84 / 96.77              | 93.79 / 93.86
+n24         98.86 0.0376  0.41 |  90.30 0.3507  4.93 | 98.81 / 99.01                  | 96.99 / 96.94              | 93.64 / 93.78
+n48         98.88 0.0401  0.45 |  88.75 0.4444  6.89 | 98.57 / 98.80                  | 96.62 / 96.56              | 92.67 / 92.86
+ens12_24    98.89 0.0358  0.29 |  90.64 0.3184  3.78 | 98.95 / 99.14 / 98.06          | 97.01 / 96.94 / 95.50      | 93.76 / 93.89 / 92.03
+ens         98.90 0.0360  0.33 |  90.03 0.3352  4.37 | 98.89 / 99.11 / 98.17          | 96.97 / 96.91 / 95.81      | 93.89 / 94.02 / 92.97
+skl12v24: OOD svhn 98.64 cifar100 96.39 lsun 98.22 dtd 98.32 noise 98.59 mean 98.03 | misc test 95.43 | misc CIFAR-C 91.95
+   median sKL: calB 1.10e-05 test 1.22e-05 shift 8.84e-05 svhn 6.13e-02 cifar100 2.63e-02 lsun 6.79e-02 dtd 4.68e-02 noise 4.86e-02
+skl12v48: OOD svhn 98.92 cifar100 96.51 lsun 98.52 dtd 98.43 noise 98.16 mean 98.11 | misc test 95.10 | misc CIFAR-C 91.70
+   median sKL: calB 1.95e-05 test 2.07e-05 shift 1.60e-04 svhn 1.92e-01 cifar100 5.47e-02 lsun 2.11e-01 dtd 1.06e-01 noise 6.06e-02
+per-OOD-set AUROC (ent): vit: 99.27 95.59 98.70 98.88 99.93 | n12: 99.80 97.67 98.80 99.61 100.00 | n24: 99.64 97.37 98.55 99.48 100.00 | n48: 99.39 96.95 98.41 99.25 100.00 | ens12_24: 99.76 97.59 98.79 99.58 100.00 | ens: 99.71 97.48 98.83 99.53 100.00

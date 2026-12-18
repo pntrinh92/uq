@@ -1,0 +1,19 @@
+{
+ "shared": {
+  "acc": 43.14999878406525,
+  "agree": 45.32000124454498,
+  "params_M": 66.329856,
+  "src": "imagenet_ladder/results/compile_final_ode_full.json"
+ },
+ "codes": {
+  "acc": 81.76,
+  "agree": 94.33,
+  "params_M": 86.57,
+  "agree_seeds": [
+   94.33,
+   94.34,
+   94.37
+  ],
+  "src": "resolution_eval in_r1_noada test_n12 argmax vs val_logits teacher, 10k test"
+ }
+}

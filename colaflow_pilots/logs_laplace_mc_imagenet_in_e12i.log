@@ -1,0 +1,37 @@
+using GPU 5 (15442 MB free)
+[08:30:30] /ephemeral/trinhpn_uq/ckpt/ode_exp12i_flownet.pt -> /data/trinhpn/uq_ckpt/imagenet/colaflow_pilots/laplace_mc_in_e12i.npz: N_FIT 8000, MC 2, S 16, tune 2000 images x 8 draws
+[08:30:49]   KFAC fit 1600/8000 images, 19 s
+[08:31:06]   KFAC fit 3200/8000 images, 36 s
+[08:31:22]   KFAC fit 4800/8000 images, 52 s
+[08:31:38]   KFAC fit 6400/8000 images, 68 s
+[08:31:53] KFAC of 12 x fc2 fit on 8000 train images (2 sampled targets each) in 83 s
+[08:32:01] eigenvalue ranges: 0: A 8.02e+00 B 2.52e-02, 1: A 8.82e+00 B 1.24e-02, 2: A 9.83e+00 B 8.15e-03, 3: A 9.13e+00 B 6.28e-03, 4: A 8.35e+00 B 4.48e-03, 5: A 1.38e+01 B 3.13e-03, 6: A 1.18e+01 B 2.23e-03, 7: A 4.97e+00 B 1.66e-03, 8: A 3.50e+00 B 1.27e-03, 9: A 8.69e+00 B 7.23e-04, 10: A 7.20e+01 B 1.58e-04, 11: A 1.04e+02 B 1.94e-05
+[08:32:17] tune: deterministic NLL 0.6645 on 2000 calB images
+[08:33:03] tune: log10 tau 8.0: NLL 0.6645, acc 82.25
+[08:33:48] tune: log10 tau 7.5: NLL 0.6645, acc 82.25
+[08:34:32] tune: log10 tau 7.0: NLL 0.6644, acc 82.30
+[08:35:14] tune: log10 tau 6.5: NLL 0.6644, acc 82.30
+[08:35:58] tune: log10 tau 6.0: NLL 0.6642, acc 82.35
+[08:36:42] tune: log10 tau 5.5: NLL 0.6640, acc 82.30
+[08:37:26] tune: log10 tau 5.0: NLL 0.6637, acc 82.40
+[08:38:09] tune: log10 tau 4.5: NLL 0.6626, acc 82.40
+[08:38:53] tune: log10 tau 4.0: NLL 0.6599, acc 82.40
+[08:39:34] tune: log10 tau 3.5: NLL 0.6552, acc 82.20
+[08:40:17] tune: log10 tau 3.0: NLL 0.6610, acc 82.45
+[08:40:56] tune: log10 tau 2.5: NLL 0.7932, acc 79.60
+[08:40:56] tau = 10^3.5
+using GPU 5 (17006 MB free)
+[08:44:23] /ephemeral/trinhpn_uq/ckpt/ode_exp12i_flownet.pt -> /data/trinhpn/uq_ckpt/imagenet/colaflow_pilots/laplace_mc_in_e12i.npz: N_FIT 8000, MC 2, S 16, tune 2000 images x 8 draws
+[08:44:24] KFAC factors from /data/trinhpn/uq_ckpt/imagenet/colaflow_pilots/laplace_mc_in_e12i_kfac.pt
+[08:44:30] eigenvalue ranges: 0: A 8.02e+00 B 2.52e-02, 1: A 8.82e+00 B 1.24e-02, 2: A 9.83e+00 B 8.15e-03, 3: A 9.13e+00 B 6.28e-03, 4: A 8.35e+00 B 4.48e-03, 5: A 1.38e+01 B 3.13e-03, 6: A 1.18e+01 B 2.23e-03, 7: A 4.97e+00 B 1.66e-03, 8: A 3.50e+00 B 1.27e-03, 9: A 8.69e+00 B 7.23e-04, 10: A 7.20e+01 B 1.58e-04, 11: A 1.04e+02 B 1.94e-05
+[08:44:30] tune: deterministic NLL 0.6645 on 2000 calB images
+[08:45:12] tune: log10 tau 3.25: NLL 0.6545, acc 82.15
+[08:45:54] tune: log10 tau 3.75: NLL 0.6576, acc 82.30
+[08:45:54] tau changed by the refinement: final sets will be recomputed
+[08:45:54] tau = 10^3.2
+[08:53:22] test: 10000 images, acc det 81.83 / Laplace 82.23, 449 s
+[09:06:31] shift: 20000 images, acc det 67.78 / Laplace 67.61, 789 s
+[09:07:48] imagenet_o: 2000 images, 77 s
+[09:11:24] dtd: 5640 images, 216 s
+[09:12:31] noise: 2000 images, 66 s
+[09:12:31] LAPLACE_MC_DONE /data/trinhpn/uq_ckpt/imagenet/colaflow_pilots/laplace_mc_in_e12i.npz

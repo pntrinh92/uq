@@ -1,0 +1,19 @@
+using GPU 5 (32956 MB free)
+[09:17:00] /data/trinhpn/uq_ckpt/cifar10/sd_dp01_last_flownet.pt: knots [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0], N = [12, 24]
+[09:17:21] calB: 2500 images, N = [12, 24], 20 s
+[09:18:29] test: 10000 images, N = [12, 24], 69 s
+[09:20:13] shift: 15000 images, N = [12, 24], 103 s
+[09:20:27] svhn: 2000 images, N = [12, 24], 14 s
+[09:20:42] cifar100: 2000 images, N = [12, 24], 15 s
+[09:20:57] lsun: 2000 images, N = [12, 24], 14 s
+[09:21:10] dtd: 2000 images, N = [12, 24], 14 s
+[09:21:24] noise: 2000 images, N = [12, 24], 13 s
+[09:21:24] RESOLUTION_EVAL_DONE /ephemeral/trinhpn_uq/cifar10/features/../colaflow_pilots/resolution_eval_c10_sd_last.npz
+cifar10 c10_sd_last: n = {'calB': 2500, 'test': 10000, 'shift': 15000, 'svhn': 2000, 'cifar100': 2000, 'lsun': 2000, 'dtd': 2000, 'noise': 2000}
+model     acc     nll   ece  miscA |  C-acc   C-nll C-ece | OOD AUROC ent (msp) per set, mean
+vit     98.79  0.0444  0.63  96.54 |  91.99  0.3119  4.32 | 99.64 98.39 98.62 99.77 100.00 | 99.28 (99.18)
+n12     98.27  0.0593  0.82  96.10 |  87.72  0.5249  8.05 | 98.00 93.27 96.84 97.55 99.97 | 97.13 (96.75)
+n24     96.98  0.1090  1.66  94.29 |  81.17  0.8455 13.48 | 96.73 90.28 95.96 96.70 97.13 | 95.36 (94.78)
+shift acc per corruption: gaussian_noise: 86.1 52.1 36.8 | shot_noise: 88.1 62.7 49.8 | impulse_noise: 87.1 84.0 75.8 | defocus_blur: 97.4 97.6 94.4 | glass_blur: 76.2 79.0 67.0 | motion_blur: 94.0 94.5 90.2 | zoom_blur: 97.4 95.2 92.1 | snow: 94.7 95.2 89.7 | frost: 95.1 94.6 88.4 | fog: 95.9 95.9 90.8 | brightness: 98.6 98.1 96.0 | contrast: 96.8 96.8 89.0 | elastic_transform: 94.2 94.7 91.8 | pixelate: 88.6 87.9 83.7 | jpeg_compression: 89.7 87.5 82.0
+skl12v24: OOD svhn 93.69 cifar100 90.84 lsun 94.39 dtd 93.29 noise 96.35 mean 93.71 | misc 93.48
+   median sKL: calB 6.39e-05 test 6.30e-05 shift 5.18e-04 svhn 1.39e-01 cifar100 1.48e-01 lsun 3.55e-01 dtd 1.22e-01 noise 3.58e-01

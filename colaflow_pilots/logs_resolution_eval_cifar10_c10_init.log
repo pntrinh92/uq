@@ -1,0 +1,22 @@
+using GPU 2 (29033 MB free)
+[06:41:56] /data/trinhpn/uq_ckpt/cifar10/e12i_init_flownet.pt: knots [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0], N = [12, 24, 48]
+[06:42:29] calB: 2500 images, N = [12, 24, 48], 33 s
+[06:44:29] test: 10000 images, N = [12, 24, 48], 120 s
+[06:47:17] shift: 15000 images, N = [12, 24, 48], 168 s
+[06:47:42] svhn: 2000 images, N = [12, 24, 48], 24 s
+[06:48:07] cifar100: 2000 images, N = [12, 24, 48], 25 s
+[06:48:25] lsun: 2000 images, N = [12, 24, 48], 19 s
+[06:48:39] dtd: 2000 images, N = [12, 24, 48], 14 s
+[06:48:55] noise: 2000 images, N = [12, 24, 48], 16 s
+[06:48:55] RESOLUTION_EVAL_DONE /ephemeral/trinhpn_uq/cifar10/features/../colaflow_pilots/resolution_eval_c10_init.npz
+cifar10 c10_init: n = {'calB': 2500, 'test': 10000, 'shift': 15000, 'svhn': 2000, 'cifar100': 2000, 'lsun': 2000, 'dtd': 2000, 'noise': 2000}
+model     acc     nll   ece  miscA |  C-acc   C-nll C-ece | OOD AUROC ent (msp) per set, mean
+vit     98.79  0.0444  0.63  96.54 |  91.99  0.3119  4.32 | 99.64 98.39 98.62 99.77 100.00 | 99.28 (99.18)
+n12     98.78  0.0444  0.66  96.58 |  91.99  0.3122  4.32 | 99.64 98.39 98.62 99.77 100.00 | 99.28 (99.18)
+n24     96.06  0.1353  0.77  93.64 |  80.00  0.6738  6.00 | 99.47 95.90 98.31 99.55 99.90 | 98.63 (98.32)
+n48     85.24  0.5121  3.08  87.15 |  60.95  1.2844  8.89 | 96.80 89.18 96.09 97.39 99.73 | 95.84 (94.78)
+shift acc per corruption: gaussian_noise: 86.1 86.1 56.6 37.3 | shot_noise: 88.1 88.3 66.0 45.5 | impulse_noise: 87.1 87.2 71.9 47.7 | defocus_blur: 97.4 97.3 91.1 72.5 | glass_blur: 76.2 76.2 53.9 36.5 | motion_blur: 94.0 93.9 82.6 62.2 | zoom_blur: 97.4 97.4 89.5 67.1 | snow: 94.7 94.7 84.2 63.2 | frost: 95.1 95.1 85.1 66.5 | fog: 95.9 95.8 86.8 67.3 | brightness: 98.6 98.6 93.8 80.7 | contrast: 96.8 96.8 84.5 67.3 | elastic_transform: 94.2 94.3 85.8 66.3 | pixelate: 88.6 88.5 88.2 73.1 | jpeg_compression: 89.7 89.7 80.0 61.1
+skl12v24: OOD svhn 91.80 cifar100 89.58 lsun 93.31 dtd 89.75 noise 76.69 mean 88.23 | misc 89.06
+   median sKL: calB 3.94e-03 test 3.97e-03 shift 2.70e-02 svhn 2.79e-01 cifar100 2.26e-01 lsun 5.84e-01 dtd 1.62e-01 noise 2.12e-02
+skl12v48: OOD svhn 71.52 cifar100 70.62 lsun 77.84 dtd 66.55 noise 40.87 mean 65.48 | misc 75.18
+   median sKL: calB 6.20e-02 test 6.06e-02 shift 9.69e-01 svhn 4.69e-01 cifar100 4.36e-01 lsun 1.04e+00 dtd 2.57e-01 noise 3.60e-02
