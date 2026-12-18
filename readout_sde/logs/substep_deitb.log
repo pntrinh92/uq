@@ -1,0 +1,11 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+network                              steps | test acc    NLL | shift acc    NLL
+network                                 12 |    83.24 0.7252 |     47.54 2.8688
+network                                 24 |    79.96 0.8847 |     46.54 2.8999
+network                                 48 |    79.12 0.9563 |     45.17 3.0089
+D_dp                                    12 |    82.80 0.7003 |     47.12 2.8149
+D_dp                                    24 |    81.56 0.8059 |     47.24 2.7904
+D_dp                                    48 |    80.84 0.8595 |     46.54 2.8702
+E_dp                                    12 |    83.00 0.7113 |     46.98 2.8246
+E_dp                                    24 |    82.36 0.7434 |     47.64 2.7592
+E_dp                                    48 |    82.36 0.7786 |     47.53 2.7966

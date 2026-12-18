@@ -1,0 +1,1 @@
+vit_large_patch16_224.augreg_in21k_ft_in1k sched_vitl  Gam:1.5 opt:1.5 Gam:1.5:6,12,18 Gam:1.5:12 Gam:2.0 opt:2.0 Gam:2.0:6,12,18 Gam:2.0:12 Gam:2.5 opt:2.5 Gam:2.5:6,12,18 Gam:2.5:12 Gam:3.0 opt:3.0 Gam:3.0:6,12,18 Gam:3.0:12 Gam:3.7 opt:3.7 Gam:3.7:6,12,18 Gam:3.7:12 Gam:5.0 opt:5.0 Gam:5.0:6,12,18 Gam:5.0:12 --sets calB,test,v2,sketch,r,a,c --n 5000 --S 32

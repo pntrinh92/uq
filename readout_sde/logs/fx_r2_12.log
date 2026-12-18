@@ -1,0 +1,60 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 1.05 | acc 81.96 NLL 0.6832 ECE 3.89 AURC 44.6 | +TS NLL 0.6808 ECE 2.82
+calB   flip                   T 1.05 | acc 82.20 NLL 0.6748 ECE 4.01 AURC 44.1 | +TS NLL 0.6728 ECE 3.01
+calB   Gam:1.58               T 0.96 | acc 81.12 NLL 0.6745 ECE 2.21 AURC 44.6 | +TS NLL 0.6731 ECE 2.86
+calB   Gam:2.45               T 0.92 | acc 81.20 NLL 0.6799 ECE 2.18 AURC 44.9 | +TS NLL 0.6729 ECE 3.39
+calB   opt:1.58               T 1.02 | acc 81.52 NLL 0.6716 ECE 3.56 AURC 44.3 | +TS NLL 0.6711 ECE 3.79
+calB   opt:2.45               T 1.01 | acc 81.20 NLL 0.6727 ECE 3.72 AURC 44.7 | +TS NLL 0.6725 ECE 3.46
+calB   opt:3.70               T 1.00 | acc 81.28 NLL 0.6731 ECE 2.80 AURC 44.5 | +TS NLL 0.6730 ECE 2.87
+-- calB 2500 images 19s
+test   base                   T 1.05 | acc 83.32 NLL 0.6719 ECE 3.19 AURC 41.0 | +TS NLL 0.6707 ECE 2.62
+test   flip                   T 1.05 | acc 83.40 NLL 0.6622 ECE 3.01 AURC 40.2 | +TS NLL 0.6616 ECE 2.25
+test   Gam:1.58               T 0.96 | acc 83.08 NLL 0.6600 ECE 2.76 AURC 40.8 | +TS NLL 0.6570 ECE 2.24
+test   Gam:2.45               T 0.92 | acc 82.76 NLL 0.6697 ECE 3.12 AURC 41.1 | +TS NLL 0.6594 ECE 2.09
+test   opt:1.58               T 1.02 | acc 83.08 NLL 0.6615 ECE 2.44 AURC 41.2 | +TS NLL 0.6617 ECE 1.90
+test   opt:2.45               T 1.01 | acc 83.00 NLL 0.6625 ECE 2.49 AURC 41.4 | +TS NLL 0.6627 ECE 2.18
+test   opt:3.70               T 1.00 | acc 82.96 NLL 0.6611 ECE 2.09 AURC 41.2 | +TS NLL 0.6609 ECE 1.97
+-- test 2500 images 18s
+v2     base                   T 1.05 | acc 71.04 NLL 1.2109 ECE 7.65 AURC 95.0 | +TS NLL 1.1987 ECE 6.20
+v2     flip                   T 1.05 | acc 71.56 NLL 1.1951 ECE 7.08 AURC 92.9 | +TS NLL 1.1850 ECE 5.74
+v2     Gam:1.58               T 0.96 | acc 71.04 NLL 1.1637 ECE 4.36 AURC 93.0 | +TS NLL 1.1667 ECE 5.25
+v2     Gam:2.45               T 0.92 | acc 71.44 NLL 1.1674 ECE 4.09 AURC 92.9 | +TS NLL 1.1679 ECE 5.44
+v2     opt:1.58               T 1.02 | acc 71.36 NLL 1.1724 ECE 6.07 AURC 92.3 | +TS NLL 1.1677 ECE 5.40
+v2     opt:2.45               T 1.01 | acc 71.00 NLL 1.1664 ECE 5.98 AURC 92.8 | +TS NLL 1.1643 ECE 5.79
+v2     opt:3.70               T 1.00 | acc 70.96 NLL 1.1672 ECE 5.59 AURC 92.9 | +TS NLL 1.1678 ECE 5.40
+-- v2 2500 images 18s
+sketch base                   T 1.05 | acc 35.00 NLL 3.5717 ECE 17.88 AURC 387.7 | +TS NLL 3.5205 ECE 15.31
+sketch flip                   T 1.05 | acc 35.24 NLL 3.5421 ECE 17.23 AURC 385.9 | +TS NLL 3.4972 ECE 14.90
+sketch Gam:1.58               T 0.96 | acc 36.00 NLL 3.3995 ECE 11.55 AURC 370.3 | +TS NLL 3.4261 ECE 13.56
+sketch Gam:2.45               T 0.92 | acc 36.28 NLL 3.3706 ECE 8.89 AURC 368.4 | +TS NLL 3.4149 ECE 12.85
+sketch opt:1.58               T 1.02 | acc 36.44 NLL 3.4499 ECE 16.07 AURC 371.6 | +TS NLL 3.4264 ECE 14.86
+sketch opt:2.45               T 1.01 | acc 36.36 NLL 3.4302 ECE 15.17 AURC 370.6 | +TS NLL 3.4185 ECE 14.53
+sketch opt:3.70               T 1.00 | acc 36.40 NLL 3.4115 ECE 13.89 AURC 369.7 | +TS NLL 3.4151 ECE 14.10
+-- sketch 2500 images 19s
+r      base                   T 1.05 | acc 47.16 NLL 2.7385 ECE 7.57 AURC 222.5 | +TS NLL 2.7144 ECE 5.73
+r      flip                   T 1.05 | acc 47.56 NLL 2.7122 ECE 7.14 AURC 218.5 | +TS NLL 2.6912 ECE 5.63
+r      Gam:1.58               T 0.96 | acc 48.44 NLL 2.6419 ECE 3.43 AURC 210.6 | +TS NLL 2.6542 ECE 5.02
+r      Gam:2.45               T 0.92 | acc 48.44 NLL 2.6289 ECE 2.92 AURC 209.2 | +TS NLL 2.6481 ECE 4.78
+r      opt:1.58               T 1.02 | acc 48.68 NLL 2.6757 ECE 6.94 AURC 211.0 | +TS NLL 2.6634 ECE 6.03
+r      opt:2.45               T 1.01 | acc 48.80 NLL 2.6643 ECE 6.31 AURC 210.5 | +TS NLL 2.6581 ECE 5.82
+r      opt:3.70               T 1.00 | acc 48.64 NLL 2.6500 ECE 5.96 AURC 209.4 | +TS NLL 2.6518 ECE 5.96
+-- r 2500 images 18s
+a      base                   T 1.05 | acc 29.88 NLL 3.3084 ECE 24.39 AURC 567.0 | +TS NLL 3.2514 ECE 21.75
+a      flip                   T 1.05 | acc 29.92 NLL 3.2621 ECE 23.52 AURC 564.9 | +TS NLL 3.2123 ECE 21.42
+a      Gam:1.58               T 0.96 | acc 30.12 NLL 3.1722 ECE 19.16 AURC 564.5 | +TS NLL 3.2066 ECE 21.19
+a      Gam:2.45               T 0.92 | acc 29.92 NLL 3.1653 ECE 15.42 AURC 565.9 | +TS NLL 3.2298 ECE 19.85
+a      opt:1.58               T 1.02 | acc 31.12 NLL 3.1969 ECE 22.84 AURC 544.7 | +TS NLL 3.1705 ECE 21.62
+a      opt:2.45               T 1.01 | acc 31.08 NLL 3.1878 ECE 21.85 AURC 544.7 | +TS NLL 3.1742 ECE 21.19
+a      opt:3.70               T 1.00 | acc 31.28 NLL 3.1879 ECE 20.44 AURC 548.6 | +TS NLL 3.1921 ECE 20.67
+-- a 2500 images 18s
+c      base                   T 1.05 | acc 60.88 NLL 1.7984 ECE 7.69 AURC 144.3 | +TS NLL 1.7873 ECE 5.75
+c      flip                   T 1.05 | acc 61.48 NLL 1.7710 ECE 6.48 AURC 140.0 | +TS NLL 1.7632 ECE 4.66
+c      Gam:1.58               T 0.96 | acc 61.88 NLL 1.7244 ECE 3.00 AURC 134.3 | +TS NLL 1.7242 ECE 4.73
+c      Gam:2.45               T 0.92 | acc 61.80 NLL 1.7346 ECE 2.36 AURC 134.6 | +TS NLL 1.7257 ECE 4.28
+c      opt:1.58               T 1.02 | acc 61.88 NLL 1.7318 ECE 6.13 AURC 135.2 | +TS NLL 1.7271 ECE 5.56
+c      opt:2.45               T 1.01 | acc 61.80 NLL 1.7285 ECE 5.85 AURC 135.5 | +TS NLL 1.7264 ECE 5.22
+c      opt:3.70               T 1.00 | acc 62.08 NLL 1.7258 ECE 4.94 AURC 134.8 | +TS NLL 1.7262 ECE 5.12
+-- c 2500 images 19s
+DONE

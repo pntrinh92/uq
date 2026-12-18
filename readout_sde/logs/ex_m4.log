@@ -1,0 +1,41 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+Traceback (most recent call last):
+  File "/home/ai4life/trinhpn/uq/readout_sde/exact_flow.py", line 161, in <module>
+    R_ = []; mk = make; rsde2.Readout = lambda *a: R_.append(mk(*a)) or R_[-1]; a_ = ap.parse_args(); rsde2.run(a_); guard(a_)
+                                                                                                      ^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ai4life/trinhpn/uq/readout_sde/rsde2.py", line 257, in run
+    x = R.imgs(np.asarray(arr[ix[i:i + a.bs]])); KV, c0, sts, z, lg = R.env(x); yb = y[i:i + a.bs].to(dev); B = len(yb)
+                                                                      ^^^^^^^^
+  File "/home/ai4life/trinhpn/uq/readout_sde/exact_flow.py", line 47, in env
+    KV, c0, st, z, lg = Base.env(s, x); a = torch.cat([c0[:, None], st[:, :-1]], 1)
+                        ^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ai4life/trinhpn/uq/readout_sde/rsde2.py", line 78, in env
+    x = x + blk.ls1(s.proj(blk, o)); x = x + blk.ls2(blk.mlp(blk.norm2(x))); st.append(x[:, 0].float())
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/timm/layers/mlp.py", line 48, in forward
+    x = self.fc1(x)
+        ^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 58.00 MiB. GPU 0 has a total capacity of 79.18 GiB of which 2.86 GiB is free. Process 3877762 has 7.28 GiB memory in use. Process 646313 has 10.02 GiB memory in use. Process 2313354 has 27.64 GiB memory in use. Process 2508630 has 19.99 GiB memory in use. Process 2577997 has 7.28 GiB memory in use. Including non-PyTorch memory, this process has 4.08 GiB memory in use. 3.17 GiB allowed; Of the allocated memory 2.63 GiB is allocated by PyTorch, and 505.28 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

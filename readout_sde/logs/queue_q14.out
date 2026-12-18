@@ -1,0 +1,6 @@
+16:44 waiting: GPU 1 free 5129 MiB < 8500
+16:46 start ood_vitl
+17:19 end ood_vitl rc=0
+17:19 start dac_vitl
+17:30 end dac_vitl rc=0
+17:30 lane done

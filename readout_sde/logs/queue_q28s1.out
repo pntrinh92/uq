@@ -1,0 +1,11 @@
+19:27 start arms_s1_train (try 1)
+22:35 end arms_s1_train rc=0
+22:35 start arms_s1_fit (try 1)
+22:38 end arms_s1_fit rc=0
+22:38 start ar_s1_D_dp (try 1)
+22:45 end ar_s1_D_dp rc=0
+22:45 start ar_s1_E_dp (try 1)
+22:50 end ar_s1_E_dp rc=0
+22:50 start ar_s1_F_dp (try 1)
+22:55 end ar_s1_F_dp rc=0
+22:55 lane q28 s1 done

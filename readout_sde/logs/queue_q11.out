@@ -1,0 +1,7 @@
+15:51 start score_inv_mix
+15:52 end score_inv_mix rc=0
+15:52 start score_inv_mix_n4
+15:53 end score_inv_mix_n4 rc=0
+15:53 start score_train_mix
+Terminated
+16:01 end score_train_mix rc=143

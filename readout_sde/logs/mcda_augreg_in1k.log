@@ -1,0 +1,25 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 1.09 | acc 78.42 NLL 0.8868 ECE 6.53 AURC 56.0 | +TS NLL 0.8786 ECE 4.33
+calB   mcd:0.03:8             T 1.03 | acc 78.48 NLL 0.8711 ECE 4.69 AURC 56.4 | +TS NLL 0.8702 ECE 4.07
+-- calB 5000 images 29s
+test   base                   T 1.09 | acc 79.41 NLL 0.8454 ECE 4.98 AURC 52.7 | +TS NLL 0.8422 ECE 3.35
+test   mcd:0.03:8             T 1.03 | acc 79.55 NLL 0.8364 ECE 3.60 AURC 53.3 | +TS NLL 0.8369 ECE 3.38
+-- test 10000 images 47s
+v2     base                   T 1.09 | acc 66.22 NLL 1.5407 ECE 10.48 AURC 119.8 | +TS NLL 1.5146 ECE 7.55
+v2     mcd:0.03:8             T 1.03 | acc 66.22 NLL 1.5114 ECE 7.93 AURC 120.5 | +TS NLL 1.5054 ECE 6.94
+-- v2 10000 images 47s
+sketch base                   T 1.09 | acc 28.37 NLL 4.4879 ECE 20.25 AURC 463.9 | +TS NLL 4.3698 ECE 15.43
+sketch mcd:0.03:8             T 1.03 | acc 28.07 NLL 4.4332 ECE 16.97 AURC 465.6 | +TS NLL 4.3974 ECE 15.35
+-- sketch 10000 images 53s
+r      base                   T 1.09 | acc 38.14 NLL 3.4171 ECE 7.97 AURC 313.7 | +TS NLL 3.3670 ECE 4.63
+r      mcd:0.03:8             T 1.03 | acc 38.44 NLL 3.3498 ECE 6.18 AURC 310.3 | +TS NLL 3.3353 ECE 5.07
+-- r 10000 images 49s
+a      base                   T 1.09 | acc 14.80 NLL 4.3909 ECE 29.60 AURC 790.0 | +TS NLL 4.2620 ECE 25.29
+a      mcd:0.03:8             T 1.03 | acc 13.88 NLL 4.3531 ECE 28.51 AURC 807.9 | +TS NLL 4.3108 ECE 27.00
+-- a 7500 images 36s
+c      base                   T 1.09 | acc 55.85 NLL 2.2015 ECE 8.00 AURC 183.3 | +TS NLL 2.1938 ECE 5.16
+c      mcd:0.03:8             T 1.03 | acc 55.73 NLL 2.1819 ECE 5.03 AURC 183.5 | +TS NLL 2.1829 ECE 4.31
+-- c 15000 images 77s
+DONE

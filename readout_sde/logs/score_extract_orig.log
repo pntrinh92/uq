@@ -1,0 +1,14 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  10048 images 26s
+  20032 images 38s
+  30016 images 51s
+  40000 images 63s
+  50048 images 76s
+  60032 images 90s
+  70016 images 102s
+  80000 images 115s
+  90048 images 129s
+  100032 images 143s
+whitened tokens per depth: |mean| and E|w|^2 / D (1 up to the eigenvalue floor and the mirror images)
+  k1: 0.043/0.539  k2: 0.052/0.857  k3: 0.045/1.000  k4: 0.036/1.001  k5: 0.029/1.000  k6: 0.023/1.000  k7: 0.018/1.000  k8: 0.015/1.000  k9: 0.013/1.000  k10: 0.012/1.000  k11: 0.010/1.000
+saved /ephemeral/trinhpn_uq/rsde/score/vit_base_patch16_224.orig_in21k_ft_in1k.tok.npy

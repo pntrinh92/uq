@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB (5000, 11) ViT-B accuracy 81.38
+test (10000, 11) ViT-B accuracy 81.72
+v2 (10000, 11) ViT-B accuracy 71.34
+sketch (10000, 11) ViT-B accuracy 35.73
+r (10000, 11) ViT-B accuracy 47.35
+a (7500, 11) ViT-B accuracy 31.25
+c (15000, 11) ViT-B accuracy 58.7
+trainA 20000 ViT-B accuracy 89.28
+trainB 20000 ViT-B accuracy 89.11

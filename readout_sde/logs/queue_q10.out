@@ -1,0 +1,9 @@
+15:26 start score_extract_orig
+15:33 end score_extract_orig rc=0
+15:33 start score_train_orig
+15:45 end score_train_orig rc=0
+15:45 start score_inv_orig
+15:46 end score_inv_orig rc=0
+15:46 waiting: GPU 1 free 5801 MiB < 6500
+15:48 waiting: GPU 1 free 5747 MiB < 6500
+15:48 lane stopped by hand (replaced by q11: mixture score)

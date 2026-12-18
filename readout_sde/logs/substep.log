@@ -1,0 +1,23 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+network                              steps | test acc    NLL | shift acc    NLL
+network                                 12 |    82.24 0.7045 |     48.27 2.5442
+network                                 24 |    78.64 0.8850 |     45.15 2.7762
+network                                 48 |    73.88 1.1123 |     40.41 3.1416
+no FM, clean (r4)                       12 |    82.24 0.6987 |     47.77 2.5689
+no FM, clean (r4)                       24 |    78.44 0.8744 |     45.17 2.7609
+no FM, clean (r4)                       48 |    75.20 1.0480 |     41.18 3.0658
+FM interp. clock, clean (r1)            12 |    82.24 0.6737 |     47.44 2.5496
+FM interp. clock, clean (r1)            24 |    80.56 0.7845 |     47.13 2.6193
+FM interp. clock, clean (r1)            48 |    78.00 0.9154 |     43.89 2.8727
+no FM + DP (r2)                         12 |    83.24 0.6709 |     48.80 2.4946
+no FM + DP (r2)                         24 |    81.28 0.7668 |     47.22 2.6260
+no FM + DP (r2)                         48 |    79.16 0.8811 |     44.71 2.8406
+no FM + DP (r2, seed 2)                 12 |    83.28 0.6704 |     48.82 2.4844
+no FM + DP (r2, seed 2)                 24 |    80.88 0.7789 |     47.18 2.6372
+no FM + DP (r2, seed 2)                 48 |    78.68 0.8982 |     44.70 2.8535
+FM interp. clock + DP (r3)              12 |    82.96 0.6715 |     48.32 2.5344
+FM interp. clock + DP (r3)              24 |    80.44 0.7767 |     47.33 2.6303
+FM interp. clock + DP (r3)              48 |    77.16 0.9402 |     44.03 2.9365
+FM fixed clock + DP (r6)                12 |    82.92 0.6680 |     49.20 2.4760
+FM fixed clock + DP (r6)                24 |    82.80 0.6880 |     50.24 2.4588
+FM fixed clock + DP (r6)                48 |    82.12 0.7153 |     49.74 2.5235

@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+-- calB 2500
+-- test 2500
+-- v2 2500
+-- sketch 2500
+-- r 2500
+-- a 2500
+-- c 2500
+
+family, member with the lowest calB NLL       s   rho     b |   calB |  test acc / NLL | shift acc / NLL | 95% CI of shift NLL minus the best OU
+plain                                       0.0  1.00  0.00 | 0.7073 |  82.20 / 0.7046 |  48.30 / 2.5442 | [+0.0338, +0.0426]
+OU (rho = sqrt(1-s^2), b = 1-rho)           0.4  0.92  0.08 | 0.6957 |  82.12 / 0.6934 |  49.02 / 2.5060 | [+0.0000, +0.0000]
+b = 0: deterministic path kept              0.5  1.00  0.00 | 0.6954 |  82.36 / 0.6871 |  48.58 / 2.5294 | [+0.0207, +0.0261]
+b > 0, s = 0: friction only                 0.0  0.80  0.10 | 0.7029 |  81.92 / 0.7067 |  49.06 / 2.5197 | [+0.0106, +0.0173]
+any rho, b, s                               0.5  0.90  0.05 | 0.6951 |  82.32 / 0.6892 |  48.76 / 2.5161 | [+0.0088, +0.0114]
+
+upper bound (picked on the shift sets themselves, not a fair selection): lowest shift NLL in each family
+plain                                       0.0  1.00  0.00 | 0.7073 |  82.20 / 0.7046 |  48.30 / 2.5442
+OU (rho = sqrt(1-s^2), b = 1-rho)           0.5  0.87  0.13 | 0.6972 |  82.32 / 0.6945 |  49.23 / 2.5002
+b = 0: deterministic path kept              0.5  1.00  0.00 | 0.6954 |  82.36 / 0.6871 |  48.58 / 2.5294
+b > 0, s = 0: friction only                 0.0  0.90  0.20 | 0.7130 |  81.84 / 0.7238 |  49.41 / 2.5020
+any rho, b, s                               0.3  1.10  0.10 | 0.7060 |  81.64 / 0.7057 |  49.20 / 2.4928

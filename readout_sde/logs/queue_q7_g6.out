@@ -1,0 +1,13 @@
+14:33 start ood_vits
+14:37 end ood_vits rc=0
+14:37 start dac_vits
+14:40 end dac_vits rc=0
+14:40 waiting: GPU 6 free 5887 MiB < 8000
+14:42 waiting: GPU 6 free 5887 MiB < 8000
+14:44 start sched_vits
+14:54 end sched_vits rc=0
+14:54 start sw_clipb
+15:15 end sw_clipb rc=0
+15:15 start sw_deit_f8
+15:20 end sw_deit_f8 rc=0
+15:20 LANE 6 DONE

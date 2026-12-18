@@ -1,0 +1,13 @@
+16:42 start fl_r1ms_12 (flow:r1_ms:12)
+16:56 end fl_r1ms_12 rc=0
+16:56 start fl_r1ms_24 (flow:r1_ms:24)
+17:04 end fl_r1ms_24 rc=0
+17:04 start fit N48
+17:09 end fit N48 rc=0
+17:09 start fl_r1ms_48 (flow:r1_ms:48)
+17:10 end fl_r1ms_48 rc=1
+17:10 start fl_init_24 (flow:e12i_init:24)
+17:14 end fl_init_24 rc=0
+17:14 start fl_init_48 (flow:e12i_init:48)
+17:14 end fl_init_48 rc=1
+17:14 LANE q16 DONE

@@ -1,0 +1,15 @@
+train images 100234
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  10000 images 45s
+  20000 images 77s
+  30000 images 108s
+  40000 images 139s
+  50000 images 170s
+  60000 images 202s
+  70000 images 233s
+  80000 images 263s
+  90000 images 292s
+  100000 images 323s
+saved /ephemeral/trinhpn_uq/rsde/stats/cf_in_r6_fmfix_dp_N24_fix.pt
+saved /ephemeral/trinhpn_uq/rsde/stats/cf_in_r2_sd_N24_fix.pt
+saved /ephemeral/trinhpn_uq/rsde/stats/cf_e12i_init_N24_fix.pt

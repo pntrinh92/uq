@@ -1,0 +1,94 @@
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 8092.09it/s]
+Qwen/Qwen3-VL-2B-Instruct: 28 layers, width 2048, 16/8 heads
+calB   base       T 2.41 | acc 69.32 NLL 1.5443 | +TS NLL 1.0067 ECE 2.38
+calB   ou:0.2     T 1.67 | acc 69.40 NLL 1.1948 | +TS NLL 1.0178 ECE 2.09
+calB   ou:0.3     T 1.16 | acc 69.20 NLL 1.0641 | +TS NLL 1.0502 ECE 3.12
+calB   ou:0.4     T 0.78 | acc 69.20 NLL 1.1410 | +TS NLL 1.1055 ECE 3.43
+calB   ou:0.5     T 0.55 | acc 67.32 NLL 1.4001 | +TS NLL 1.2389 ECE 6.96
+calB   ou:0.6     T 0.49 | acc 54.20 NLL 1.7416 | +TS NLL 1.5902 ECE 10.22
+calB   ou:0.7     T 0.81 | acc 27.92 NLL 2.0682 | +TS NLL 2.0605 ECE 5.45
+calB   ou:0.8     T 2.28 | acc 15.00 NLL 2.3166 | +TS NLL 2.2661 ECE 1.47
+calB   opt:1.58   T 2.09 | acc 69.60 NLL 1.3632 | +TS NLL 0.9918 ECE 2.43
+calB   opt:2.45   T 1.50 | acc 69.48 NLL 1.0982 | +TS NLL 0.9951 ECE 2.08
+calB   opt:3.70   T 0.84 | acc 69.20 NLL 1.0828 | +TS NLL 1.0643 ECE 3.50
+calB   opt:5      T 0.59 | acc 67.60 NLL 1.3094 | +TS NLL 1.1710 ECE 5.04
+-- calB 2500 questions 433s
+test   base       T 2.41 | acc 69.08 NLL 1.5759 | +TS NLL 1.0200 ECE 2.41
+test   ou:0.2     T 1.67 | acc 68.84 NLL 1.2070 | +TS NLL 1.0249 ECE 2.09
+test   ou:0.3     T 1.16 | acc 68.88 NLL 1.0745 | +TS NLL 1.0588 ECE 1.95
+test   ou:0.4     T 0.78 | acc 67.68 NLL 1.1506 | +TS NLL 1.1193 ECE 2.51
+test   ou:0.5     T 0.55 | acc 65.44 NLL 1.4069 | +TS NLL 1.2567 ECE 5.56
+test   ou:0.6     T 0.49 | acc 52.80 NLL 1.7429 | +TS NLL 1.5991 ECE 8.52
+test   ou:0.7     T 0.81 | acc 29.32 NLL 2.0626 | +TS NLL 2.0540 ECE 6.36
+test   ou:0.8     T 2.28 | acc 16.52 NLL 2.2970 | +TS NLL 2.2573 ECE 3.26
+test   opt:1.58   T 2.09 | acc 69.28 NLL 1.3796 | +TS NLL 1.0008 ECE 2.00
+test   opt:2.45   T 1.50 | acc 68.80 NLL 1.1248 | +TS NLL 1.0137 ECE 1.55
+test   opt:3.70   T 0.84 | acc 68.32 NLL 1.1032 | +TS NLL 1.0887 ECE 2.45
+test   opt:5      T 0.59 | acc 66.12 NLL 1.3197 | +TS NLL 1.1882 ECE 4.06
+-- test 2500 questions 372s
+v2     base       T 2.41 | acc 63.60 NLL 1.9193 | +TS NLL 1.2011 ECE 4.13
+v2     ou:0.2     T 1.67 | acc 63.84 NLL 1.4791 | +TS NLL 1.2142 ECE 3.36
+v2     ou:0.3     T 1.16 | acc 63.52 NLL 1.2857 | +TS NLL 1.2497 ECE 3.09
+v2     ou:0.4     T 0.78 | acc 63.00 NLL 1.3114 | +TS NLL 1.3112 ECE 3.47
+v2     ou:0.5     T 0.55 | acc 60.40 NLL 1.5232 | +TS NLL 1.4444 ECE 3.22
+v2     ou:0.6     T 0.49 | acc 48.52 NLL 1.8180 | +TS NLL 1.7432 ECE 5.42
+v2     ou:0.7     T 0.81 | acc 27.44 NLL 2.1042 | +TS NLL 2.1053 ECE 5.09
+v2     ou:0.8     T 2.28 | acc 15.08 NLL 2.3153 | +TS NLL 2.2654 ECE 2.80
+v2     opt:1.58   T 2.09 | acc 63.84 NLL 1.7063 | +TS NLL 1.1868 ECE 4.11
+v2     opt:2.45   T 1.50 | acc 64.08 NLL 1.3731 | +TS NLL 1.2000 ECE 3.07
+v2     opt:3.70   T 0.84 | acc 63.48 NLL 1.2665 | +TS NLL 1.2737 ECE 2.73
+v2     opt:5      T 0.59 | acc 61.84 NLL 1.4452 | +TS NLL 1.3787 ECE 2.63
+-- v2 2500 questions 351s
+sketch base       T 2.41 | acc 71.00 NLL 1.5785 | +TS NLL 0.9907 ECE 3.56
+sketch ou:0.2     T 1.67 | acc 70.96 NLL 1.2016 | +TS NLL 1.0014 ECE 2.99
+sketch ou:0.3     T 1.16 | acc 70.96 NLL 1.0537 | +TS NLL 1.0347 ECE 2.35
+sketch ou:0.4     T 0.78 | acc 70.72 NLL 1.1216 | +TS NLL 1.0912 ECE 3.84
+sketch ou:0.5     T 0.55 | acc 68.72 NLL 1.3811 | +TS NLL 1.2239 ECE 7.30
+sketch ou:0.6     T 0.49 | acc 55.56 NLL 1.7236 | +TS NLL 1.5642 ECE 9.70
+sketch ou:0.7     T 0.81 | acc 30.80 NLL 2.0495 | +TS NLL 2.0374 ECE 6.25
+sketch ou:0.8     T 2.28 | acc 15.48 NLL 2.2904 | +TS NLL 2.2548 ECE 2.61
+sketch opt:1.58   T 2.09 | acc 71.36 NLL 1.3858 | +TS NLL 0.9785 ECE 2.17
+sketch opt:2.45   T 1.50 | acc 71.28 NLL 1.1136 | +TS NLL 0.9927 ECE 1.73
+sketch opt:3.70   T 0.84 | acc 70.64 NLL 1.0671 | +TS NLL 1.0531 ECE 3.16
+sketch opt:5      T 0.59 | acc 68.72 NLL 1.2910 | +TS NLL 1.1573 ECE 5.24
+-- sketch 2500 questions 416s
+r      base       T 2.41 | acc 91.16 NLL 0.4586 | +TS NLL 0.3663 ECE 5.99
+r      ou:0.2     T 1.67 | acc 91.16 NLL 0.3612 | +TS NLL 0.3773 ECE 7.34
+r      ou:0.3     T 1.16 | acc 91.16 NLL 0.3760 | +TS NLL 0.4084 ECE 9.58
+r      ou:0.4     T 0.78 | acc 90.60 NLL 0.5741 | +TS NLL 0.4593 ECE 12.25
+r      ou:0.5     T 0.55 | acc 89.00 NLL 0.9627 | +TS NLL 0.5874 ECE 17.87
+r      ou:0.6     T 0.49 | acc 76.24 NLL 1.4393 | +TS NLL 1.0382 ECE 25.84
+r      ou:0.7     T 0.81 | acc 40.24 NLL 1.8867 | +TS NLL 1.8371 ECE 15.16
+r      ou:0.8     T 2.28 | acc 18.76 NLL 2.2164 | +TS NLL 2.2220 ECE 4.55
+r      opt:1.58   T 2.09 | acc 91.24 NLL 0.3910 | +TS NLL 0.3616 ECE 7.05
+r      opt:2.45   T 1.50 | acc 91.24 NLL 0.3362 | +TS NLL 0.3699 ECE 7.66
+r      opt:3.70   T 0.84 | acc 90.68 NLL 0.4963 | +TS NLL 0.4258 ECE 10.39
+r      opt:5      T 0.59 | acc 89.40 NLL 0.8351 | +TS NLL 0.5160 ECE 14.21
+-- r 2500 questions 422s
+a      base       T 2.41 | acc 72.04 NLL 1.3811 | +TS NLL 0.9654 ECE 3.29
+a      ou:0.2     T 1.67 | acc 72.08 NLL 1.0923 | +TS NLL 0.9767 ECE 4.05
+a      ou:0.3     T 1.16 | acc 72.16 NLL 1.0079 | +TS NLL 1.0079 ECE 5.44
+a      ou:0.4     T 0.78 | acc 71.60 NLL 1.1169 | +TS NLL 1.0642 ECE 6.56
+a      ou:0.5     T 0.55 | acc 69.20 NLL 1.3916 | +TS NLL 1.2039 ECE 9.81
+a      ou:0.6     T 0.49 | acc 54.84 NLL 1.7352 | +TS NLL 1.5686 ECE 11.20
+a      ou:0.7     T 0.81 | acc 29.56 NLL 2.0569 | +TS NLL 2.0461 ECE 5.50
+a      ou:0.8     T 2.28 | acc 16.96 NLL 2.2928 | +TS NLL 2.2559 ECE 2.67
+a      opt:1.58   T 2.09 | acc 72.40 NLL 1.2284 | +TS NLL 0.9465 ECE 3.52
+a      opt:2.45   T 1.50 | acc 72.60 NLL 1.0153 | +TS NLL 0.9586 ECE 4.62
+a      opt:3.70   T 0.84 | acc 71.72 NLL 1.0651 | +TS NLL 1.0333 ECE 6.08
+a      opt:5      T 0.59 | acc 69.24 NLL 1.3121 | +TS NLL 1.1501 ECE 7.95
+-- a 2500 questions 442s
+c      base       T 2.41 | acc 57.84 NLL 2.1998 | +TS NLL 1.4195 ECE 3.89
+c      ou:0.2     T 1.67 | acc 57.68 NLL 1.7181 | +TS NLL 1.4280 ECE 4.23
+c      ou:0.3     T 1.16 | acc 57.28 NLL 1.5088 | +TS NLL 1.4636 ECE 4.48
+c      ou:0.4     T 0.78 | acc 56.88 NLL 1.5119 | +TS NLL 1.5359 ECE 3.97
+c      ou:0.5     T 0.55 | acc 53.40 NLL 1.6835 | +TS NLL 1.6816 ECE 4.02
+c      ou:0.6     T 0.49 | acc 42.48 NLL 1.9306 | +TS NLL 1.9486 ECE 4.32
+c      ou:0.7     T 0.81 | acc 23.72 NLL 2.1737 | +TS NLL 2.1908 ECE 4.46
+c      ou:0.8     T 2.28 | acc 14.20 NLL 2.3559 | +TS NLL 2.2834 ECE 0.41
+c      opt:1.58   T 2.09 | acc 57.88 NLL 2.0191 | +TS NLL 1.4168 ECE 4.25
+c      opt:2.45   T 1.50 | acc 57.28 NLL 1.6359 | +TS NLL 1.4300 ECE 4.15
+c      opt:3.70   T 0.84 | acc 56.44 NLL 1.4816 | +TS NLL 1.5053 ECE 3.78
+c      opt:5      T 0.59 | acc 54.32 NLL 1.6212 | +TS NLL 1.6191 ECE 3.57
+-- c 2500 questions 403s
+DONE

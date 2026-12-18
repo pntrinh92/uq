@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  20000 images 42s
+  40000 images 65s
+  60000 images 85s
+  80000 images 108s
+  100000 images 132s
+saved laws 100234

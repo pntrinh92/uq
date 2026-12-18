@@ -1,0 +1,11 @@
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 0.88 | acc 84.86 NLL 0.6162 ECE 3.60 AURC 46.6 | +TS NLL 0.5839 ECE 3.86
+calB   mcd:0.01:8             T 0.85 | acc 84.62 NLL 0.6289 ECE 5.16 AURC 44.4 | +TS NLL 0.5835 ECE 3.36
+calB   mcd:0.03:8             T 0.82 | acc 83.54 NLL 0.6964 ECE 7.98 AURC 46.7 | +TS NLL 0.6214 ECE 3.19
+calB   mcd:0.05:8             T 0.79 | acc 81.60 NLL 0.8079 ECE 11.15 AURC 54.9 | +TS NLL 0.7019 ECE 2.72
+calB   mcd:0.1:8              T 0.72 | acc 68.48 NLL 1.5472 ECE 20.21 AURC 117.1 | +TS NLL 1.3102 ECE 2.41
+calB   mcd:0.2:8              T 0.64 | acc 8.64 NLL 5.4616 ECE 5.10 AURC 839.2 | +TS NLL 5.1943 ECE 5.50
+calB   mcd:0.3:8              T 0.91 | acc 0.34 NLL 6.7219 ECE 0.50 AURC 995.8 | +TS NLL 6.7200 ECE 0.71
+-- calB 5000 images 69s
+DONE

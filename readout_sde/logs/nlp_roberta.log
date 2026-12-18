@@ -1,0 +1,149 @@
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5770.97it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/roberta-large-mnli
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+lla prior precision 1e-02 (calB NLL 0.2973)
+calB  base               T 1.37 | acc 90.40 NLL 0.2991 | +TS NLL 0.2788 ECE 0.58 AURC 26.5
+calB  lla                T 1.35 | acc 90.40 NLL 0.2978 | +TS NLL 0.2789 ECE 0.59 AURC 26.4
+calB  mcd:0.1:8          T 1.06 | acc 89.79 NLL 0.2760 | +TS NLL 0.2754 ECE 1.14 AURC 25.4
+calB  ou:0.2             T 1.35 | acc 90.44 NLL 0.2972 | +TS NLL 0.2787 ECE 0.82 AURC 26.4
+calB  ou:0.3             T 1.31 | acc 90.46 NLL 0.2942 | +TS NLL 0.2788 ECE 0.79 AURC 26.5
+calB  ou:0.4             T 1.24 | acc 90.50 NLL 0.2901 | +TS NLL 0.2803 ECE 1.02 AURC 27.1
+calB  ou:0.5             T 1.11 | acc 90.50 NLL 0.2859 | +TS NLL 0.2836 ECE 0.99 AURC 29.0
+calB  ou:0.6             T 0.91 | acc 90.12 NLL 0.2939 | +TS NLL 0.2920 ECE 0.80 AURC 35.1
+calB  ou:0.7             T 0.71 | acc 90.18 NLL 0.3263 | +TS NLL 0.2987 ECE 0.89 AURC 38.3
+calB  ou:0.8             T 0.54 | acc 90.22 NLL 0.4007 | +TS NLL 0.3121 ECE 1.86 AURC 43.3
+calB  opt:2.0            T 1.37 | acc 90.40 NLL 0.2993 | +TS NLL 0.2788 ECE 0.61 AURC 26.5
+calB  opt:2.5            T 1.37 | acc 90.40 NLL 0.2992 | +TS NLL 0.2788 ECE 0.62 AURC 26.5
+calB  opt:3.7            T 1.36 | acc 90.40 NLL 0.2980 | +TS NLL 0.2784 ECE 0.67 AURC 26.3
+calB  Gam:2.5            T 1.19 | acc 90.36 NLL 0.2878 | +TS NLL 0.2812 ECE 0.73 AURC 27.4
+-- calB 4907 pairs 122s
+test  base               T 1.37 | acc 90.77 NLL 0.2642 | +TS NLL 0.2526 ECE 1.02 AURC 21.0
+test  lla                T 1.35 | acc 90.85 NLL 0.2630 | +TS NLL 0.2525 ECE 1.09 AURC 21.0
+test  mcd:0.1:8          T 1.06 | acc 90.71 NLL 0.2499 | +TS NLL 0.2505 ECE 1.34 AURC 20.6
+test  ou:0.2             T 1.35 | acc 90.81 NLL 0.2626 | +TS NLL 0.2524 ECE 1.23 AURC 21.0
+test  ou:0.3             T 1.31 | acc 90.75 NLL 0.2605 | +TS NLL 0.2525 ECE 1.14 AURC 21.1
+test  ou:0.4             T 1.24 | acc 90.73 NLL 0.2590 | +TS NLL 0.2546 ECE 1.08 AURC 21.9
+test  ou:0.5             T 1.11 | acc 90.83 NLL 0.2589 | +TS NLL 0.2591 ECE 1.19 AURC 23.6
+test  ou:0.6             T 0.91 | acc 90.77 NLL 0.2697 | +TS NLL 0.2657 ECE 1.48 AURC 25.9
+test  ou:0.7             T 0.71 | acc 90.81 NLL 0.3094 | +TS NLL 0.2755 ECE 1.23 AURC 31.2
+test  ou:0.8             T 0.54 | acc 90.83 NLL 0.3828 | +TS NLL 0.2811 ECE 1.79 AURC 34.0
+test  opt:2.0            T 1.37 | acc 90.75 NLL 0.2644 | +TS NLL 0.2527 ECE 1.01 AURC 21.1
+test  opt:2.5            T 1.37 | acc 90.77 NLL 0.2643 | +TS NLL 0.2526 ECE 1.04 AURC 21.0
+test  opt:3.7            T 1.36 | acc 90.81 NLL 0.2638 | +TS NLL 0.2527 ECE 1.13 AURC 21.0
+test  Gam:2.5            T 1.19 | acc 90.85 NLL 0.2572 | +TS NLL 0.2550 ECE 1.11 AURC 21.9
+-- test 4908 pairs 118s
+mm    base               T 1.37 | acc 90.10 NLL 0.2884 | +TS NLL 0.2702 ECE 1.23 AURC 23.3
+mm    lla                T 1.35 | acc 90.13 NLL 0.2867 | +TS NLL 0.2701 ECE 0.96 AURC 23.2
+mm    mcd:0.1:8          T 1.06 | acc 90.08 NLL 0.2678 | +TS NLL 0.2673 ECE 0.63 AURC 22.4
+mm    ou:0.2             T 1.35 | acc 90.14 NLL 0.2864 | +TS NLL 0.2700 ECE 1.17 AURC 23.2
+mm    ou:0.3             T 1.31 | acc 90.16 NLL 0.2838 | +TS NLL 0.2703 ECE 1.14 AURC 23.2
+mm    ou:0.4             T 1.24 | acc 90.26 NLL 0.2790 | +TS NLL 0.2709 ECE 0.91 AURC 23.4
+mm    ou:0.5             T 1.11 | acc 90.20 NLL 0.2767 | +TS NLL 0.2751 ECE 0.81 AURC 24.5
+mm    ou:0.6             T 0.91 | acc 90.41 NLL 0.2854 | +TS NLL 0.2831 ECE 1.45 AURC 28.8
+mm    ou:0.7             T 0.71 | acc 90.24 NLL 0.3213 | +TS NLL 0.2939 ECE 1.02 AURC 33.8
+mm    ou:0.8             T 0.54 | acc 90.10 NLL 0.3914 | +TS NLL 0.3029 ECE 1.44 AURC 36.1
+mm    opt:2.0            T 1.37 | acc 90.11 NLL 0.2885 | +TS NLL 0.2702 ECE 1.24 AURC 23.4
+mm    opt:2.5            T 1.37 | acc 90.11 NLL 0.2884 | +TS NLL 0.2702 ECE 1.25 AURC 23.4
+mm    opt:3.7            T 1.36 | acc 90.14 NLL 0.2876 | +TS NLL 0.2701 ECE 1.30 AURC 23.2
+mm    Gam:2.5            T 1.19 | acc 90.16 NLL 0.2784 | +TS NLL 0.2730 ECE 0.72 AURC 24.2
+   shift detection test vs mm [base]: msp 49.8  energy 49.8  maha 50.2  umsum 52.7  knn 50.1
+   shift detection test vs mm [ou:0.2]: msp 49.8  work_m 51.4  heat_m 53.5
+   shift detection test vs mm [ou:0.3]: msp 49.9  work_m 52.3  heat_m 54.1
+   shift detection test vs mm [ou:0.4]: msp 49.8  work_m 52.2  heat_m 53.4
+   shift detection test vs mm [ou:0.5]: msp 49.6  work_m 52.2  heat_m 53.0
+   shift detection test vs mm [ou:0.6]: msp 49.4  work_m 51.8  heat_m 52.6
+   shift detection test vs mm [ou:0.7]: msp 49.3  work_m 51.2  heat_m 51.1
+   shift detection test vs mm [ou:0.8]: msp 48.9  work_m 51.1  heat_m 51.2
+   shift detection test vs mm [opt:2.0]: msp 49.8  work_m 52.9  heat_m 53.1
+   shift detection test vs mm [opt:2.5]: msp 49.8  work_m 52.9  heat_m 53.1
+   shift detection test vs mm [opt:3.7]: msp 49.8  work_m 52.4  heat_m 52.4
+   shift detection test vs mm [Gam:2.5]: msp 49.9  work_m 52.4  heat_m 53.6
+-- mm 9832 pairs 238s
+snli  base               T 1.37 | acc 88.19 NLL 0.3566 | +TS NLL 0.3272 ECE 1.29 AURC 37.1
+snli  lla                T 1.35 | acc 88.12 NLL 0.3542 | +TS NLL 0.3268 ECE 1.43 AURC 37.0
+snli  mcd:0.1:8          T 1.06 | acc 88.14 NLL 0.3214 | +TS NLL 0.3204 ECE 0.78 AURC 34.6
+snli  ou:0.2             T 1.35 | acc 88.25 NLL 0.3542 | +TS NLL 0.3271 ECE 1.39 AURC 37.1
+snli  ou:0.3             T 1.31 | acc 88.19 NLL 0.3501 | +TS NLL 0.3269 ECE 1.34 AURC 37.2
+snli  ou:0.4             T 1.24 | acc 88.22 NLL 0.3435 | +TS NLL 0.3277 ECE 1.41 AURC 38.2
+snli  ou:0.5             T 1.11 | acc 88.12 NLL 0.3375 | +TS NLL 0.3326 ECE 1.52 AURC 40.7
+snli  ou:0.6             T 0.91 | acc 88.17 NLL 0.3412 | +TS NLL 0.3412 ECE 1.15 AURC 45.9
+snli  ou:0.7             T 0.71 | acc 88.09 NLL 0.3723 | +TS NLL 0.3503 ECE 1.62 AURC 50.4
+snli  ou:0.8             T 0.54 | acc 88.14 NLL 0.4402 | +TS NLL 0.3615 ECE 1.57 AURC 59.1
+snli  opt:2.0            T 1.37 | acc 88.17 NLL 0.3568 | +TS NLL 0.3272 ECE 1.31 AURC 37.1
+snli  opt:2.5            T 1.37 | acc 88.17 NLL 0.3567 | +TS NLL 0.3272 ECE 1.31 AURC 37.1
+snli  opt:3.7            T 1.36 | acc 88.16 NLL 0.3548 | +TS NLL 0.3266 ECE 1.35 AURC 36.8
+snli  Gam:2.5            T 1.19 | acc 88.18 NLL 0.3414 | +TS NLL 0.3298 ECE 1.28 AURC 39.1
+   shift detection test vs snli [base]: msp 54.5  energy 55.6  maha 55.1  umsum 50.4  knn 54.4
+   shift detection test vs snli [ou:0.2]: msp 54.6  work_m 49.1  heat_m 49.0
+   shift detection test vs snli [ou:0.3]: msp 54.5  work_m 45.4  heat_m 48.0
+   shift detection test vs snli [ou:0.4]: msp 54.6  work_m 43.9  heat_m 47.4
+   shift detection test vs snli [ou:0.5]: msp 54.4  work_m 43.3  heat_m 47.0
+   shift detection test vs snli [ou:0.6]: msp 54.3  work_m 43.3  heat_m 47.3
+   shift detection test vs snli [ou:0.7]: msp 55.0  work_m 42.9  heat_m 46.4
+   shift detection test vs snli [ou:0.8]: msp 54.5  work_m 42.9  heat_m 46.8
+   shift detection test vs snli [opt:2.0]: msp 54.5  work_m 44.9  heat_m 42.1
+   shift detection test vs snli [opt:2.5]: msp 54.5  work_m 45.6  heat_m 43.4
+   shift detection test vs snli [opt:3.7]: msp 54.6  work_m 46.0  heat_m 44.7
+   shift detection test vs snli [Gam:2.5]: msp 54.6  work_m 43.6  heat_m 47.5
+-- snli 9824 pairs 166s
+anli  base               T 1.37 | acc 31.66 NLL 2.2126 | +TS NLL 1.7634 ECE 42.67 AURC 736.2
+anli  lla                T 1.35 | acc 31.78 NLL 2.1784 | +TS NLL 1.7531 ECE 42.16 AURC 736.1
+anli  mcd:0.1:8          T 1.06 | acc 31.03 NLL 1.8168 | +TS NLL 1.7542 ECE 41.57 AURC 747.1
+anli  ou:0.2             T 1.35 | acc 31.91 NLL 2.1843 | +TS NLL 1.7616 ECE 42.37 AURC 736.2
+anli  ou:0.3             T 1.31 | acc 31.59 NLL 2.1426 | +TS NLL 1.7630 ECE 42.59 AURC 736.7
+anli  ou:0.4             T 1.24 | acc 31.91 NLL 2.0566 | +TS NLL 1.7661 ECE 42.44 AURC 734.6
+anli  ou:0.5             T 1.11 | acc 31.62 NLL 1.9245 | +TS NLL 1.7925 ECE 42.95 AURC 736.3
+anli  ou:0.6             T 0.91 | acc 32.03 NLL 1.7332 | +TS NLL 1.8403 ECE 43.52 AURC 734.5
+anli  ou:0.7             T 0.71 | acc 31.75 NLL 1.5466 | +TS NLL 1.9115 ECE 45.16 AURC 736.6
+anli  ou:0.8             T 0.54 | acc 31.56 NLL 1.3862 | +TS NLL 1.9611 ECE 46.35 AURC 735.7
+anli  opt:2.0            T 1.37 | acc 31.69 NLL 2.2123 | +TS NLL 1.7624 ECE 42.64 AURC 736.1
+anli  opt:2.5            T 1.37 | acc 31.69 NLL 2.2110 | +TS NLL 1.7619 ECE 42.63 AURC 736.1
+anli  opt:3.7            T 1.36 | acc 31.75 NLL 2.1971 | +TS NLL 1.7605 ECE 42.59 AURC 735.6
+anli  Gam:2.5            T 1.19 | acc 31.75 NLL 2.0077 | +TS NLL 1.7735 ECE 42.53 AURC 736.4
+   shift detection test vs anli [base]: msp 80.8  energy 83.4  maha 82.1  umsum 93.6  knn 82.6
+   shift detection test vs anli [ou:0.2]: msp 80.8  work_m 81.0  heat_m 92.9
+   shift detection test vs anli [ou:0.3]: msp 80.9  work_m 74.1  heat_m 90.7
+   shift detection test vs anli [ou:0.4]: msp 80.8  work_m 65.4  heat_m 87.8
+   shift detection test vs anli [ou:0.5]: msp 80.1  work_m 57.3  heat_m 85.9
+   shift detection test vs anli [ou:0.6]: msp 79.1  work_m 49.7  heat_m 82.7
+   shift detection test vs anli [ou:0.7]: msp 77.8  work_m 45.0  heat_m 79.3
+   shift detection test vs anli [ou:0.8]: msp 75.4  work_m 43.2  heat_m 76.4
+   shift detection test vs anli [opt:2.0]: msp 80.8  work_m 80.9  heat_m 72.1
+   shift detection test vs anli [opt:2.5]: msp 80.8  work_m 80.5  heat_m 72.2
+   shift detection test vs anli [opt:3.7]: msp 80.9  work_m 79.9  heat_m 73.5
+   shift detection test vs anli [Gam:2.5]: msp 80.6  work_m 61.9  heat_m 87.1
+-- anli 3200 pairs 112s
+hans  base               T 1.37 | acc 74.22 NLL 0.8921 | +TS NLL 0.6748 ECE 16.20 AURC 139.2
+hans  lla                T 1.35 | acc 74.20 NLL 0.8841 | +TS NLL 0.6756 ECE 16.18 AURC 140.9
+hans  mcd:0.1:8          T 1.06 | acc 72.12 NLL 0.7975 | +TS NLL 0.7614 ECE 18.38 AURC 165.5
+hans  ou:0.2             T 1.35 | acc 74.23 NLL 0.8811 | +TS NLL 0.6759 ECE 16.19 AURC 142.6
+hans  ou:0.3             T 1.31 | acc 74.27 NLL 0.8267 | +TS NLL 0.6562 ECE 15.36 AURC 154.5
+hans  ou:0.4             T 1.24 | acc 74.36 NLL 0.7092 | +TS NLL 0.6086 ECE 12.67 AURC 166.0
+hans  ou:0.5             T 1.11 | acc 74.45 NLL 0.6247 | +TS NLL 0.5889 ECE 10.97 AURC 169.8
+hans  ou:0.6             T 0.91 | acc 74.42 NLL 0.5933 | +TS NLL 0.6240 ECE 12.93 AURC 185.7
+hans  ou:0.7             T 0.71 | acc 73.92 NLL 0.5621 | +TS NLL 0.6772 ECE 15.52 AURC 198.3
+hans  ou:0.8             T 0.54 | acc 73.82 NLL 0.5363 | +TS NLL 0.6936 ECE 15.86 AURC 205.6
+hans  opt:2.0            T 1.37 | acc 74.24 NLL 0.8965 | +TS NLL 0.6768 ECE 16.30 AURC 139.7
+hans  opt:2.5            T 1.37 | acc 74.24 NLL 0.9013 | +TS NLL 0.6796 ECE 16.45 AURC 139.8
+hans  opt:3.7            T 1.36 | acc 74.30 NLL 0.9076 | +TS NLL 0.6858 ECE 16.81 AURC 137.5
+hans  Gam:2.5            T 1.19 | acc 74.31 NLL 0.6677 | +TS NLL 0.5956 ECE 11.77 AURC 167.8
+   shift detection test vs hans [base]: msp 63.0  energy 74.7  maha 61.7  umsum 97.1  knn 69.9
+   shift detection test vs hans [ou:0.2]: msp 63.0  work_m 87.8  heat_m 98.7
+   shift detection test vs hans [ou:0.3]: msp 65.4  work_m 96.0  heat_m 99.3
+   shift detection test vs hans [ou:0.4]: msp 71.6  work_m 97.9  heat_m 99.3
+   shift detection test vs hans [ou:0.5]: msp 74.0  work_m 98.2  heat_m 98.8
+   shift detection test vs hans [ou:0.6]: msp 70.1  work_m 98.2  heat_m 98.4
+   shift detection test vs hans [ou:0.7]: msp 60.8  work_m 98.0  heat_m 98.0
+   shift detection test vs hans [ou:0.8]: msp 54.3  work_m 97.8  heat_m 97.8
+   shift detection test vs hans [opt:2.0]: msp 62.5  work_m 97.6  heat_m 97.8
+   shift detection test vs hans [opt:2.5]: msp 61.8  work_m 97.9  heat_m 98.0
+   shift detection test vs hans [opt:3.7]: msp 59.6  work_m 97.8  heat_m 97.9
+   shift detection test vs hans [Gam:2.5]: msp 73.1  work_m 98.1  heat_m 99.0
+-- hans 10000 pairs 114s
+DONE

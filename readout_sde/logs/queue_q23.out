@@ -1,0 +1,7 @@
+18:43 start ex_m1
+18:46 end ex_m1 rc=0
+18:46 start ex_m2
+18:56 end ex_m2 rc=0
+18:56 start ex_m4
+18:56 end ex_m4 rc=1
+18:56 lane q23 done

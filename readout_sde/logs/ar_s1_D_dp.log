@@ -1,0 +1,95 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 1.06 | acc 81.86 NLL 0.6813 ECE 3.90 AURC 43.7 | +TS NLL 0.6779 ECE 2.95
+calB   flip                   T 1.06 | acc 82.06 NLL 0.6731 ECE 3.60 AURC 43.2 | +TS NLL 0.6704 ECE 2.72
+calB   ou:0.3                 T 1.02 | acc 81.94 NLL 0.6668 ECE 3.28 AURC 42.9 | +TS NLL 0.6662 ECE 2.54
+calB   ou:0.4                 T 1.00 | acc 82.02 NLL 0.6622 ECE 2.34 AURC 42.6 | +TS NLL 0.6622 ECE 2.47
+calB   ou:0.5                 T 0.96 | acc 81.80 NLL 0.6628 ECE 1.84 AURC 42.7 | +TS NLL 0.6616 ECE 2.30
+calB   ou:0.6                 T 0.92 | acc 81.70 NLL 0.6733 ECE 1.77 AURC 43.5 | +TS NLL 0.6677 ECE 2.53
+calB   ou:0.7                 T 0.87 | acc 81.80 NLL 0.6914 ECE 2.33 AURC 44.7 | +TS NLL 0.6744 ECE 2.70
+calB   opt:1.58               T 1.03 | acc 81.88 NLL 0.6651 ECE 2.75 AURC 42.8 | +TS NLL 0.6644 ECE 2.17
+calB   opt:2.45               T 1.02 | acc 81.84 NLL 0.6645 ECE 2.55 AURC 42.9 | +TS NLL 0.6643 ECE 2.19
+calB   opt:3.70               T 1.00 | acc 81.62 NLL 0.6662 ECE 2.46 AURC 43.4 | +TS NLL 0.6662 ECE 2.44
+calB   ou:0.5+flip            T 0.96 | acc 82.18 NLL 0.6578 ECE 1.76 AURC 42.3 | +TS NLL 0.6562 ECE 2.60
+calB   opt:2.45+flip          T 1.01 | acc 81.90 NLL 0.6580 ECE 2.49 AURC 42.5 | +TS NLL 0.6579 ECE 2.33
+-- calB 5000 images 58s
+test   base                   T 1.06 | acc 82.24 NLL 0.6674 ECE 3.60 AURC 44.5 | +TS NLL 0.6655 ECE 2.67
+test   flip                   T 1.06 | acc 82.40 NLL 0.6602 ECE 3.52 AURC 44.2 | +TS NLL 0.6588 ECE 2.44
+test   ou:0.3                 T 1.02 | acc 82.46 NLL 0.6576 ECE 2.72 AURC 44.1 | +TS NLL 0.6576 ECE 2.44
+test   ou:0.4                 T 1.00 | acc 82.62 NLL 0.6547 ECE 2.51 AURC 43.8 | +TS NLL 0.6547 ECE 2.58
+test   ou:0.5                 T 0.96 | acc 82.38 NLL 0.6574 ECE 2.28 AURC 44.2 | +TS NLL 0.6554 ECE 2.44
+test   ou:0.6                 T 0.92 | acc 82.60 NLL 0.6658 ECE 3.18 AURC 44.3 | +TS NLL 0.6581 ECE 2.75
+test   ou:0.7                 T 0.87 | acc 82.18 NLL 0.6864 ECE 3.72 AURC 45.6 | +TS NLL 0.6656 ECE 2.54
+test   opt:1.58               T 1.03 | acc 82.20 NLL 0.6587 ECE 2.45 AURC 44.7 | +TS NLL 0.6585 ECE 2.49
+test   opt:2.45               T 1.02 | acc 82.14 NLL 0.6590 ECE 2.49 AURC 44.9 | +TS NLL 0.6591 ECE 2.08
+test   opt:3.70               T 1.00 | acc 82.04 NLL 0.6603 ECE 2.39 AURC 45.3 | +TS NLL 0.6603 ECE 2.42
+test   ou:0.5+flip            T 0.96 | acc 82.70 NLL 0.6506 ECE 2.35 AURC 43.7 | +TS NLL 0.6481 ECE 2.73
+test   opt:2.45+flip          T 1.01 | acc 82.20 NLL 0.6521 ECE 2.36 AURC 44.6 | +TS NLL 0.6522 ECE 2.23
+-- test 5000 images 54s
+v2     base                   T 1.06 | acc 71.74 NLL 1.1656 ECE 7.32 AURC 89.8 | +TS NLL 1.1533 ECE 5.36
+v2     flip                   T 1.06 | acc 71.88 NLL 1.1516 ECE 6.92 AURC 88.8 | +TS NLL 1.1414 ECE 5.22
+v2     ou:0.3                 T 1.02 | acc 72.12 NLL 1.1372 ECE 5.56 AURC 87.9 | +TS NLL 1.1335 ECE 4.95
+v2     ou:0.4                 T 1.00 | acc 72.16 NLL 1.1241 ECE 4.50 AURC 87.1 | +TS NLL 1.1244 ECE 4.59
+v2     ou:0.5                 T 0.96 | acc 72.16 NLL 1.1189 ECE 3.72 AURC 87.2 | +TS NLL 1.1215 ECE 4.54
+v2     ou:0.6                 T 0.92 | acc 72.22 NLL 1.1247 ECE 3.02 AURC 87.7 | +TS NLL 1.1246 ECE 4.58
+v2     ou:0.7                 T 0.87 | acc 71.78 NLL 1.1450 ECE 2.89 AURC 89.4 | +TS NLL 1.1339 ECE 4.62
+v2     opt:1.58               T 1.03 | acc 72.10 NLL 1.1284 ECE 5.66 AURC 87.7 | +TS NLL 1.1238 ECE 4.78
+v2     opt:2.45               T 1.02 | acc 71.90 NLL 1.1245 ECE 5.51 AURC 88.0 | +TS NLL 1.1222 ECE 4.94
+v2     opt:3.70               T 1.00 | acc 71.88 NLL 1.1204 ECE 4.83 AURC 88.0 | +TS NLL 1.1202 ECE 4.76
+v2     ou:0.5+flip            T 0.96 | acc 72.64 NLL 1.1098 ECE 3.56 AURC 86.2 | +TS NLL 1.1121 ECE 4.43
+v2     opt:2.45+flip          T 1.01 | acc 72.22 NLL 1.1127 ECE 4.87 AURC 87.1 | +TS NLL 1.1114 ECE 4.65
+-- v2 5000 images 55s
+sketch base                   T 1.06 | acc 36.38 NLL 3.5213 ECE 18.00 AURC 376.0 | +TS NLL 3.4585 ECE 14.98
+sketch flip                   T 1.06 | acc 36.92 NLL 3.4819 ECE 16.90 AURC 371.7 | +TS NLL 3.4283 ECE 14.18
+sketch ou:0.3                 T 1.02 | acc 37.16 NLL 3.4352 ECE 15.69 AURC 367.1 | +TS NLL 3.4120 ECE 14.47
+sketch ou:0.4                 T 1.00 | acc 37.48 NLL 3.3864 ECE 13.87 AURC 362.1 | +TS NLL 3.3888 ECE 14.01
+sketch ou:0.5                 T 0.96 | acc 37.30 NLL 3.3407 ECE 11.92 AURC 359.4 | +TS NLL 3.3690 ECE 13.83
+sketch ou:0.6                 T 0.92 | acc 37.70 NLL 3.3082 ECE 8.78 AURC 356.0 | +TS NLL 3.3545 ECE 12.79
+sketch ou:0.7                 T 0.87 | acc 37.42 NLL 3.3059 ECE 6.38 AURC 357.2 | +TS NLL 3.3621 ECE 12.65
+sketch opt:1.58               T 1.03 | acc 37.70 NLL 3.4058 ECE 16.30 AURC 361.2 | +TS NLL 3.3771 ECE 14.94
+sketch opt:2.45               T 1.02 | acc 37.86 NLL 3.3827 ECE 15.27 AURC 359.2 | +TS NLL 3.3670 ECE 14.49
+sketch opt:3.70               T 1.00 | acc 37.70 NLL 3.3573 ECE 14.27 AURC 358.2 | +TS NLL 3.3560 ECE 14.19
+sketch ou:0.5+flip            T 0.96 | acc 37.86 NLL 3.3070 ECE 10.94 AURC 355.3 | +TS NLL 3.3368 ECE 13.09
+sketch opt:2.45+flip          T 1.01 | acc 38.40 NLL 3.3433 ECE 14.18 AURC 354.6 | +TS NLL 3.3345 ECE 13.71
+-- sketch 5000 images 55s
+r      base                   T 1.06 | acc 48.70 NLL 2.6748 ECE 6.84 AURC 213.0 | +TS NLL 2.6491 ECE 4.60
+r      flip                   T 1.06 | acc 49.32 NLL 2.6501 ECE 6.40 AURC 208.9 | +TS NLL 2.6276 ECE 4.38
+r      ou:0.3                 T 1.02 | acc 49.40 NLL 2.6248 ECE 5.62 AURC 207.3 | +TS NLL 2.6153 ECE 4.71
+r      ou:0.4                 T 1.00 | acc 49.68 NLL 2.5993 ECE 4.59 AURC 204.5 | +TS NLL 2.6003 ECE 4.69
+r      ou:0.5                 T 0.96 | acc 49.90 NLL 2.5782 ECE 3.30 AURC 202.6 | +TS NLL 2.5892 ECE 4.36
+r      ou:0.6                 T 0.92 | acc 49.90 NLL 2.5707 ECE 1.73 AURC 201.1 | +TS NLL 2.5868 ECE 3.99
+r      ou:0.7                 T 0.87 | acc 50.20 NLL 2.5721 ECE 3.05 AURC 199.3 | +TS NLL 2.5857 ECE 3.76
+r      opt:1.58               T 1.03 | acc 49.86 NLL 2.6090 ECE 6.83 AURC 203.2 | +TS NLL 2.5960 ECE 5.84
+r      opt:2.45               T 1.02 | acc 50.14 NLL 2.5946 ECE 5.95 AURC 201.6 | +TS NLL 2.5875 ECE 5.58
+r      opt:3.70               T 1.00 | acc 50.36 NLL 2.5828 ECE 4.99 AURC 200.1 | +TS NLL 2.5822 ECE 4.93
+r      ou:0.5+flip            T 0.96 | acc 50.48 NLL 2.5538 ECE 2.63 AURC 198.2 | +TS NLL 2.5654 ECE 4.09
+r      opt:2.45+flip          T 1.01 | acc 50.66 NLL 2.5698 ECE 5.61 AURC 197.9 | +TS NLL 2.5657 ECE 5.25
+-- r 5000 images 55s
+a      base                   T 1.06 | acc 31.49 NLL 3.2445 ECE 22.84 AURC 538.6 | +TS NLL 3.1802 ECE 19.89
+a      flip                   T 1.06 | acc 31.81 NLL 3.1962 ECE 22.27 AURC 536.3 | +TS NLL 3.1405 ECE 19.57
+a      ou:0.3                 T 1.02 | acc 31.96 NLL 3.1671 ECE 21.06 AURC 531.3 | +TS NLL 3.1429 ECE 19.80
+a      ou:0.4                 T 1.00 | acc 32.16 NLL 3.1330 ECE 19.47 AURC 529.9 | +TS NLL 3.1356 ECE 19.60
+a      ou:0.5                 T 0.96 | acc 32.40 NLL 3.1093 ECE 17.46 AURC 531.2 | +TS NLL 3.1416 ECE 19.15
+a      ou:0.6                 T 0.92 | acc 31.65 NLL 3.1020 ECE 15.00 AURC 537.0 | +TS NLL 3.1599 ECE 18.91
+a      ou:0.7                 T 0.87 | acc 31.27 NLL 3.1228 ECE 12.04 AURC 544.4 | +TS NLL 3.2024 ECE 18.21
+a      opt:1.58               T 1.03 | acc 33.00 NLL 3.1302 ECE 21.45 AURC 515.7 | +TS NLL 3.1013 ECE 20.12
+a      opt:2.45               T 1.02 | acc 32.75 NLL 3.1229 ECE 20.96 AURC 517.1 | +TS NLL 3.1066 ECE 20.15
+a      opt:3.70               T 1.00 | acc 32.60 NLL 3.1258 ECE 19.81 AURC 519.8 | +TS NLL 3.1245 ECE 19.74
+a      ou:0.5+flip            T 0.96 | acc 32.28 NLL 3.0641 ECE 17.03 AURC 530.4 | +TS NLL 3.0986 ECE 19.11
+a      opt:2.45+flip          T 1.01 | acc 33.15 NLL 3.0730 ECE 20.39 AURC 514.8 | +TS NLL 3.0637 ECE 19.91
+-- a 7500 images 77s
+c      base                   T 1.06 | acc 60.42 NLL 1.8218 ECE 8.48 AURC 147.0 | +TS NLL 1.8064 ECE 6.11
+c      flip                   T 1.06 | acc 61.04 NLL 1.7870 ECE 7.36 AURC 143.6 | +TS NLL 1.7759 ECE 5.34
+c      ou:0.3                 T 1.02 | acc 61.04 NLL 1.7723 ECE 6.77 AURC 141.5 | +TS NLL 1.7676 ECE 5.85
+c      ou:0.4                 T 1.00 | acc 61.54 NLL 1.7504 ECE 5.41 AURC 138.8 | +TS NLL 1.7508 ECE 5.55
+c      ou:0.5                 T 0.96 | acc 61.72 NLL 1.7393 ECE 3.87 AURC 137.0 | +TS NLL 1.7418 ECE 5.07
+c      ou:0.6                 T 0.92 | acc 62.16 NLL 1.7411 ECE 2.71 AURC 136.0 | +TS NLL 1.7383 ECE 4.91
+c      ou:0.7                 T 0.87 | acc 61.86 NLL 1.7704 ECE 3.01 AURC 137.1 | +TS NLL 1.7506 ECE 4.55
+c      opt:1.58               T 1.03 | acc 61.74 NLL 1.7518 ECE 7.02 AURC 138.3 | +TS NLL 1.7451 ECE 5.97
+c      opt:2.45               T 1.02 | acc 61.52 NLL 1.7463 ECE 6.69 AURC 138.6 | +TS NLL 1.7428 ECE 6.25
+c      opt:3.70               T 1.00 | acc 61.64 NLL 1.7450 ECE 5.76 AURC 138.2 | +TS NLL 1.7448 ECE 5.70
+c      ou:0.5+flip            T 0.96 | acc 62.08 NLL 1.7121 ECE 3.34 AURC 135.0 | +TS NLL 1.7130 ECE 4.60
+c      opt:2.45+flip          T 1.01 | acc 62.26 NLL 1.7123 ECE 5.40 AURC 135.1 | +TS NLL 1.7108 ECE 5.03
+-- c 5000 images 54s
+DONE

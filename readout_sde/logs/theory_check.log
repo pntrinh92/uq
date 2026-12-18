@@ -1,0 +1,30 @@
+T1  invariance of N(mu, S), d = 8: KL(law after one step || pi)  [exact]
+    OU a=0.8               KL = 0.00e+00   min eig(Q) = +2.55e+00
+    noise only s=0.6       KL = 2.10e-01   min eig(Q) = +2.55e+00
+    friction only a=0.8    KL = 3.45e-01   min eig(Q) = +0.00e+00
+    anisotropic FDT        KL = 0.00e+00   min eig(Q) = +1.91e+00
+    deterministic isometry A = S^1/2 O S^-1/2: invariant KL = 0.00e+00;  KL(nu||pi) = 5.1692 -> 5.1692 (unchanged)
+T1b Gibbs kernel on a 10-component mixture, d = 16, 400k samples: moments before / after 5 steps
+    Gibbs: |mean diff| 0.009  |cov diff| 0.107 (cov scale 28.2)  E[M^2] 277.8 -> 278.0;  global OU: E[M^2] -> 288.2 (Gaussian value 288)
+    component kept (MAP of start = MAP after 5 steps): Gibbs 0.998  global OU 0.132  (fresh pairs 0.100)
+T2  forgetting: KL(nu K || pi) / KL(nu || pi) <= a^2 for random Gaussian nu, d = 8 (exact)
+    a = 0.95: max ratio 0.8793  vs a^2 = 0.9025  OK
+    a = 0.8: max ratio 0.5715  vs a^2 = 0.6400  OK
+    a = 0.6: max ratio 0.2874  vs a^2 = 0.3600  OK
+    a = 0.3: max ratio 0.0645  vs a^2 = 0.0900  OK
+T3  expected heat given c-: Monte Carlo vs s^2 (M - d)/2, d = 8, 1e6 draws per point
+    s 0.3 |dev| x0.5: MC -0.3347  formula -0.3348
+    s 0.3 |dev| x1.0: MC -0.1076  formula -0.1085
+    s 0.3 |dev| x3.0: MC +2.2482  formula +2.2451
+    s 0.6 |dev| x0.5: MC -1.3343  formula -1.3332
+    s 0.6 |dev| x1.0: MC +0.2652  formula +0.2646
+    s 0.6 |dev| x3.0: MC +6.7456  formula +6.7458
+    under pi: mean heat +0.00261 (sd of mean 0.00169)
+T4  continuum limit of the thermalized readout (linear flow, d = 4, g = 2): sup_t |moments(K) - SDE| 
+    plain flow vs SDE at t = 1: |mean| 0.00e+00  |cov| 4.44e-16  (marginal preservation in the limit)
+    K =   3: |mean - SDE| 5.27e-04  |cov - SDE| 8.36e-04
+    K =   6: |mean - SDE| 3.07e-04  |cov - SDE| 5.87e-04
+    K =  12: |mean - SDE| 1.58e-04  |cov - SDE| 3.36e-04
+    K =  24: |mean - SDE| 7.07e-05  |cov - SDE| 1.55e-04
+    K =  48: |mean - SDE| 2.50e-05  |cov - SDE| 5.70e-05
+    K =  96: |mean - SDE| 8.73e-07  |cov - SDE| 1.63e-06

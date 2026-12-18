@@ -1,0 +1,60 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 1.09 | acc 79.68 NLL 0.8215 ECE 5.80 AURC 55.5 | +TS NLL 0.8132 ECE 4.24
+calB   flip                   T 1.08 | acc 80.08 NLL 0.8030 ECE 5.46 AURC 54.8 | +TS NLL 0.7967 ECE 4.09
+calB   Gam:1.58               T 0.95 | acc 79.52 NLL 0.8023 ECE 3.05 AURC 54.7 | +TS NLL 0.7997 ECE 3.98
+calB   Gam:2.45               T 0.89 | acc 79.52 NLL 0.8177 ECE 2.78 AURC 55.0 | +TS NLL 0.8019 ECE 4.14
+calB   opt:1.58               T 1.06 | acc 79.80 NLL 0.8042 ECE 5.02 AURC 54.9 | +TS NLL 0.8003 ECE 4.06
+calB   opt:2.45               T 1.05 | acc 79.72 NLL 0.8025 ECE 4.65 AURC 55.0 | +TS NLL 0.8000 ECE 3.77
+calB   opt:3.70               T 1.03 | acc 79.32 NLL 0.7990 ECE 4.32 AURC 55.3 | +TS NLL 0.7983 ECE 3.77
+-- calB 2500 images 43s
+test   base                   T 1.09 | acc 81.28 NLL 0.7683 ECE 3.65 AURC 49.4 | +TS NLL 0.7668 ECE 2.57
+test   flip                   T 1.08 | acc 81.32 NLL 0.7555 ECE 3.38 AURC 47.8 | +TS NLL 0.7548 ECE 2.50
+test   Gam:1.58               T 0.95 | acc 81.28 NLL 0.7628 ECE 2.47 AURC 49.1 | +TS NLL 0.7564 ECE 2.71
+test   Gam:2.45               T 0.89 | acc 81.08 NLL 0.7895 ECE 3.84 AURC 50.1 | +TS NLL 0.7651 ECE 2.43
+test   opt:1.58               T 1.06 | acc 80.84 NLL 0.7601 ECE 2.80 AURC 50.1 | +TS NLL 0.7607 ECE 2.27
+test   opt:2.45               T 1.05 | acc 80.84 NLL 0.7581 ECE 3.30 AURC 50.3 | +TS NLL 0.7592 ECE 2.43
+test   opt:3.70               T 1.03 | acc 81.24 NLL 0.7572 ECE 3.28 AURC 50.1 | +TS NLL 0.7583 ECE 2.53
+-- test 2500 images 47s
+v2     base                   T 1.09 | acc 68.04 NLL 1.3797 ECE 10.06 AURC 110.8 | +TS NLL 1.3568 ECE 7.32
+v2     flip                   T 1.08 | acc 68.28 NLL 1.3546 ECE 9.38 AURC 108.9 | +TS NLL 1.3364 ECE 6.88
+v2     Gam:1.58               T 0.95 | acc 68.08 NLL 1.3267 ECE 5.07 AURC 108.2 | +TS NLL 1.3281 ECE 6.73
+v2     Gam:2.45               T 0.89 | acc 68.20 NLL 1.3382 ECE 3.04 AURC 107.8 | +TS NLL 1.3284 ECE 6.27
+v2     opt:1.58               T 1.06 | acc 68.12 NLL 1.3403 ECE 8.85 AURC 108.3 | +TS NLL 1.3272 ECE 6.94
+v2     opt:2.45               T 1.05 | acc 68.12 NLL 1.3334 ECE 8.59 AURC 108.0 | +TS NLL 1.3239 ECE 6.98
+v2     opt:3.70               T 1.03 | acc 68.24 NLL 1.3280 ECE 7.73 AURC 107.1 | +TS NLL 1.3235 ECE 6.89
+-- v2 2500 images 50s
+sketch base                   T 1.09 | acc 36.00 NLL 3.7041 ECE 22.01 AURC 391.3 | +TS NLL 3.5997 ECE 17.49
+sketch flip                   T 1.08 | acc 36.00 NLL 3.6555 ECE 21.34 AURC 387.5 | +TS NLL 3.5675 ECE 17.32
+sketch Gam:1.58               T 0.95 | acc 36.16 NLL 3.4844 ECE 14.26 AURC 376.0 | +TS NLL 3.5216 ECE 16.80
+sketch Gam:2.45               T 0.89 | acc 36.40 NLL 3.4429 ECE 9.93 AURC 371.0 | +TS NLL 3.5052 ECE 15.91
+sketch opt:1.58               T 1.06 | acc 36.64 NLL 3.5970 ECE 21.28 AURC 378.8 | +TS NLL 3.5242 ECE 18.19
+sketch opt:2.45               T 1.05 | acc 36.24 NLL 3.5768 ECE 21.03 AURC 379.3 | +TS NLL 3.5205 ECE 18.57
+sketch opt:3.70               T 1.03 | acc 36.40 NLL 3.5474 ECE 19.62 AURC 377.4 | +TS NLL 3.5182 ECE 18.26
+-- sketch 2500 images 51s
+r      base                   T 1.09 | acc 48.12 NLL 2.6511 ECE 7.16 AURC 214.2 | +TS NLL 2.6267 ECE 4.66
+r      flip                   T 1.08 | acc 48.48 NLL 2.6169 ECE 6.85 AURC 210.6 | +TS NLL 2.5966 ECE 4.43
+r      Gam:1.58               T 0.95 | acc 48.96 NLL 2.5700 ECE 3.88 AURC 205.2 | +TS NLL 2.5747 ECE 4.66
+r      Gam:2.45               T 0.89 | acc 49.16 NLL 2.5724 ECE 2.91 AURC 204.9 | +TS NLL 2.5729 ECE 4.57
+r      opt:1.58               T 1.06 | acc 49.00 NLL 2.5909 ECE 7.20 AURC 204.9 | +TS NLL 2.5720 ECE 5.17
+r      opt:2.45               T 1.05 | acc 49.20 NLL 2.5865 ECE 6.63 AURC 204.5 | +TS NLL 2.5718 ECE 5.20
+r      opt:3.70               T 1.03 | acc 49.32 NLL 2.5778 ECE 6.01 AURC 203.4 | +TS NLL 2.5704 ECE 5.20
+-- r 2500 images 41s
+a      base                   T 1.09 | acc 25.44 NLL 3.6718 ECE 26.20 AURC 626.9 | +TS NLL 3.5723 ECE 21.77
+a      flip                   T 1.08 | acc 26.04 NLL 3.6135 ECE 25.84 AURC 622.6 | +TS NLL 3.5275 ECE 21.82
+a      Gam:1.58               T 0.95 | acc 25.96 NLL 3.5045 ECE 18.30 AURC 623.0 | +TS NLL 3.5440 ECE 20.80
+a      Gam:2.45               T 0.89 | acc 25.16 NLL 3.4917 ECE 15.40 AURC 629.2 | +TS NLL 3.5688 ECE 20.64
+a      opt:1.58               T 1.06 | acc 26.84 NLL 3.5719 ECE 24.98 AURC 608.0 | +TS NLL 3.5043 ECE 21.85
+a      opt:2.45               T 1.05 | acc 26.48 NLL 3.5565 ECE 24.69 AURC 609.8 | +TS NLL 3.5038 ECE 22.20
+a      opt:3.70               T 1.03 | acc 26.32 NLL 3.5545 ECE 23.57 AURC 613.1 | +TS NLL 3.5262 ECE 22.20
+-- a 2500 images 51s
+c      base                   T 1.09 | acc 58.48 NLL 2.0075 ECE 11.74 AURC 167.7 | +TS NLL 1.9744 ECE 8.02
+c      flip                   T 1.08 | acc 58.64 NLL 1.9631 ECE 10.73 AURC 164.6 | +TS NLL 1.9383 ECE 7.62
+c      Gam:1.58               T 0.95 | acc 59.44 NLL 1.9062 ECE 5.88 AURC 156.3 | +TS NLL 1.9105 ECE 7.26
+c      Gam:2.45               T 0.89 | acc 59.60 NLL 1.9173 ECE 3.12 AURC 154.7 | +TS NLL 1.9104 ECE 6.71
+c      opt:1.58               T 1.06 | acc 59.68 NLL 1.9400 ECE 10.37 AURC 158.8 | +TS NLL 1.9177 ECE 7.85
+c      opt:2.45               T 1.05 | acc 59.84 NLL 1.9325 ECE 9.82 AURC 157.9 | +TS NLL 1.9154 ECE 7.80
+c      opt:3.70               T 1.03 | acc 59.64 NLL 1.9256 ECE 9.08 AURC 158.1 | +TS NLL 1.9171 ECE 7.96
+-- c 2500 images 52s
+DONE

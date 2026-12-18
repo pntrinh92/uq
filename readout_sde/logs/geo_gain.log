@@ -1,0 +1,63 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+done teacher
+done FM,clean(r1)
+done FM,multi-step(r1_ms)
+done noFM,clean(r4)
+done noFM,drop-path(r2)
+done FM,drop-path(r3)
+done FMfix,drop-path(r6)
+done FM,OU-noise(sdeA)
+done noFM,OU-noise(sdeC)
+done noFM,OU-noise,ViT-init(sdeD)
+done FM,OU,dropout-target(sdeF)
+
+A) gain G = rms change of the centred logits per unit of whitened noise, eta = 0.1 (median image), by depth of the perturbation
+                                      b1     b2     b3     b4     b5     b6     b7     b8     b9     b10    b11     mean   ratio to the first model
+teacher                        ID       1.58   2.35   3.46   4.70   5.85   6.76   7.52   8.24   9.03  10.01  15.43   6.81   1.00
+FM,clean(r1)                   ID       1.57   2.29   3.34   4.58   5.70   6.59   7.40   8.13   9.09  10.41  16.28   6.85   0.99
+FM,multi-step(r1_ms)           ID       1.56   2.28   3.34   4.54   5.63   6.54   7.37   8.14   9.04  10.45  16.57   6.86   0.99
+noFM,clean(r4)                 ID       1.42   2.08   3.06   4.10   5.03   5.85   6.51   7.15   7.75   8.74  13.75   5.95   0.87
+noFM,drop-path(r2)             ID       1.33   1.92   2.78   3.74   4.57   5.30   5.95   6.50   6.95   7.56  11.45   5.28   0.79
+FM,drop-path(r3)               ID       1.40   1.98   2.91   3.93   4.87   5.54   6.25   6.81   7.32   8.05  12.24   5.57   0.83
+FMfix,drop-path(r6)            ID       1.39   2.03   2.97   3.96   4.99   5.76   6.41   6.97   7.41   8.00  12.24   5.65   0.84
+FM,OU-noise(sdeA)              ID       1.51   2.18   3.21   4.29   5.38   6.17   6.94   7.72   8.75   9.96  15.74   6.53   0.95
+noFM,OU-noise(sdeC)            ID       1.49   2.15   3.10   4.23   5.27   6.09   6.83   7.60   8.59   9.82  15.57   6.43   0.93
+noFM,OU-noise,ViT-init(sdeD)   ID       1.52   2.22   3.27   4.39   5.44   6.22   6.88   7.63   8.41   9.36  14.59   6.36   0.93
+FM,OU,dropout-target(sdeF)     ID       1.38   1.98   2.85   3.86   4.76   5.59   6.36   7.10   7.90   9.19  14.76   5.98   0.86
+teacher                        shift    1.26   1.84   2.73   3.71   4.66   5.52   6.22   6.88   7.48   8.48  13.13   5.63   1.00
+FM,clean(r1)                   shift    1.28   1.86   2.72   3.75   4.69   5.57   6.35   7.04   7.70   8.80  13.94   5.79   1.02
+FM,multi-step(r1_ms)           shift    1.26   1.85   2.72   3.74   4.64   5.52   6.28   6.99   7.68   8.80  13.93   5.76   1.01
+noFM,clean(r4)                 shift    1.16   1.69   2.49   3.34   4.17   4.94   5.60   6.17   6.65   7.54  11.97   5.06   0.90
+noFM,drop-path(r2)             shift    1.16   1.72   2.54   3.37   4.17   4.91   5.56   6.06   6.41   7.00  10.69   4.87   0.89
+FM,drop-path(r3)               shift    1.21   1.77   2.66   3.56   4.40   5.17   5.83   6.38   6.78   7.48  11.43   5.15   0.93
+FMfix,drop-path(r6)            shift    1.19   1.79   2.68   3.58   4.47   5.28   5.95   6.44   6.81   7.40  11.23   5.17   0.94
+FM,OU-noise(sdeA)              shift    1.23   1.78   2.59   3.55   4.40   5.17   5.91   6.60   7.35   8.48  13.51   5.51   0.97
+noFM,OU-noise(sdeC)            shift    1.21   1.73   2.52   3.45   4.29   5.06   5.79   6.48   7.21   8.28  13.24   5.39   0.95
+noFM,OU-noise,ViT-init(sdeD)   shift    1.21   1.76   2.59   3.48   4.33   5.10   5.73   6.36   6.99   7.91  12.44   5.26   0.94
+FM,OU,dropout-target(sdeF)     shift    1.12   1.62   2.36   3.25   4.02   4.79   5.48   6.12   6.69   7.71  12.35   5.05   0.89
+
+B) at the size of the thermostat noise (eta = 0.6), mean over depths: mutual information and entropy change of the perturbed prediction; error detection
+                                MI test  shift | dH test  shift | error AUROC 1-conf: test shift | MI: test shift | MI inside confidence deciles: test shift
+teacher                          0.0055 0.0095 |  0.0226 0.0414 |                       87.2  83.9 |     85.4  78.0 |                                 53.2  51.9
+FM,clean(r1)                     0.0047 0.0092 |  0.0241 0.0435 |                       87.0  83.6 |     84.4  78.4 |                                 51.3  51.6
+FM,multi-step(r1_ms)             0.0043 0.0088 |  0.0250 0.0433 |                       87.5  83.7 |     84.2  78.2 |                                 53.1  51.9
+noFM,clean(r4)                   0.0035 0.0069 |  0.0168 0.0322 |                       87.5  83.8 |     85.2  78.5 |                                 48.8  52.9
+noFM,drop-path(r2)               0.0045 0.0090 |  0.0146 0.0331 |                       86.4  84.3 |     84.4  78.1 |                                 49.4  52.4
+FM,drop-path(r3)                 0.0048 0.0100 |  0.0190 0.0356 |                       86.6  83.1 |     83.9  77.8 |                                 50.1  54.5
+FMfix,drop-path(r6)              0.0050 0.0097 |  0.0171 0.0333 |                       86.7  83.8 |     84.4  79.0 |                                 50.4  53.1
+FM,OU-noise(sdeA)                0.0044 0.0087 |  0.0237 0.0417 |                       87.3  83.2 |     84.7  77.6 |                                 52.7  52.2
+noFM,OU-noise(sdeC)              0.0043 0.0082 |  0.0239 0.0401 |                       87.2  83.6 |     85.1  78.4 |                                 54.2  53.0
+noFM,OU-noise,ViT-init(sdeD)     0.0050 0.0086 |  0.0221 0.0392 |                       87.4  83.3 |     85.6  76.9 |                                 53.3  50.7
+FM,OU,dropout-target(sdeF)       0.0032 0.0067 |  0.0212 0.0335 |                       87.2  83.6 |     83.8  78.1 |                                 51.2  51.8
+
+C) same noise, same image: correlation over images of log G(model) with log G(first model), mean over depths (ID, shift)
+FM,clean(r1)                   0.914 0.890
+FM,multi-step(r1_ms)           0.889 0.865
+noFM,clean(r4)                 0.906 0.879
+noFM,drop-path(r2)             0.777 0.779
+FM,drop-path(r3)               0.764 0.765
+FMfix,drop-path(r6)            0.789 0.796
+FM,OU-noise(sdeA)              0.914 0.895
+noFM,OU-noise(sdeC)            0.919 0.895
+noFM,OU-noise,ViT-init(sdeD)   0.974 0.961
+FM,OU,dropout-target(sdeF)     0.861 0.823

@@ -1,0 +1,15 @@
+18:47 start cf_r6 (try 1)
+18:48 end cf_r6 rc=1
+18:50 start cf_r6 (try 2)
+18:54 end cf_r6 rc=0
+18:54 start cf_r2 (try 1)
+19:00 end cf_r2 rc=0
+19:00 start cf_r3 (try 1)
+19:04 end cf_r3 rc=0
+19:04 start cf_teacher (try 1)
+19:09 end cf_teacher rc=0
+19:09 start cf_BF (try 1)
+19:15 end cf_BF rc=0
+19:16 start cf_r4 (try 1)
+19:22 end cf_r4 rc=0
+19:22 lane q25 done (cf:in_r6_fmfix_dp:12=cf_r6 cf:in_r2_sd:12=cf_r2 cf:in_r3_fmdp:12=cf_r3 vit_base_patch16_224.orig_in21k_ft_in1k=cf_teacher cf:sdeB_r1_dp+sdeF_r1_bma:12=cf_BF cf:in_r4_plain:12=cf_r4)

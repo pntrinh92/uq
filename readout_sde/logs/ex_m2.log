@@ -1,0 +1,61 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 1.07 | acc 81.44 NLL 0.7116 ECE 4.66 AURC 44.9 | +TS NLL 0.7073 ECE 3.36
+calB   Gam:2.45               T 0.95 | acc 81.40 NLL 0.7060 ECE 3.30 AURC 45.7 | +TS NLL 0.7036 ECE 3.49
+calB   Gam:3.70               T 0.89 | acc 81.04 NLL 0.7233 ECE 2.68 AURC 46.6 | +TS NLL 0.7108 ECE 3.71
+calB   opt:2.45               T 1.05 | acc 81.52 NLL 0.7004 ECE 4.29 AURC 45.3 | +TS NLL 0.6979 ECE 3.35
+calB   opt:3.70               T 1.05 | acc 81.48 NLL 0.7024 ECE 4.32 AURC 45.4 | +TS NLL 0.7006 ECE 3.31
+calB   opt:5                  T 1.03 | acc 81.24 NLL 0.7037 ECE 3.91 AURC 45.5 | +TS NLL 0.7031 ECE 3.39
+-- calB 2500 images 80s
+test   base                   T 1.07 | acc 82.20 NLL 0.7084 ECE 3.59 AURC 43.0 | +TS NLL 0.7046 ECE 3.00
+test   Gam:2.45               T 0.95 | acc 82.16 NLL 0.7031 ECE 2.25 AURC 42.9 | +TS NLL 0.6995 ECE 2.61
+test   Gam:3.70               T 0.89 | acc 82.24 NLL 0.7205 ECE 3.63 AURC 43.0 | +TS NLL 0.7051 ECE 2.57
+test   opt:2.45               T 1.05 | acc 81.60 NLL 0.7013 ECE 3.20 AURC 43.5 | +TS NLL 0.6995 ECE 2.14
+test   opt:3.70               T 1.05 | acc 81.92 NLL 0.7020 ECE 3.29 AURC 43.5 | +TS NLL 0.7009 ECE 2.44
+test   opt:5                  T 1.03 | acc 82.24 NLL 0.7044 ECE 2.73 AURC 43.2 | +TS NLL 0.7041 ECE 2.50
+-- test 2500 images 80s
+v2     base                   T 1.07 | acc 71.56 NLL 1.2516 ECE 7.16 AURC 95.7 | +TS NLL 1.2342 ECE 5.23
+v2     Gam:2.45               T 0.95 | acc 71.88 NLL 1.2019 ECE 4.20 AURC 92.2 | +TS NLL 1.2047 ECE 4.97
+v2     Gam:3.70               T 0.89 | acc 71.60 NLL 1.2140 ECE 4.24 AURC 92.6 | +TS NLL 1.2096 ECE 4.98
+v2     opt:2.45               T 1.05 | acc 71.60 NLL 1.2102 ECE 6.57 AURC 92.5 | +TS NLL 1.1989 ECE 5.23
+v2     opt:3.70               T 1.05 | acc 71.44 NLL 1.2095 ECE 6.34 AURC 92.7 | +TS NLL 1.2008 ECE 5.13
+v2     opt:5                  T 1.03 | acc 71.56 NLL 1.2066 ECE 5.78 AURC 92.4 | +TS NLL 1.2022 ECE 5.04
+-- v2 2500 images 82s
+sketch base                   T 1.07 | acc 34.52 NLL 3.6105 ECE 17.21 AURC 395.9 | +TS NLL 3.5486 ECE 13.89
+sketch Gam:2.45               T 0.95 | acc 35.76 NLL 3.4548 ECE 10.74 AURC 381.6 | +TS NLL 3.4855 ECE 12.96
+sketch Gam:3.70               T 0.89 | acc 35.60 NLL 3.4399 ECE 8.35 AURC 380.6 | +TS NLL 3.4895 ECE 12.95
+sketch opt:2.45               T 1.05 | acc 35.76 NLL 3.5273 ECE 16.66 AURC 381.0 | +TS NLL 3.4782 ECE 14.09
+sketch opt:3.70               T 1.05 | acc 36.00 NLL 3.5081 ECE 15.76 AURC 378.5 | +TS NLL 3.4691 ECE 13.74
+sketch opt:5                  T 1.03 | acc 36.08 NLL 3.4920 ECE 14.72 AURC 377.1 | +TS NLL 3.4704 ECE 13.45
+-- sketch 2500 images 79s
+r      base                   T 1.07 | acc 45.92 NLL 2.7826 ECE 8.35 AURC 233.7 | +TS NLL 2.7502 ECE 5.79
+r      Gam:2.45               T 0.95 | acc 47.40 NLL 2.6865 ECE 3.47 AURC 222.3 | +TS NLL 2.7005 ECE 4.86
+r      Gam:3.70               T 0.89 | acc 46.96 NLL 2.6819 ECE 2.74 AURC 221.7 | +TS NLL 2.7024 ECE 5.34
+r      opt:2.45               T 1.05 | acc 47.08 NLL 2.7324 ECE 7.92 AURC 224.8 | +TS NLL 2.7072 ECE 5.95
+r      opt:3.70               T 1.05 | acc 47.28 NLL 2.7231 ECE 7.38 AURC 223.5 | +TS NLL 2.7028 ECE 5.73
+r      opt:5                  T 1.03 | acc 47.64 NLL 2.7078 ECE 6.35 AURC 221.0 | +TS NLL 2.6969 ECE 5.37
+-- r 2500 images 82s
+a      base                   T 1.07 | acc 30.72 NLL 3.3266 ECE 21.59 AURC 531.8 | +TS NLL 3.2570 ECE 18.08
+a      Gam:2.45               T 0.95 | acc 31.16 NLL 3.2005 ECE 15.46 AURC 529.1 | +TS NLL 3.2374 ECE 17.87
+a      Gam:3.70               T 0.89 | acc 31.24 NLL 3.2030 ECE 13.68 AURC 532.5 | +TS NLL 3.2687 ECE 17.60
+a      opt:2.45               T 1.05 | acc 32.08 NLL 3.2399 ECE 20.89 AURC 515.8 | +TS NLL 3.1882 ECE 18.44
+a      opt:3.70               T 1.05 | acc 32.16 NLL 3.2433 ECE 20.41 AURC 516.7 | +TS NLL 3.2010 ECE 18.47
+a      opt:5                  T 1.03 | acc 31.60 NLL 3.2452 ECE 19.22 AURC 520.3 | +TS NLL 3.2214 ECE 17.88
+-- a 2500 images 83s
+c      base                   T 1.07 | acc 58.76 NLL 1.9497 ECE 8.42 AURC 155.4 | +TS NLL 1.9308 ECE 6.13
+c      Gam:2.45               T 0.95 | acc 60.56 NLL 1.8558 ECE 3.77 AURC 143.7 | +TS NLL 1.8580 ECE 4.97
+c      Gam:3.70               T 0.89 | acc 60.44 NLL 1.8724 ECE 2.98 AURC 144.8 | +TS NLL 1.8644 ECE 4.88
+c      opt:2.45               T 1.05 | acc 60.48 NLL 1.8765 ECE 7.26 AURC 143.8 | +TS NLL 1.8621 ECE 5.51
+c      opt:3.70               T 1.05 | acc 60.36 NLL 1.8719 ECE 7.45 AURC 144.6 | +TS NLL 1.8608 ECE 5.67
+c      opt:5                  T 1.03 | acc 60.40 NLL 1.8670 ECE 6.56 AURC 144.4 | +TS NLL 1.8615 ECE 5.59
+-- c 2500 images 82s
+DONE
+guard calB: base agrees with sw_orig on 100.00% of 2500
+guard test: base agrees with sw_orig on 100.00% of 2500
+guard v2: base agrees with sw_orig on 100.00% of 2500
+guard sketch: base agrees with sw_orig on 100.00% of 2500
+guard r: base agrees with sw_orig on 100.00% of 2500
+guard a: base agrees with sw_orig on 100.00% of 2500
+guard c: base agrees with sw_orig on 100.00% of 2500
+solver residual (rms, units of the training law): b5/0.5:0.0078 b6/0.5:0.0075 b7/0.5:0.0074 b8/0.5:0.0059 b9/0.5:0.0088 b10/0.5:0.0026 b11/0.5:0.0037 b12/0.5:0.0100

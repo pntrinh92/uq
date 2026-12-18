@@ -1,0 +1,7 @@
+flow:r1_ms:12: K=12 h=1.000 | acc env 80.20
+  vit(x) vs env: max |dlogit| 0.000e+00, argmax agreement 1.0000
+  particle (no kernel) softmax vs env softmax: max |dp| 2.388e-02, argmax agreement 0.9990
+  folded timm ViT vs field: max |dlogit| 6.250e-02, argmax agreement 0.9980, acc folded 80.00
+flow:r1_ms:24: K=24 h=0.500 | acc env 79.60
+  vit(x) vs env: max |dlogit| 0.000e+00, argmax agreement 1.0000
+  particle (no kernel) softmax vs env softmax: max |dp| 1.561e-02, argmax agreement 0.9990

@@ -1,0 +1,30 @@
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 0.86 | acc 81.52 NLL 0.8328 ECE 6.24 AURC 57.7 | +TS NLL 0.7756 ECE 4.06
+calB   ou:0.8+flip            T 0.71 | acc 81.76 NLL 1.0150 ECE 22.04 AURC 51.9 | +TS NLL 0.7478 ECE 4.10
+-- calB 5000 images 11s
+test   base                   T 0.86 | acc 82.24 NLL 0.8097 ECE 6.56 AURC 57.3 | +TS NLL 0.7489 ECE 3.53
+test   ou:0.8+flip            T 0.71 | acc 82.77 NLL 0.9944 ECE 23.22 AURC 47.3 | +TS NLL 0.7141 ECE 3.10
+-- test 10000 images 19s
+v2     base                   T 0.86 | acc 71.43 NLL 1.3951 ECE 3.62 AURC 117.8 | +TS NLL 1.3856 ECE 8.69
+v2     ou:0.8+flip            T 0.71 | acc 71.42 NLL 1.5286 ECE 18.60 AURC 99.2 | +TS NLL 1.3048 ECE 7.76
+-- v2 10000 images 25s
+sketch base                   T 0.86 | acc 33.01 NLL 4.0685 ECE 14.57 AURC 428.5 | +TS NLL 4.3137 ECE 25.25
+sketch ou:0.8+flip            T 0.71 | acc 34.67 NLL 3.8813 ECE 4.32 AURC 388.2 | +TS NLL 3.9966 ECE 18.86
+-- sketch 10000 images 25s
+r      base                   T 0.86 | acc 45.21 NLL 2.8599 ECE 4.03 AURC 253.5 | +TS NLL 2.9160 ECE 9.35
+r      ou:0.8+flip            T 0.71 | acc 46.78 NLL 2.8664 ECE 9.99 AURC 232.7 | +TS NLL 2.8034 ECE 5.08
+-- r 10000 images 22s
+a      base                   T 0.86 | acc 27.36 NLL 3.5264 ECE 20.44 AURC 614.8 | +TS NLL 3.7149 ECE 27.99
+a      ou:0.8+flip            T 0.71 | acc 27.80 NLL 3.4283 ECE 10.97 AURC 603.4 | +TS NLL 3.5586 ECE 23.02
+-- a 7500 images 12s
+c      base                   T 0.86 | acc 61.79 NLL 1.9948 ECE 7.49 AURC 181.1 | +TS NLL 1.9405 ECE 5.35
+c      ou:0.8+flip            T 0.71 | acc 62.91 NLL 2.1207 ECE 22.44 AURC 152.6 | +TS NLL 1.8242 ECE 4.64
+-- c 15000 images 28s
+imagenet_o base                   msp 64.0/92  gen 72.3/82  vim 75.6/64  energy 61.2/95  maxlogit 61.9/95  maha 76.1/62  rmaha 76.3/63  umsum 78.1/67  knn 77.0/65  ent 65.5/93
+imagenet_o ou:0.8+flip            msp 68.3/88  heat_g 76.2/72  heat_m 79.5/63  work_g 83.2/57  work_m 85.3/48  ent 70.2/88  mi 74.0/71
+-- imagenet_o 2000 images 4s
+dtd        base                   msp 81.0/70  gen 86.0/56  vim 83.5/56  energy 76.8/86  maxlogit 79.5/86  maha 82.9/61  rmaha 84.7/53  umsum 94.1/30  knn 86.7/53  ent 82.6/73
+dtd        ou:0.8+flip            msp 80.2/81  heat_g 91.0/42  heat_m 92.6/35  work_g 94.3/25  work_m 94.7/24  ent 79.8/84  mi 76.9/77
+-- dtd 2820 images 4s
+DONE

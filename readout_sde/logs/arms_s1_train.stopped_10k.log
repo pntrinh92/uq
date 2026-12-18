@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+training pool: 1281167 cached images
+s1: vit_base_patch16_224.orig_in21k_ft_in1k, arms ['D_dp', 'E_dp', 'F_dp'], 85M parameters each, steps 10000, lr 0.0001, batch 32 + 64, drop-path 0.1, Gamma <= 5.0, lam_kl 0.1, seed 1
+{'step': 0, 'sec': 4, 'gb': 5.4, 'D_dp': {'state': 0.4405, 'kl': 1.5711}, 'E_dp': {'fm': 0.321, 'state': 0.4405, 'kl': 1.5711}, 'F_dp': {'bm': 0.0, 'state': 0.4405, 'kl': 1.5711}}
+{'step': 200, 'sec': 72, 'gb': 6.8, 'D_dp': {'state': 0.3494, 'kl': 0.444}, 'E_dp': {'fm': 0.3438, 'state': 0.353, 'kl': 0.4563}, 'F_dp': {'bm': 0.0035, 'state': 0.3512, 'kl': 0.4518}}
+{'step': 400, 'sec': 137, 'gb': 6.8, 'D_dp': {'state': 0.3452, 'kl': 0.5731}, 'E_dp': {'fm': 0.3028, 'state': 0.3516, 'kl': 0.6522}, 'F_dp': {'bm': 0.0067, 'state': 0.3494, 'kl': 0.5952}}

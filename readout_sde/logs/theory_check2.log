@@ -1,0 +1,31 @@
+T5  OU keeps mean / covariance of non-Gaussian laws (d = 6, 2e6 samples, a = 0.7)
+    student-t(3)  OU            |mean change| 0.0021   max |cov change| / max|cov| 0.0010
+    student-t(3)  noise only    |mean change| 0.0021   max |cov change| / max|cov| 0.5087
+    student-t(3)  friction only |mean change| 0.0000   max |cov change| / max|cov| 0.5100
+    skewed (exp)  OU            |mean change| 0.0043   max |cov change| / max|cov| 0.0010
+    skewed (exp)  noise only    |mean change| 0.0043   max |cov change| / max|cov| 0.5111
+    skewed (exp)  friction only |mean change| 0.0000   max |cov change| / max|cov| 0.5100
+    mixture       OU            |mean change| 0.0008   max |cov change| / max|cov| 0.0012
+    mixture       noise only    |mean change| 0.0008   max |cov change| / max|cov| 0.5112
+    mixture       friction only |mean change| 0.0000   max |cov change| / max|cov| 0.5100
+T6  KL(nu K || pi) / KL(nu || pi) for non-Gaussian nu (grid quadrature), bound a^2
+    a = 0.9: worst ratio 0.8071  <= a^2 = 0.8100: True
+    a = 0.7: worst ratio 0.4841  <= a^2 = 0.4900: True
+    a = 0.5: worst ratio 0.2452  <= a^2 = 0.2500: True
+T7  first law path by path (random potentials, 1000 paths, 11 steps)
+    max |W - (U_K(c_K) - U_0(c_0) + Q)| over paths = 4.26e-14
+T8  linear response of the heat for a mixture potential (d = 4): MC E[Q|c] vs -(s^2/2) L U(c)
+    s 0.1: MC +0.17774   linear response +0.18258
+    s 0.1: MC +0.05197   linear response +0.05307
+    s 0.1: MC +0.28100   linear response +0.28305
+    s 0.2: MC +0.54060   linear response +0.73030
+    s 0.2: MC +0.20544   linear response +0.21228
+    s 0.2: MC +1.12975   linear response +1.13220
+    s 0.4: MC +1.14508   linear response +2.92121
+    s 0.4: MC +0.75318   linear response +0.84913
+    s 0.4: MC +4.42314   linear response +4.52879
+T9  state-dependent rate D(w) = 1 + 2 softplus((|w|^2 - d)/sqrt(2d)), d = 20, N(0, I), OU time 1, 4e5 samples
+    steps   1:  no Ito term  E|w|^2-d -0.104 Var-2d -0.21   |  with Ito term  E|w|^2-d +3.597 Var-2d +22.69
+    steps   4:  no Ito term  E|w|^2-d -1.080 Var-2d -3.16   |  with Ito term  E|w|^2-d +1.422 Var-2d +7.69
+    steps  16:  no Ito term  E|w|^2-d -1.855 Var-2d -6.62   |  with Ito term  E|w|^2-d +0.398 Var-2d +3.43
+    steps  64:  no Ito term  E|w|^2-d -2.057 Var-2d -8.24   |  with Ito term  E|w|^2-d +0.095 Var-2d +0.91

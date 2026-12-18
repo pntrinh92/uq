@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 0.86 | acc 81.52 NLL 0.8328 ECE 6.24 AURC 57.7 | +TS NLL 0.7756 ECE 4.06
+calB   mcd:0.01:8             T 0.84 | acc 81.48 NLL 0.8311 ECE 7.70 AURC 55.9 | +TS NLL 0.7584 ECE 4.02
+calB   mcd:0.03:8             T 0.82 | acc 81.28 NLL 0.8652 ECE 10.39 AURC 56.1 | +TS NLL 0.7686 ECE 3.29
+calB   mcd:0.05:8             T 0.80 | acc 80.24 NLL 0.9255 ECE 12.47 AURC 55.5 | +TS NLL 0.8062 ECE 3.10
+calB   mcd:0.1:8              T 0.76 | acc 75.54 NLL 1.1816 ECE 17.27 AURC 76.4 | +TS NLL 1.0014 ECE 2.73
+calB   mcd:0.2:8              T 0.69 | acc 50.90 NLL 2.5939 ECE 23.44 AURC 239.9 | +TS NLL 2.2379 ECE 2.72
+calB   mcd:0.3:8              T 0.76 | acc 11.06 NLL 5.0484 ECE 3.03 AURC 800.0 | +TS NLL 4.8994 ECE 8.28
+-- calB 5000 images 111s
+DONE

@@ -1,0 +1,30 @@
+15:21 waiting: GPU 6 free 7889 MiB < 9500
+15:23 waiting: GPU 6 free 9263 MiB < 9500
+15:25 waiting: GPU 6 free 9043 MiB < 9500
+15:27 waiting: GPU 6 free 7467 MiB < 9500
+15:29 waiting: GPU 6 free 7175 MiB < 9500
+15:31 waiting: GPU 6 free 5775 MiB < 9500
+15:33 waiting: GPU 6 free 7267 MiB < 9500
+15:35 waiting: GPU 6 free 7167 MiB < 9500
+15:37 waiting: GPU 6 free 4007 MiB < 9500
+15:39 waiting: GPU 6 free 7301 MiB < 9500
+15:41 waiting: GPU 6 free 7301 MiB < 9500
+15:43 waiting: GPU 6 free 7301 MiB < 9500
+15:45 waiting: GPU 6 free 5886 MiB < 9500
+15:47 waiting: GPU 6 free 5994 MiB < 9500
+15:49 waiting: GPU 6 free 5994 MiB < 9500
+15:51 waiting: GPU 6 free 6110 MiB < 9500
+15:53 waiting: GPU 6 free 7529 MiB < 9500
+15:55 waiting: GPU 6 free 5988 MiB < 9500
+15:57 waiting: GPU 6 free 5984 MiB < 9500
+15:59 waiting: GPU 6 free 6222 MiB < 9500
+16:01 waiting: GPU 6 free 5580 MiB < 9500
+16:03 waiting: GPU 6 free 5522 MiB < 9500
+16:05 waiting: GPU 6 free 6674 MiB < 9500
+16:07 waiting: GPU 6 free 4892 MiB < 9500
+16:09 waiting: GPU 6 free 7533 MiB < 9500
+16:11 waiting: GPU 6 free 7753 MiB < 9500
+16:13 waiting: GPU 6 free 7753 MiB < 9500
+16:15 waiting: GPU 6 free 7531 MiB < 9500
+16:17 start sched_vitl
+16:39 end sched_vitl rc=0

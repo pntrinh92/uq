@@ -1,0 +1,40 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 1.07 | acc 81.48 NLL 0.7038 ECE 4.45 AURC 44.2 | +TS NLL 0.6995 ECE 3.10
+calB   ou:0.7                 T 0.96 | acc 81.46 NLL 0.6947 ECE 2.69 AURC 44.8 | +TS NLL 0.6935 ECE 3.21
+calB   opt:2.5                T 1.04 | acc 81.54 NLL 0.6906 ECE 3.59 AURC 44.1 | +TS NLL 0.6890 ECE 2.77
+-- calB 5000 images 17s
+test   base                   T 1.07 | acc 81.70 NLL 0.6933 ECE 3.82 AURC 44.9 | +TS NLL 0.6907 ECE 2.77
+test   ou:0.7                 T 0.96 | acc 81.87 NLL 0.6863 ECE 1.89 AURC 44.9 | +TS NLL 0.6841 ECE 2.14
+test   opt:2.5                T 1.04 | acc 81.97 NLL 0.6795 ECE 2.83 AURC 44.2 | +TS NLL 0.6789 ECE 2.07
+-- test 10000 images 29s
+ninco      base                   msp 87.0/48  gen 90.2/39  vim 92.7/34  energy 91.8/36  maxlogit 91.5/38  maha 93.1/31  rmaha 92.5/32  umsum 78.5/62  knn 89.4/39  ent 89.7/46
+ninco      ou:0.7                 msp 87.3/50  heat_g 63.0/87  heat_m 67.2/80  work_g 75.7/71  work_m 88.6/41  ent 89.7/46  mi 80.0/51
+ninco      opt:2.5                msp 86.9/50  heat_g 65.7/84  heat_m 67.9/80  work_g 81.4/61  work_m 91.4/36  ent 89.7/47  mi 79.3/51
+-- ninco 5879 images 12s
+ssb_hard   base                   msp 78.9/66  gen 83.1/58  vim 87.9/52  energy 87.9/49  maxlogit 87.0/50  maha 84.1/61  rmaha 81.1/68  umsum 69.6/78  knn 81.1/63  ent 82.1/63
+ssb_hard   ou:0.7                 msp 77.1/72  heat_g 52.6/93  heat_m 55.3/91  work_g 65.9/82  work_m 76.7/73  ent 80.0/71  mi 71.3/73
+ssb_hard   opt:2.5                msp 77.5/71  heat_g 54.9/93  heat_m 56.2/91  work_g 71.6/76  work_m 80.2/69  ent 80.5/70  mi 71.7/71
+-- ssb_hard 12250 images 25s
+inaturalist base                   msp 96.3/23  gen 97.5/10  vim 99.5/2  energy 98.6/7  maxlogit 98.4/8  maha 99.7/1  rmaha 99.1/4  umsum 89.2/35  knn 98.4/8  ent 97.8/12
+inaturalist ou:0.7                 msp 97.1/17  heat_g 68.6/73  heat_m 73.4/64  work_g 89.8/31  work_m 96.9/9  ent 98.4/8  mi 90.5/21
+inaturalist opt:2.5                msp 96.5/21  heat_g 71.8/71  heat_m 74.5/65  work_g 95.3/18  work_m 98.7/4  ent 98.1/9  mi 89.4/24
+-- inaturalist 10000 images 20s
+openimage_o base                   msp 92.4/36  gen 95.2/19  vim 97.0/15  energy 96.7/15  maxlogit 96.3/17  maha 97.1/15  rmaha 96.2/17  umsum 86.8/53  knn 95.9/19  ent 94.9/29
+openimage_o ou:0.7                 msp 92.8/35  heat_g 73.0/83  heat_m 76.4/75  work_g 85.4/56  work_m 94.1/23  ent 95.1/25  mi 86.6/35
+openimage_o opt:2.5                msp 92.2/37  heat_g 75.0/80  heat_m 76.9/75  work_g 89.8/44  work_m 96.1/17  ent 94.8/29  mi 85.8/37
+-- openimage_o 15869 images 34s
+textures   base                   msp 87.1/52  gen 91.4/37  vim 92.3/30  energy 92.7/32  maxlogit 92.3/34  maha 91.6/33  rmaha 90.8/34  umsum 95.8/19  knn 92.5/30  ent 89.9/48
+textures   ou:0.7                 msp 86.5/57  heat_g 91.9/37  heat_m 93.0/32  work_g 94.6/23  work_m 97.0/13  ent 89.0/54  mi 79.8/59
+textures   opt:2.5                msp 86.4/56  heat_g 93.4/30  heat_m 94.1/27  work_g 96.3/16  work_m 97.7/10  ent 89.2/53  mi 79.2/57
+-- textures 5160 images 12s
+imagenet_o base                   msp 83.8/57  gen 89.6/41  vim 93.2/30  energy 92.0/37  maxlogit 91.1/40  maha 92.5/30  rmaha 90.8/35  umsum 87.0/46  knn 91.4/33  ent 87.4/55
+imagenet_o ou:0.7                 msp 82.9/61  heat_g 78.6/68  heat_m 80.4/65  work_g 85.9/50  work_m 91.7/30  ent 86.5/58  mi 76.3/62
+imagenet_o opt:2.5                msp 82.9/61  heat_g 79.9/68  heat_m 80.6/66  work_g 88.9/41  work_m 93.3/27  ent 86.6/58  mi 75.6/60
+-- imagenet_o 2000 images 11s
+dtd        base                   msp 84.7/62  gen 88.9/54  vim 90.3/46  energy 90.6/46  maxlogit 90.1/48  maha 89.6/47  rmaha 88.9/50  umsum 95.8/19  knn 90.5/46  ent 87.3/60
+dtd        ou:0.7                 msp 84.0/67  heat_g 92.1/38  heat_m 93.1/32  work_g 94.6/23  work_m 96.7/14  ent 86.4/65  mi 77.8/68
+dtd        opt:2.5                msp 84.0/65  heat_g 93.6/29  heat_m 94.3/26  work_g 96.2/16  work_m 97.3/13  ent 86.7/62  mi 77.4/65
+-- dtd 2820 images 15s
+DONE

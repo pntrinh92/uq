@@ -1,0 +1,13 @@
+20:26 start rc_r6A_train (try 1)
+21:00 end rc_r6A_train rc=0
+21:00 start rc_r6A_fit (try 1)
+21:03 end rc_r6A_fit rc=0
+21:03 start rc_r6A_eval (try 1)
+21:19 end rc_r6A_eval rc=0
+21:19 start rc_r2A_train (try 1)
+21:53 end rc_r2A_train rc=0
+21:53 start rc_r2A_fit (try 1)
+21:56 end rc_r2A_fit rc=0
+21:56 start rc_r2A_eval (try 1)
+22:12 end rc_r2A_eval rc=0
+22:12 lane q36 done

@@ -1,0 +1,17 @@
+20:34 start vlm_q2b_run (try 1)
+20:35 end vlm_q2b_run rc=1
+20:35 start vlm_q2b_run (try 2)
+20:36 end vlm_q2b_run rc=1
+20:37 start vlm_q2b_run (try 3)
+20:38 end vlm_q2b_run rc=1
+20:39 start vlm_q2b_run (try 4)
+20:39 end vlm_q2b_run rc=1
+20:40 start vlm_q2b_run (try 5)
+20:41 end vlm_q2b_run rc=1
+20:42 start vlm_q2b_run (try 6)
+20:43 end vlm_q2b_run rc=1
+20:43 start vlm_q2b_run (try 7)
+20:44 end vlm_q2b_run rc=1
+20:45 start vlm_q2b_run (try 8)
+20:46 end vlm_q2b_run rc=1
+20:47 lane q33 q2b done

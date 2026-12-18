@@ -1,0 +1,13 @@
+14:33 start ood_vitl
+Terminated
+14:34 end ood_vitl rc=143
+14:34 start dac_vitl
+Terminated
+14:35 end dac_vitl rc=143
+14:35 start sw_augreg2
+Terminated
+14:35 end sw_augreg2 rc=143
+14:35 start sched_vitl
+Terminated
+14:36 end sched_vitl rc=143
+14:36 LANE 7 DONE

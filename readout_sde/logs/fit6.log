@@ -1,0 +1,18 @@
+train images 100234
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  10000 images 37s
+  20000 images 56s
+  30000 images 76s
+  40000 images 96s
+  50000 images 116s
+  60000 images 136s
+  70000 images 157s
+  80000 images 177s
+  90000 images 198s
+  100000 images 219s
+saved /ephemeral/trinhpn_uq/rsde/stats/vit_small_patch16_224.augreg_in21k_ft_in1k.pt
+saved /ephemeral/trinhpn_uq/rsde/stats/vit_large_patch16_224.augreg_in21k_ft_in1k.pt
+saved /ephemeral/trinhpn_uq/rsde/stats/deit3_base_patch16_224.fb_in22k_ft_in1k.pt
+saved /ephemeral/trinhpn_uq/rsde/stats/deit3_large_patch16_224.fb_in22k_ft_in1k.pt
+saved /ephemeral/trinhpn_uq/rsde/stats/vit_base_patch16_clip_224.openai_ft_in1k.pt
+saved /ephemeral/trinhpn_uq/rsde/stats/vit_base_patch16_224.augreg_in1k.pt

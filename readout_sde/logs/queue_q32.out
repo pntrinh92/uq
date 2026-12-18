@@ -1,0 +1,25 @@
+19:58 start fit_fix24 (try 1)
+19:59 end fit_fix24 rc=1
+20:00 start fit_fix24 (try 2)
+20:01 end fit_fix24 rc=1
+20:05 start fit_fix24 (try 3)
+20:06 end fit_fix24 rc=1
+20:07 start fit_fix24 (try 4)
+20:08 end fit_fix24 rc=1
+20:08 start fit_fix24 (try 5)
+20:14 end fit_fix24 rc=0
+20:14 start fx_r6_12 (try 1)
+20:17 end fx_r6_12 rc=0
+20:25 start fx_r2_12 (try 1)
+20:27 end fx_r2_12 rc=0
+20:27 start fx_r6_24 (try 1)
+20:34 end fx_r6_24 rc=0
+20:34 start fx_r2_24 (try 1)
+20:40 end fx_r2_24 rc=0
+20:40 start fx_net_24 (try 1)
+20:45 end fx_net_24 rc=0
+20:45 start fit_fix48 (try 1)
+20:50 end fit_fix48 rc=0
+20:50 start fx_r6_48 (try 1)
+21:12 end fx_r6_48 rc=0
+21:12 lane q32 done

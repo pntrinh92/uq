@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 6773.33it/s]
+Qwen/Qwen3-VL-2B-Instruct: 28 layers, width 2048, 16/8 heads
+  16 questions 4s accuracy 75.00%, own path = model on 100.00%, start state identical 0.0e+00
+  816 questions 87s accuracy 72.06%, own path = model on 99.75%, start state identical 0.0e+00
+  1616 questions 165s accuracy 70.48%, own path = model on 99.88%, start state identical 0.0e+00
+  2416 questions 241s accuracy 71.77%, own path = model on 99.92%, start state identical 0.0e+00
+  3216 questions 314s accuracy 71.77%, own path = model on 99.94%, start state identical 0.0e+00
+  4016 questions 372s accuracy 71.91%, own path = model on 99.95%, start state identical 0.0e+00
+  4816 questions 435s accuracy 72.09%, own path = model on 99.96%, start state identical 0.0e+00
+  5616 questions 505s accuracy 71.97%, own path = model on 99.96%, start state identical 0.0e+00
+  6416 questions 577s accuracy 71.70%, own path = model on 99.97%, start state identical 0.0e+00
+  7216 questions 650s accuracy 71.69%, own path = model on 99.97%, start state identical 0.0e+00
+  8016 questions 724s accuracy 71.71%, own path = model on 99.98%, start state identical 0.0e+00
+  8816 questions 814s accuracy 71.52%, own path = model on 99.98%, start state identical 0.0e+00
+  9616 questions 905s accuracy 71.44%, own path = model on 99.98%, start state identical 0.0e+00
+  10416 questions 986s accuracy 71.48%, own path = model on 99.98%, start state identical 0.0e+00
+  11216 questions 1058s accuracy 71.34%, own path = model on 99.98%, start state identical 0.0e+00
+saved /ephemeral/trinhpn_uq/rsde/vlm/laws_Qwen3-VL-2B-Instruct.pt 12000 training accuracy 71.23%

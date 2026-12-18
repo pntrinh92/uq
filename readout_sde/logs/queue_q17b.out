@@ -1,0 +1,4 @@
+18:04 start fl_init_48 (flow:e12i_init:48) on GPU 6
+Terminated
+18:06 end fl_init_48 rc=143
+18:06 stopped by us (GPU 6 had 501 MiB left); moved to GPU 5 after fl_r1ms_48

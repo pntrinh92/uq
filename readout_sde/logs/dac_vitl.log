@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:113: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  s.vim = (u, R, float(ml.mean() / (Z @ R).norm(dim=-1).mean())); del Z
+-- calB 5000 images 27s
+-- test 5000 images 27s
+-- v2 5000 images 24s
+-- sketch 5000 images 27s
+-- r 5000 images 27s
+-- a 7500 images 41s
+-- c 5000 images 24s
+
+dac_vitl: acc / NLL / ECE / AURC (calB fit; shift = V2, Sketch, R, A, C; every set subsampled to <= 5000)
+TS             test: 85.58/0.5006/2.24/31.7 v2: 76.00/0.9368/4.89/72.5 sketch: 52.28/2.3408/8.30/220.9 r: 64.46/1.8383/2.32/105.7 a: 55.47/1.9487/8.13/227.4 c: 71.68/1.2128/3.15/91.0
+DAC            test: 85.58/0.4993/1.51/32.6 v2: 76.00/0.9382/4.98/73.3 sketch: 52.28/2.3610/9.01/223.9 r: 64.46/1.8646/3.47/108.3 a: 55.47/1.9756/10.46/228.9 c: 71.68/1.2052/2.76/91.2
+OU0.5+TS       test: 85.66/0.5013/1.57/31.6 v2: 76.28/0.9220/4.57/69.7 sketch: 52.82/2.3278/9.72/214.5 r: 64.86/1.8171/3.14/103.7 a: 56.15/1.9330/9.16/218.2 c: 72.66/1.1606/2.41/82.8
+OU0.5+DAC      test: 85.66/0.5009/1.59/32.4 v2: 76.28/0.9252/4.74/70.7 sketch: 52.82/2.3234/8.14/217.7 r: 64.86/1.8364/3.17/106.8 a: 56.15/1.9573/10.48/221.7 c: 72.66/1.1637/2.41/83.9
+TS             test NLL 0.5006  mean shift NLL 1.6555  mean shift ECE 5.36  mean shift AURC 143.5
+DAC            test NLL 0.4993  mean shift NLL 1.6689  mean shift ECE 6.14  mean shift AURC 145.1
+OU0.5+TS       test NLL 0.5013  mean shift NLL 1.6321  mean shift ECE 5.80  mean shift AURC 137.8
+OU0.5+DAC      test NLL 0.5009  mean shift NLL 1.6412  mean shift ECE 5.79  mean shift AURC 140.2
+DONE

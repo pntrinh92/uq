@@ -1,0 +1,13 @@
+22:23 start arms_clipb_train (try 1)
+00:29 end arms_clipb_train rc=0
+00:29 start arms_clipb_fit (try 1)
+00:31 end arms_clipb_fit rc=0
+00:31 start ar_clipb_network (try 1)
+00:35 end ar_clipb_network rc=0
+00:35 start ar_clipb_D_dp (try 1)
+00:39 end ar_clipb_D_dp rc=0
+00:39 start ar_clipb_E_dp (try 1)
+00:43 end ar_clipb_E_dp rc=0
+00:43 start substep_clipb (try 1)
+00:45 end substep_clipb rc=0
+00:45 lane q37 clipb done

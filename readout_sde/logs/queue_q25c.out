@@ -1,0 +1,15 @@
+19:00 start cf_sdeA (try 1)
+19:00 end cf_sdeA rc=1
+19:09 start cf_sdeA (try 2)
+19:16 end cf_sdeA rc=0
+19:16 start cf_sdeC (try 1)
+19:22 end cf_sdeC rc=0
+19:22 start cf_sdeD (try 1)
+19:26 end cf_sdeD rc=0
+19:26 start cf_sdeB (try 1)
+19:31 end cf_sdeB rc=0
+19:31 start cf_sdeF (try 1)
+19:36 end cf_sdeF rc=0
+19:36 start cf_r1s1 (try 1)
+19:41 end cf_r1s1 rc=0
+19:41 lane q25 done (cf:sdeA_r1:12=cf_sdeA cf:sdeC_r1_nofm:12=cf_sdeC cf:sdeD_vit_nofm:12=cf_sdeD cf:sdeB_r1_dp:12=cf_sdeB cf:sdeF_r1_bma:12=cf_sdeF cf:r1_s1:12=cf_r1s1)

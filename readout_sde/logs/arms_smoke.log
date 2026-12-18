@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+training pool: 1281167 cached images
+smoke: vit_base_patch16_224.orig_in21k_ft_in1k, arms ['D_dp', 'E_dp', 'F_dp'], 85M parameters each, steps 60, lr 0.0001, batch 32 + 64, drop-path 0.1, Gamma <= 5.0, lam_kl 0.1, seed 1
+{'step': 0, 'sec': 4, 'D_dp': {'state': 0.4225, 'kl': 1.5044}, 'E_dp': {'fm': 0.3111, 'state': 0.4225, 'kl': 1.5044}, 'F_dp': {'bm': 0.0, 'state': 0.4225, 'kl': 1.5044}}
+Traceback (most recent call last):
+  File "/home/ai4life/trinhpn/uq/readout_sde/train_arms.py", line 109, in <module>
+    torch.cuda.set_per_process_memory_fraction(a.mem); torch.backends.cuda.matmul.allow_tf32 = True; assert a.nroll % a.micro == 0 and a.nfm % a.nblk == 0; train(a)
+                                                                                                                                                            ^^^^^^^^
+  File "/home/ai4life/trinhpn/uq/readout_sde/train_arms.py", line 81, in train
+    ((e + a.lam_kl * kl) / mb).backward(); st_ += e.detach() / mb; kl_ += kl.detach() / mb
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 132.00 MiB. GPU 0 has a total capacity of 79.18 GiB of which 3.70 GiB is free. Process 2563431 has 6.85 GiB memory in use. Process 147025 has 666.00 MiB memory in use. Process 881931 has 39.76 GiB memory in use. Process 3366312 has 4.48 GiB memory in use. Process 3387869 has 13.55 GiB memory in use. Process 3407387 has 1.28 GiB memory in use. Including non-PyTorch memory, this process has 8.82 GiB memory in use. Process 3409635 has 30.00 MiB memory in use. 7.92 GiB allowed; Of the allocated memory 7.36 GiB is allocated by PyTorch, and 449.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+rc=1

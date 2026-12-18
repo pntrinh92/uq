@@ -1,0 +1,48 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+deit_base_patch16_224.fb_in1k depth 12 dim 768 heads 12; stats 3s
+calB   base                     T 0.86 | acc 81.52 NLL 0.8328 ECE 6.24 AURC 57.7 | +TS NLL 0.7756 ECE 4.06
+calB   mcd:0.01:8               T 0.84 | acc 81.52 NLL 0.8324 ECE 7.79 AURC 55.2 | +TS NLL 0.7600 ECE 3.94
+calB   mcd:0.03:8               T 0.82 | acc 81.12 NLL 0.8648 ECE 10.22 AURC 53.7 | +TS NLL 0.7692 ECE 3.62
+calB   mcd:0.05:8               T 0.80 | acc 80.44 NLL 0.9172 ECE 12.34 AURC 55.8 | +TS NLL 0.8008 ECE 3.04
+-- calB 5000 images 48s
+test   base                     T 0.86 | acc 82.24 NLL 0.8097 ECE 6.56 AURC 57.3 | +TS NLL 0.7489 ECE 3.53
+test   mcd:0.01:8               T 0.84 | acc 82.22 NLL 0.8139 ECE 8.18 AURC 55.0 | +TS NLL 0.7385 ECE 3.47
+test   mcd:0.03:8               T 0.82 | acc 81.61 NLL 0.8504 ECE 10.48 AURC 55.9 | +TS NLL 0.7515 ECE 3.16
+test   mcd:0.05:8               T 0.80 | acc 80.93 NLL 0.9076 ECE 12.80 AURC 58.2 | +TS NLL 0.7874 ECE 2.67
+-- test 10000 images 83s
+v2     base                     T 0.86 | acc 71.43 NLL 1.3951 ECE 3.62 AURC 117.8 | +TS NLL 1.3856 ECE 8.69
+v2     mcd:0.01:8               T 0.84 | acc 71.10 NLL 1.3875 ECE 4.49 AURC 115.6 | +TS NLL 1.3676 ECE 8.72
+v2     mcd:0.03:8               T 0.82 | acc 70.03 NLL 1.4191 ECE 5.81 AURC 114.4 | +TS NLL 1.3802 ECE 8.56
+v2     mcd:0.05:8               T 0.80 | acc 69.01 NLL 1.4795 ECE 8.05 AURC 116.4 | +TS NLL 1.4220 ECE 7.85
+-- v2 10000 images 81s
+sketch base                     T 0.86 | acc 33.01 NLL 4.0685 ECE 14.57 AURC 428.5 | +TS NLL 4.3137 ECE 25.25
+sketch mcd:0.01:8               T 0.84 | acc 31.87 NLL 4.0927 ECE 12.17 AURC 434.0 | +TS NLL 4.3497 ECE 24.66
+sketch mcd:0.03:8               T 0.82 | acc 29.66 NLL 4.2352 ECE 10.64 AURC 460.3 | +TS NLL 4.5345 ECE 25.04
+sketch mcd:0.05:8               T 0.80 | acc 26.95 NLL 4.4023 ECE 9.94 AURC 492.3 | +TS NLL 4.7460 ECE 25.62
+-- sketch 10000 images 80s
+r      base                     T 0.86 | acc 45.21 NLL 2.8599 ECE 4.03 AURC 253.5 | +TS NLL 2.9160 ECE 9.35
+r      mcd:0.01:8               T 0.84 | acc 45.50 NLL 2.8149 ECE 2.98 AURC 248.7 | +TS NLL 2.8717 ECE 9.42
+r      mcd:0.03:8               T 0.82 | acc 45.40 NLL 2.7900 ECE 2.18 AURC 249.1 | +TS NLL 2.8525 ECE 10.19
+r      mcd:0.05:8               T 0.80 | acc 44.39 NLL 2.8182 ECE 2.56 AURC 258.6 | +TS NLL 2.8929 ECE 11.53
+-- r 10000 images 79s
+a      base                     T 0.86 | acc 27.36 NLL 3.5264 ECE 20.44 AURC 614.8 | +TS NLL 3.7149 ECE 27.99
+a      mcd:0.01:8               T 0.84 | acc 26.21 NLL 3.4927 ECE 20.23 AURC 634.3 | +TS NLL 3.7024 ECE 29.22
+a      mcd:0.03:8               T 0.82 | acc 23.20 NLL 3.5725 ECE 20.46 AURC 682.0 | +TS NLL 3.8272 ECE 31.54
+a      mcd:0.05:8               T 0.80 | acc 19.97 NLL 3.7293 ECE 21.25 AURC 740.6 | +TS NLL 4.0360 ECE 33.45
+-- a 7500 images 58s
+c      base                     T 0.86 | acc 61.79 NLL 1.9948 ECE 7.49 AURC 181.1 | +TS NLL 1.9405 ECE 5.35
+c      mcd:0.01:8               T 0.84 | acc 61.50 NLL 2.0075 ECE 9.68 AURC 176.2 | +TS NLL 1.9313 ECE 4.64
+c      mcd:0.03:8               T 0.82 | acc 59.01 NLL 2.1425 ECE 11.45 AURC 182.2 | +TS NLL 2.0442 ECE 4.20
+c      mcd:0.05:8               T 0.80 | acc 56.23 NLL 2.3161 ECE 12.61 AURC 195.6 | +TS NLL 2.2050 ECE 4.03
+-- c 15000 images 115s
+imagenet_o base                     AUROC entropy 65.5  MI nan
+imagenet_o mcd:0.01:8               AUROC entropy 67.3  MI nan
+imagenet_o mcd:0.03:8               AUROC entropy 67.5  MI nan
+imagenet_o mcd:0.05:8               AUROC entropy 67.6  MI nan
+-- imagenet_o 2000 images 15s
+dtd        base                     AUROC entropy 82.6  MI nan
+dtd        mcd:0.01:8               AUROC entropy 83.4  MI nan
+dtd        mcd:0.03:8               AUROC entropy 83.6  MI nan
+dtd        mcd:0.05:8               AUROC entropy 83.4  MI nan
+-- dtd 2820 images 21s
+DONE

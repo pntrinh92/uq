@@ -1,0 +1,3 @@
+16:40 waiting: GPU 6 free 7861 MiB < 9500
+16:42 waiting: GPU 6 free 7821 MiB < 9500
+16:42 lane stopped by hand: moved to GPU 5 as jobs/q16.sh

@@ -1,0 +1,5 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:02,  3.39it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 17.01it/s]Fetching 10 files: 100%|██████████| 10/10 [00:06<00:00,  1.11it/s]Fetching 10 files: 100%|██████████| 10/10 [00:06<00:00,  1.45it/s]
+Qwen/Qwen3-VL-2B-Instruct /ephemeral/trinhpn_uq/hf_cache/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:02,  4.09it/s]Fetching 12 files:  58%|█████▊    | 7/12 [00:00<00:00, 14.74it/s]Fetching 12 files:  92%|█████████▏| 11/12 [00:08<00:00,  1.04it/s]Fetching 12 files: 100%|██████████| 12/12 [00:08<00:00,  1.14it/s]Fetching 12 files: 100%|██████████| 12/12 [00:08<00:00,  1.34it/s]
+Qwen/Qwen3-VL-4B-Instruct /ephemeral/trinhpn_uq/hf_cache/models--Qwen--Qwen3-VL-4B-Instruct/snapshots/ebb281ec70b05090aa6165b016eac8ec08e71b17

@@ -1,0 +1,36 @@
+tokens (200468, 11, 768): train rows 180422, held-out rows 20046
+class mixture alone: held-out DSM ratio to the linear predictor (rows sigma, columns depth = block after which the kernel acts); mean over sigma .2-.8 and depths 0.9465
+sigma       1      2      3      4      5      6      7      8      9     10     11
+0.1    0.935  0.996  0.999  0.999  0.999  0.999  0.999  0.999  0.998  0.998  0.994
+0.2    0.842  0.983  0.998  0.997  0.997  0.996  0.995  0.994  0.993  0.991  0.978
+0.3    0.777  0.970  0.995  0.994  0.993  0.992  0.990  0.988  0.986  0.981  0.954
+0.4    0.741  0.957  0.992  0.991  0.988  0.986  0.984  0.980  0.976  0.969  0.927
+0.5    0.725  0.948  0.989  0.986  0.983  0.980  0.976  0.971  0.965  0.955  0.895
+0.6    0.729  0.943  0.985  0.981  0.977  0.973  0.968  0.961  0.953  0.939  0.864
+0.7    0.751  0.943  0.981  0.977  0.971  0.966  0.959  0.951  0.941  0.924  0.830
+0.8    0.796  0.951  0.980  0.975  0.968  0.961  0.953  0.943  0.931  0.909  0.800
+0.9    0.872  0.969  0.985  0.981  0.974  0.967  0.958  0.946  0.931  0.905  0.774
+denoiser 16.6M parameters, cfg {'D': 768, 'nk': 11, 'H': 1024, 'L': 3, 'E': 256, 'nf': 8}
+/home/ai4life/trinhpn/uq/readout_sde/rsde_score.py:293: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  run += float(loss) if t % 50 == 0 else 0.0
+  1000    28s lr 2.9e-04 train 0.9851 |grad| 0.35 | held-out ratio sigma .1-.9: 0.993 0.979 0.967 0.955 0.944 0.935 0.928 0.926 0.937 | mean(.2-.8) 0.9479
+  2000    52s lr 2.6e-04 train 0.9271 |grad| 0.26 | held-out ratio sigma .1-.9: 0.992 0.979 0.966 0.954 0.943 0.934 0.927 0.924 0.933 | mean(.2-.8) 0.9466
+  3000    77s lr 2.1e-04 train 0.9308 |grad| 0.13 | held-out ratio sigma .1-.9: 0.992 0.979 0.966 0.954 0.943 0.934 0.927 0.924 0.933 | mean(.2-.8) 0.9465
+  4000    99s lr 1.5e-04 train 0.9266 |grad| 0.11 | held-out ratio sigma .1-.9: 0.992 0.979 0.966 0.954 0.943 0.934 0.927 0.924 0.933 | mean(.2-.8) 0.9465
+  5000   122s lr 9.3e-05 train 0.9371 |grad| 0.08 | held-out ratio sigma .1-.9: 0.992 0.979 0.966 0.954 0.943 0.934 0.927 0.924 0.933 | mean(.2-.8) 0.9465
+  6000   145s lr 4.4e-05 train 0.9302 |grad| 0.05 | held-out ratio sigma .1-.9: 0.992 0.979 0.966 0.954 0.943 0.934 0.927 0.924 0.933 | mean(.2-.8) 0.9465
+  7000   172s lr 1.1e-05 train 0.9395 |grad| 0.06 | held-out ratio sigma .1-.9: 0.992 0.979 0.966 0.954 0.943 0.934 0.927 0.924 0.933 | mean(.2-.8) 0.9465
+  8000   200s lr 0.0e+00 train 0.9342 |grad| 0.06 | held-out ratio sigma .1-.9: 0.992 0.979 0.966 0.954 0.943 0.934 0.927 0.924 0.933 | mean(.2-.8) 0.9465
+best step 7000 (mix + network): held-out DSM ratio to the linear predictor (rows sigma, columns depth = block after which the kernel acts); mean over sigma .2-.8 and depths 0.9465
+sigma       1      2      3      4      5      6      7      8      9     10     11
+0.1    0.935  0.996  0.999  0.999  0.999  0.999  0.999  0.999  0.998  0.998  0.994
+0.2    0.842  0.983  0.998  0.997  0.997  0.996  0.995  0.994  0.993  0.991  0.978
+0.3    0.777  0.970  0.995  0.994  0.993  0.992  0.990  0.988  0.986  0.981  0.954
+0.4    0.741  0.957  0.992  0.991  0.988  0.986  0.984  0.980  0.976  0.969  0.927
+0.5    0.725  0.948  0.989  0.986  0.983  0.980  0.976  0.971  0.965  0.955  0.895
+0.6    0.729  0.943  0.985  0.981  0.977  0.973  0.968  0.961  0.953  0.939  0.864
+0.7    0.751  0.943  0.981  0.977  0.972  0.966  0.959  0.951  0.941  0.924  0.830
+0.8    0.796  0.951  0.980  0.975  0.968  0.961  0.953  0.943  0.931  0.909  0.800
+0.9    0.872  0.969  0.985  0.981  0.974  0.967  0.958  0.946  0.931  0.905  0.774
+saved /ephemeral/trinhpn_uq/rsde/score/vit_base_patch16_224.orig_in21k_ft_in1k.denmix.pt

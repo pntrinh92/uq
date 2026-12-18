@@ -1,0 +1,2 @@
+18:31 start exact m=1
+18:32 stopped by us: wrong image normalisation in exact_flow.py (attribute s.m overwritten); files removed, rerun as q21

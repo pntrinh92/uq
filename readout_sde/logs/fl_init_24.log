@@ -1,0 +1,40 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 1.02 | acc 71.32 NLL 1.2008 ECE 5.13 AURC 93.4 | +TS NLL 1.2004 ECE 4.67
+calB   Gam:2.45               T 0.92 | acc 70.92 NLL 1.2249 ECE 3.36 AURC 96.1 | +TS NLL 1.2158 ECE 4.94
+calB   Gam:3.70               T 0.89 | acc 70.78 NLL 1.2458 ECE 3.30 AURC 96.7 | +TS NLL 1.2234 ECE 4.75
+-- calB 5000 images 17s
+test   base                   T 1.02 | acc 71.54 NLL 1.1814 ECE 4.59 AURC 92.9 | +TS NLL 1.1816 ECE 4.24
+test   Gam:2.45               T 0.92 | acc 71.38 NLL 1.2050 ECE 3.13 AURC 93.8 | +TS NLL 1.1929 ECE 4.03
+test   Gam:3.70               T 0.89 | acc 71.14 NLL 1.2285 ECE 3.42 AURC 95.0 | +TS NLL 1.2018 ECE 3.73
+-- test 10000 images 28s
+v2     base                   T 1.02 | acc 57.90 NLL 1.9241 ECE 8.20 AURC 178.8 | +TS NLL 1.9200 ECE 7.56
+v2     Gam:2.45               T 0.92 | acc 57.87 NLL 1.9168 ECE 4.56 AURC 177.7 | +TS NLL 1.9228 ECE 7.08
+v2     Gam:3.70               T 0.89 | acc 57.85 NLL 1.9325 ECE 3.57 AURC 178.4 | +TS NLL 1.9317 ECE 6.97
+-- v2 10000 images 27s
+sketch base                   T 1.02 | acc 19.96 NLL 4.7365 ECE 13.47 AURC 581.5 | +TS NLL 4.7230 ECE 12.70
+sketch Gam:2.45               T 0.92 | acc 20.31 NLL 4.6729 ECE 9.28 AURC 575.0 | +TS NLL 4.7253 ECE 13.04
+sketch Gam:3.70               T 0.89 | acc 20.26 NLL 4.6677 ECE 7.13 AURC 574.9 | +TS NLL 4.7349 ECE 12.89
+-- sketch 10000 images 28s
+r      base                   T 1.02 | acc 37.13 NLL 3.2332 ECE 4.48 AURC 328.3 | +TS NLL 3.2284 ECE 3.96
+r      Gam:2.45               T 0.92 | acc 37.36 NLL 3.2081 ECE 1.57 AURC 324.5 | +TS NLL 3.2224 ECE 3.80
+r      Gam:3.70               T 0.89 | acc 37.20 NLL 3.2156 ECE 2.21 AURC 325.1 | +TS NLL 3.2303 ECE 3.63
+-- r 10000 images 27s
+a      base                   T 1.02 | acc 9.45 NLL 4.8987 ECE 29.78 AURC 860.0 | +TS NLL 4.8666 ECE 28.96
+a      Gam:2.45               T 0.92 | acc 9.47 NLL 4.7443 ECE 25.23 AURC 857.1 | +TS NLL 4.8840 ECE 29.22
+a      Gam:3.70               T 0.89 | acc 9.56 NLL 4.6980 ECE 22.69 AURC 857.0 | +TS NLL 4.9006 ECE 28.83
+-- a 7500 images 20s
+c      base                   T 1.02 | acc 37.07 NLL 3.4933 ECE 8.84 AURC 340.5 | +TS NLL 3.4843 ECE 8.08
+c      Gam:2.45               T 0.92 | acc 37.65 NLL 3.4505 ECE 4.23 AURC 332.5 | +TS NLL 3.4791 ECE 7.94
+c      Gam:3.70               T 0.89 | acc 37.55 NLL 3.4559 ECE 2.34 AURC 333.0 | +TS NLL 3.4860 ECE 7.77
+-- c 15000 images 44s
+imagenet_o base                   msp 76.0/72  gen 80.6/63  vim 89.5/47  energy 85.8/60  maxlogit 83.8/62  maha 89.6/45  rmaha 85.1/52  umsum 86.5/48  knn 87.5/48  ent 80.6/71
+imagenet_o Gam:2.45               msp 76.2/73  heat_g 81.3/62  heat_m 84.6/52  work_g 86.7/48  work_m 90.6/37  ent 80.7/71  mi 74.6/69
+imagenet_o Gam:3.70               msp 76.4/72  heat_g 80.8/64  heat_m 84.3/54  work_g 85.3/52  work_m 89.7/39  ent 80.8/70  mi 75.0/70
+-- imagenet_o 2000 images 6s
+dtd        base                   msp 81.2/68  gen 84.4/60  vim 87.4/50  energy 88.4/53  maxlogit 87.0/56  maha 86.5/52  rmaha 84.9/53  umsum 95.5/18  knn 87.9/52  ent 84.8/66
+dtd        Gam:2.45               msp 81.5/69  heat_g 92.7/33  heat_m 94.3/25  work_g 93.8/28  work_m 96.0/17  ent 84.9/68  mi 80.4/67
+dtd        Gam:3.70               msp 81.8/69  heat_g 92.1/36  heat_m 93.9/26  work_g 93.3/30  work_m 95.7/18  ent 85.0/68  mi 81.1/68
+-- dtd 2820 images 9s
+DONE

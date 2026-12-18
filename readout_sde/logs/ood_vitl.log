@@ -1,0 +1,31 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 0.99 | acc 85.50 NLL 0.4978 ECE 1.74 AURC 30.4 | +TS NLL 0.4978 ECE 1.97
+calB   ou:0.5                 T 0.87 | acc 85.60 NLL 0.5103 ECE 2.18 AURC 30.7 | +TS NLL 0.4961 ECE 1.63
+-- calB 5000 images 80s
+test   base                   T 0.99 | acc 85.79 NLL 0.4984 ECE 1.59 AURC 30.1 | +TS NLL 0.4982 ECE 1.63
+test   ou:0.5                 T 0.87 | acc 85.85 NLL 0.5141 ECE 2.77 AURC 30.7 | +TS NLL 0.4985 ECE 1.50
+-- test 10000 images 222s
+ninco      base                   msp 89.3/39  gen 93.0/27  vim 93.7/27  energy 92.4/30  maxlogit 92.5/31  maha 95.3/23  rmaha 95.0/23  umsum 79.4/57  knn 86.2/43  ent 91.8/36
+ninco      ou:0.5                 msp 90.0/40  heat_g 68.0/78  heat_m 74.9/67  work_g 72.9/70  work_m 86.9/42  ent 92.3/35  mi 91.8/37
+-- ninco 5879 images 124s
+ssb_hard   base                   msp 80.6/64  gen 84.9/58  vim 87.5/51  energy 83.6/63  maxlogit 83.7/63  maha 87.8/53  rmaha 85.7/59  umsum 71.6/72  knn 78.4/64  ent 82.9/63
+ssb_hard   ou:0.5                 msp 80.9/65  heat_g 57.2/89  heat_m 62.3/84  work_g 62.3/82  work_m 75.1/70  ent 83.6/63  mi 83.6/63
+-- ssb_hard 12250 images 259s
+inaturalist base                   msp 97.2/15  gen 98.5/5  vim 99.4/2  energy 98.9/4  maxlogit 98.8/5  maha 99.6/1  rmaha 99.4/2  umsum 83.2/41  knn 95.8/15  ent 98.4/6
+inaturalist ou:0.5                 msp 97.9/11  heat_g 73.0/61  heat_m 81.2/44  work_g 81.2/45  work_m 93.5/15  ent 98.9/4  mi 98.8/5
+-- inaturalist 10000 images 226s
+openimage_o base                   msp 93.6/29  gen 96.7/13  vim 98.0/10  energy 97.1/13  maxlogit 96.9/14  maha 98.2/9  rmaha 97.6/11  umsum 86.9/41  knn 94.2/20  ent 95.8/22
+openimage_o ou:0.5                 msp 94.4/28  heat_g 76.1/69  heat_m 82.2/53  work_g 81.3/58  work_m 92.2/25  ent 96.4/18  mi 96.4/19
+-- openimage_o 15869 images 325s
+textures   base                   msp 88.7/48  gen 92.8/34  vim 96.1/18  energy 94.0/31  maxlogit 93.6/32  maha 95.8/19  rmaha 93.6/27  umsum 97.7/10  knn 93.7/29  ent 91.3/45
+textures   ou:0.5                 msp 88.4/50  heat_g 94.7/24  heat_m 96.0/17  work_g 95.7/19  work_m 97.7/9  ent 90.8/46  mi 90.6/46
+-- textures 5160 images 100s
+imagenet_o base                   msp 86.4/51  gen 91.9/35  vim 93.9/28  energy 92.7/34  maxlogit 92.2/36  maha 94.2/26  rmaha 93.2/28  umsum 87.3/51  knn 91.3/36  ent 89.5/48
+imagenet_o ou:0.5                 msp 86.4/54  heat_g 82.4/63  heat_m 85.7/54  work_g 84.8/56  work_m 91.5/33  ent 89.5/50  mi 89.2/51
+-- imagenet_o 2000 images 36s
+dtd        base                   msp 86.0/62  gen 90.2/52  vim 94.2/36  energy 91.7/45  maxlogit 91.3/47  maha 93.6/44  rmaha 91.4/50  umsum 97.7/10  knn 91.7/52  ent 88.5/60
+dtd        ou:0.5                 msp 85.7/67  heat_g 94.9/23  heat_m 96.1/17  work_g 95.8/18  work_m 97.6/9  ent 87.9/64  mi 88.1/62
+-- dtd 2820 images 56s
+DONE

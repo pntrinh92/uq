@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5228.84it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/roberta-large-mnli
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  10048 pairs 26s, train acc so far 94.75
+  20032 pairs 41s, train acc so far 95.33
+  30016 pairs 55s, train acc so far 95.43
+  40000 pairs 71s, train acc so far 95.43
+  50048 pairs 88s, train acc so far 95.43
+  60032 pairs 106s, train acc so far 95.42
+  70016 pairs 124s, train acc so far 95.47
+  80000 pairs 142s, train acc so far 95.48
+  90048 pairs 164s, train acc so far 95.50
+  100000 pairs 203s, train acc so far 95.47
+saved /ephemeral/trinhpn_uq/rsde/stats/roberta_large_mnli.pt train acc 95.47

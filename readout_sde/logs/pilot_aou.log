@@ -1,0 +1,65 @@
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 1.07 | acc 81.44 NLL 0.7116 ECE 4.66 AURC 44.9 | +TS NLL 0.7073 ECE 3.36
+calB   ou:0.6                 T 1.00 | acc 81.64 NLL 0.6988 ECE 3.67 AURC 45.4 | +TS NLL 0.6988 ECE 3.61
+calB   aou:0.5                T 1.00 | acc 81.80 NLL 0.6965 ECE 3.87 AURC 45.0 | +TS NLL 0.6965 ECE 3.87
+calB   aou:0.4+kap:4          T 1.01 | acc 81.56 NLL 0.6957 ECE 3.76 AURC 45.3 | +TS NLL 0.6955 ECE 3.46
+calB   aou:0.3+kap:4          T 1.04 | acc 81.56 NLL 0.6955 ECE 3.79 AURC 45.0 | +TS NLL 0.6943 ECE 2.99
+calB   aou:0.3+kap:8          T 1.03 | acc 82.08 NLL 0.6949 ECE 3.88 AURC 44.7 | +TS NLL 0.6943 ECE 3.49
+calB   aou:0.5+kap:1          T 1.01 | acc 81.56 NLL 0.6964 ECE 3.72 AURC 45.1 | +TS NLL 0.6963 ECE 3.94
+test   base                   T 1.07 | acc 82.20 NLL 0.7084 ECE 3.59 AURC 43.0 | +TS NLL 0.7046 ECE 3.00
+test   ou:0.6                 T 1.00 | acc 81.96 NLL 0.6954 ECE 2.33 AURC 43.3 | +TS NLL 0.6953 ECE 2.34
+test   aou:0.5                T 1.00 | acc 81.88 NLL 0.6980 ECE 2.65 AURC 43.1 | +TS NLL 0.6980 ECE 2.65
+test   aou:0.4+kap:4          T 1.01 | acc 82.20 NLL 0.6963 ECE 2.88 AURC 42.9 | +TS NLL 0.6963 ECE 2.43
+test   aou:0.3+kap:4          T 1.04 | acc 81.88 NLL 0.6941 ECE 3.71 AURC 42.9 | +TS NLL 0.6934 ECE 2.45
+test   aou:0.3+kap:8          T 1.03 | acc 82.08 NLL 0.6936 ECE 2.43 AURC 42.8 | +TS NLL 0.6934 ECE 2.74
+test   aou:0.5+kap:1          T 1.01 | acc 82.36 NLL 0.6929 ECE 2.60 AURC 42.5 | +TS NLL 0.6930 ECE 2.74
+v2     base                   T 1.07 | acc 71.56 NLL 1.2516 ECE 7.16 AURC 95.7 | +TS NLL 1.2342 ECE 5.23
+v2     ou:0.6                 T 1.00 | acc 71.84 NLL 1.2007 ECE 4.73 AURC 92.3 | +TS NLL 1.2012 ECE 4.90
+v2     aou:0.5                T 1.00 | acc 71.84 NLL 1.1997 ECE 5.34 AURC 92.1 | +TS NLL 1.1997 ECE 5.33
+v2     aou:0.4+kap:4          T 1.01 | acc 71.80 NLL 1.2027 ECE 5.33 AURC 92.4 | +TS NLL 1.2003 ECE 5.05
+v2     aou:0.3+kap:4          T 1.04 | acc 72.00 NLL 1.2103 ECE 5.71 AURC 92.5 | +TS NLL 1.2030 ECE 5.25
+v2     aou:0.3+kap:8          T 1.03 | acc 72.16 NLL 1.2033 ECE 5.22 AURC 91.8 | +TS NLL 1.1986 ECE 4.82
+v2     aou:0.5+kap:1          T 1.01 | acc 71.72 NLL 1.1993 ECE 5.38 AURC 92.2 | +TS NLL 1.1977 ECE 5.20
+sketch base                   T 1.07 | acc 34.52 NLL 3.6105 ECE 17.21 AURC 395.9 | +TS NLL 3.5486 ECE 13.89
+sketch ou:0.6                 T 1.00 | acc 35.84 NLL 3.4800 ECE 13.47 AURC 380.6 | +TS NLL 3.4828 ECE 13.66
+sketch aou:0.5                T 1.00 | acc 35.72 NLL 3.4836 ECE 13.90 AURC 381.6 | +TS NLL 3.4835 ECE 13.89
+sketch aou:0.4+kap:4          T 1.01 | acc 35.28 NLL 3.4980 ECE 15.06 AURC 383.8 | +TS NLL 3.4861 ECE 14.36
+sketch aou:0.3+kap:4          T 1.04 | acc 35.60 NLL 3.5256 ECE 15.97 AURC 384.1 | +TS NLL 3.4925 ECE 14.18
+sketch aou:0.3+kap:8          T 1.03 | acc 35.60 NLL 3.5064 ECE 15.34 AURC 382.7 | +TS NLL 3.4837 ECE 14.05
+sketch aou:0.5+kap:1          T 1.01 | acc 35.68 NLL 3.4898 ECE 14.36 AURC 382.2 | +TS NLL 3.4815 ECE 13.86
+r      base                   T 1.07 | acc 45.92 NLL 2.7826 ECE 8.35 AURC 233.7 | +TS NLL 2.7502 ECE 5.79
+r      ou:0.6                 T 1.00 | acc 46.92 NLL 2.6958 ECE 5.81 AURC 224.4 | +TS NLL 2.6972 ECE 5.96
+r      aou:0.5                T 1.00 | acc 47.16 NLL 2.6983 ECE 5.93 AURC 223.1 | +TS NLL 2.6982 ECE 5.93
+r      aou:0.4+kap:4          T 1.01 | acc 47.08 NLL 2.7095 ECE 6.45 AURC 224.6 | +TS NLL 2.7035 ECE 5.91
+r      aou:0.3+kap:4          T 1.04 | acc 46.92 NLL 2.7260 ECE 7.39 AURC 226.4 | +TS NLL 2.7095 ECE 6.01
+r      aou:0.3+kap:8          T 1.03 | acc 47.44 NLL 2.7140 ECE 6.48 AURC 223.6 | +TS NLL 2.7027 ECE 5.49
+r      aou:0.5+kap:1          T 1.01 | acc 47.16 NLL 2.7033 ECE 6.22 AURC 223.9 | +TS NLL 2.6992 ECE 5.83
+a      base                   T 1.07 | acc 30.72 NLL 3.3266 ECE 21.59 AURC 531.8 | +TS NLL 3.2570 ECE 18.08
+a      ou:0.6                 T 1.00 | acc 31.76 NLL 3.2087 ECE 17.82 AURC 522.1 | +TS NLL 3.2118 ECE 18.04
+a      aou:0.5                T 1.00 | acc 32.08 NLL 3.2083 ECE 18.28 AURC 520.0 | +TS NLL 3.2082 ECE 18.24
+a      aou:0.4+kap:4          T 1.01 | acc 31.56 NLL 3.2221 ECE 18.90 AURC 523.8 | +TS NLL 3.2091 ECE 18.51
+a      aou:0.3+kap:4          T 1.04 | acc 31.44 NLL 3.2393 ECE 20.27 AURC 523.1 | +TS NLL 3.2043 ECE 18.41
+a      aou:0.3+kap:8          T 1.03 | acc 31.48 NLL 3.2232 ECE 19.86 AURC 522.6 | +TS NLL 3.1989 ECE 18.65
+a      aou:0.5+kap:1          T 1.01 | acc 31.72 NLL 3.2171 ECE 18.48 AURC 522.4 | +TS NLL 3.2081 ECE 18.12
+c      base                   T 1.07 | acc 58.76 NLL 1.9497 ECE 8.42 AURC 155.4 | +TS NLL 1.9308 ECE 6.13
+c      ou:0.6                 T 1.00 | acc 60.60 NLL 1.8563 ECE 5.12 AURC 144.2 | +TS NLL 1.8570 ECE 5.26
+c      aou:0.5                T 1.00 | acc 60.68 NLL 1.8598 ECE 5.14 AURC 143.0 | +TS NLL 1.8598 ECE 5.13
+c      aou:0.4+kap:4          T 1.01 | acc 60.56 NLL 1.8610 ECE 5.89 AURC 143.5 | +TS NLL 1.8581 ECE 5.53
+c      aou:0.3+kap:4          T 1.04 | acc 60.24 NLL 1.8745 ECE 6.84 AURC 144.8 | +TS NLL 1.8656 ECE 5.63
+c      aou:0.3+kap:8          T 1.03 | acc 60.76 NLL 1.8634 ECE 6.11 AURC 143.1 | +TS NLL 1.8576 ECE 5.28
+c      aou:0.5+kap:1          T 1.01 | acc 60.64 NLL 1.8617 ECE 5.78 AURC 143.8 | +TS NLL 1.8597 ECE 5.43
+imagenet_o base                   msp 83.8/58  energy 92.1/37  maxlogit 91.2/39  maha 92.6/30  rmaha 90.8/34  umsum 87.2/47  knn 91.3/33  ent 87.4/55
+imagenet_o ou:0.6                 msp 82.8/61  heat_g 79.0/69  heat_m 81.3/63  ent 86.6/58  mi 76.4/61
+imagenet_o aou:0.5                msp 82.9/61  heat_g 78.2/71  heat_m 79.9/65  ent 86.6/58  mi 76.6/61
+imagenet_o aou:0.4+kap:4          msp 82.9/60  heat_g 78.1/71  heat_m 79.8/66  ent 86.7/57  mi 77.0/60
+imagenet_o aou:0.3+kap:4          msp 83.1/59  heat_g 78.9/68  heat_m 80.9/63  ent 86.9/57  mi 77.6/60
+imagenet_o aou:0.3+kap:8          msp 83.0/61  heat_g 77.9/70  heat_m 79.7/65  ent 86.8/58  mi 77.4/60
+imagenet_o aou:0.5+kap:1          msp 82.9/61  heat_g 78.8/71  heat_m 80.9/64  ent 86.7/58  mi 76.7/61
+dtd        base                   msp 84.7/62  energy 90.6/47  maxlogit 90.1/49  maha 89.7/47  rmaha 88.8/49  umsum 96.0/18  knn 90.4/46  ent 87.3/60
+dtd        ou:0.6                 msp 83.8/65  heat_g 92.8/34  heat_m 94.0/28  ent 86.4/64  mi 77.7/67
+dtd        aou:0.5                msp 84.0/66  heat_g 91.5/39  heat_m 92.5/34  ent 86.5/65  mi 78.3/67
+dtd        aou:0.4+kap:4          msp 84.0/66  heat_g 91.4/40  heat_m 92.3/34  ent 86.6/64  mi 78.7/66
+dtd        aou:0.3+kap:4          msp 84.1/65  heat_g 92.3/36  heat_m 93.3/30  ent 86.7/62  mi 79.3/65
+dtd        aou:0.3+kap:8          msp 84.0/65  heat_g 91.4/41  heat_m 92.3/35  ent 86.7/63  mi 79.2/66
+dtd        aou:0.5+kap:1          msp 83.9/65  heat_g 92.2/37  heat_m 93.3/30  ent 86.5/64  mi 78.2/66
+DONE

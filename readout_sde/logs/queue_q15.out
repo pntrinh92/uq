@@ -1,0 +1,51 @@
+16:44 start mcdcal_orig
+16:55 end mcdcal_orig rc=0
+16:55 orig: calB-best mcd:0.05:8
+16:55 start mcda_orig
+17:08 end mcda_orig rc=0
+17:08 start mcdcal_deit
+17:16 end mcdcal_deit rc=0
+17:16 deit: calB-best mcd:0.01:8
+17:16 start mcda_deit
+17:21 end mcda_deit rc=0
+17:21 start mcdcal_augreg
+17:29 end mcdcal_augreg rc=0
+17:29 augreg: calB-best mcd:0.01:8
+17:29 start mcda_augreg
+17:32 end mcda_augreg rc=0
+17:32 start mcdcal_augreg2
+17:39 end mcdcal_augreg2 rc=0
+17:39 augreg2: calB-best mcd:0.01:8
+17:39 start mcda_augreg2
+17:49 end mcda_augreg2 rc=0
+17:49 start mcdcal_augreg_in1k
+17:52 end mcdcal_augreg_in1k rc=0
+17:52 augreg_in1k: calB-best mcd:0.03:8
+17:52 start mcda_augreg_in1k
+18:04 end mcda_augreg_in1k rc=0
+18:04 start mcdcal_clipb
+18:10 end mcdcal_clipb rc=0
+18:10 clipb: calB-best mcd:0.01:8
+18:10 start mcda_clipb
+18:13 end mcda_clipb rc=0
+18:13 start mcdcal_deit3b
+18:15 end mcdcal_deit3b rc=0
+18:15 deit3b: calB-best mcd:0.01:8
+18:15 start mcda_deit3b
+18:18 end mcda_deit3b rc=0
+18:18 start mcdcal_vits
+18:19 end mcdcal_vits rc=0
+18:19 vits: calB-best mcd:0.01:8
+18:19 start mcda_vits
+18:21 end mcda_vits rc=0
+18:21 start mcdcal_vitl
+18:24 end mcdcal_vitl rc=0
+18:24 vitl: calB-best mcd:0.01:8
+18:24 start mcda_vitl
+18:31 end mcda_vitl rc=0
+18:31 start mcdcal_deit3l
+18:34 end mcdcal_deit3l rc=0
+18:34 deit3l: calB-best mcd:0.03:8
+18:34 start mcda_deit3l
+18:41 end mcda_deit3l rc=0
+18:41 lane done

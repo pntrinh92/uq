@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ai4life/trinhpn/uq/readout_sde/rsde2.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  def imgs(s, u8): return (torch.as_tensor(u8).to(dev, non_blocking=True).float() / 255 - s.m) / s.sd
+calB   base                   T 1.09 | acc 70.28 NLL 1.2469 ECE 6.66 AURC 95.6 | +TS NLL 1.2371 ECE 4.39
+calB   Gam:2.45               T 1.03 | acc 70.84 NLL 1.2127 ECE 4.45 AURC 92.1 | +TS NLL 1.2115 ECE 3.47
+calB   Gam:3.70               T 1.00 | acc 71.16 NLL 1.2163 ECE 3.85 AURC 92.6 | +TS NLL 1.2163 ECE 3.93
+calB   opt:2.45               T 1.08 | acc 71.16 NLL 1.2156 ECE 5.92 AURC 91.4 | +TS NLL 1.2079 ECE 4.22
+calB   opt:3.70               T 1.07 | acc 71.32 NLL 1.2159 ECE 5.90 AURC 90.9 | +TS NLL 1.2099 ECE 4.06
+calB   opt:5                  T 1.02 | acc 71.40 NLL 1.2187 ECE 4.25 AURC 91.6 | +TS NLL 1.2179 ECE 4.17
+-- calB 2500 images 23s
+test   base                   T 1.09 | acc 71.08 NLL 1.2334 ECE 6.34 AURC 93.9 | +TS NLL 1.2273 ECE 3.93
+test   Gam:2.45               T 1.03 | acc 71.56 NLL 1.1956 ECE 4.10 AURC 88.5 | +TS NLL 1.1959 ECE 3.23
+test   Gam:3.70               T 1.00 | acc 71.52 NLL 1.2052 ECE 3.21 AURC 89.2 | +TS NLL 1.2051 ECE 3.36
+test   opt:2.45               T 1.08 | acc 71.76 NLL 1.1987 ECE 4.93 AURC 88.3 | +TS NLL 1.1945 ECE 3.82
+test   opt:3.70               T 1.07 | acc 71.76 NLL 1.2012 ECE 4.94 AURC 88.0 | +TS NLL 1.1980 ECE 3.34
+test   opt:5                  T 1.02 | acc 71.60 NLL 1.1994 ECE 3.57 AURC 88.2 | +TS NLL 1.1998 ECE 3.16
+-- test 2500 images 22s
+v2     base                   T 1.09 | acc 58.44 NLL 1.9211 ECE 10.42 AURC 170.8 | +TS NLL 1.8925 ECE 7.57
+v2     Gam:2.45               T 1.03 | acc 58.92 NLL 1.8476 ECE 7.58 AURC 163.1 | +TS NLL 1.8416 ECE 6.37
+v2     Gam:3.70               T 1.00 | acc 59.16 NLL 1.8451 ECE 6.23 AURC 162.0 | +TS NLL 1.8453 ECE 6.22
+v2     opt:2.45               T 1.08 | acc 59.04 NLL 1.8618 ECE 9.68 AURC 163.3 | +TS NLL 1.8394 ECE 6.58
+v2     opt:3.70               T 1.07 | acc 58.92 NLL 1.8600 ECE 9.42 AURC 163.4 | +TS NLL 1.8416 ECE 6.54
+v2     opt:5                  T 1.02 | acc 58.92 NLL 1.8507 ECE 7.24 AURC 162.5 | +TS NLL 1.8461 ECE 6.20
+-- v2 2500 images 22s

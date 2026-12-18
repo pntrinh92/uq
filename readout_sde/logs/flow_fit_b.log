@@ -1,0 +1,40 @@
+train images 100234
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/home/ai4life/trinhpn/uq/readout_sde/rsde_flow.py", line 115, in <module>
+    if sys.argv[1] == "fit": FlowReadout.keep_kv = False; rsde2.fit(sys.argv[2:]); sys.exit()
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ai4life/trinhpn/uq/readout_sde/rsde2.py", line 211, in fit
+    _, _, st, z, lg = R.env(R.imgs(xb)); allc = torch.cat([st, z[:, None]], 1).double()
+                      ^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ai4life/trinhpn/uq/readout_sde/rsde_flow.py", line 71, in env
+    x = s.step(blk, x, o); st.append(x[:, 0].float())
+        ^^^^^^^^^^^^^^^^^
+  File "/home/ai4life/trinhpn/uq/readout_sde/rsde_flow.py", line 61, in step
+    return x + s.h * (a + blk.ls2(blk.mlp(blk.norm2(x + a))))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/timm/layers/mlp.py", line 49, in forward
+    x = self.act(x)
+        ^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/nvidia/conda_envs/dailam/lib/python3.11/site-packages/torch/nn/modules/activation.py", line 816, in forward
+    return F.gelu(input, approximate=self.approximate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 232.00 MiB. GPU 0 has a total capacity of 79.18 GiB of which 58.69 MiB is free. Process 2563431 has 6.85 GiB memory in use. Process 3438644 has 9.29 GiB memory in use. Process 147025 has 666.00 MiB memory in use. Process 881931 has 39.76 GiB memory in use. Process 3108415 has 6.33 GiB memory in use. Process 3108887 has 7.82 GiB memory in use. Including non-PyTorch memory, this process has 6.67 GiB memory in use. Process 3304407 has 1.69 GiB memory in use. Of the allocated memory 5.47 GiB is allocated by PyTorch, and 544.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

@@ -1,0 +1,17 @@
+18:53 start rc_A_train (try 1)
+19:22 end rc_A_train rc=0
+19:22 start rc_A_fit (try 1)
+19:22 end rc_A_fit rc=1
+19:23 start rc_A_fit (try 2)
+19:24 end rc_A_fit rc=1
+19:26 start rc_A_fit (try 3)
+19:27 end rc_A_fit rc=1
+19:27 start rc_A_fit (try 4)
+19:28 end rc_A_fit rc=1
+19:31 start rc_A_fit (try 5)
+19:33 end rc_A_fit rc=0
+19:36 start rc_A_eval (try 1)
+19:37 end rc_A_eval rc=1
+19:41 start rc_A_eval (try 2)
+19:58 end rc_A_eval rc=0
+19:58 lane q26 A done

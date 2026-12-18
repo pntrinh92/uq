@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+-- calB 5000 images 135s | B_ce 82.30/0.6629  D_ce 82.04/0.6661  En_ce 82.24/0.6663  teacher 81.94/0.6805
+-- test 5000 images 124s | B_ce 82.54/0.6464  D_ce 82.28/0.6522  En_ce 82.12/0.6519  teacher 82.46/0.6639
+-- v2 5000 images 127s | B_ce 71.42/1.1464  D_ce 71.28/1.1465  En_ce 71.28/1.1508  teacher 71.48/1.1606
+-- sketch 5000 images 127s | B_ce 35.44/3.4751  D_ce 35.32/3.4970  En_ce 35.18/3.5072  teacher 35.28/3.4997
+-- r 5000 images 121s | B_ce 48.94/2.6317  D_ce 48.58/2.6621  En_ce 48.50/2.6698  teacher 48.40/2.6754
+-- a 7500 images 181s | B_ce 29.87/3.1887  D_ce 29.79/3.2142  En_ce 29.64/3.2139  teacher 30.05/3.2311
+-- c 5000 images 126s | B_ce 59.70/1.8167  D_ce 59.50/1.8286  En_ce 59.42/1.8462  teacher 59.96/1.8328
+RC_EVAL_DONE
