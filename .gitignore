@@ -6,3 +6,5 @@ director_repro/
 __pycache__/
 *.pyc
 .DS_Store
+*.bak
+*.bak.*

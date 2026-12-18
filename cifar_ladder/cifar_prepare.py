@@ -1,7 +1,8 @@
 """CIFAR ladder, DIRECTOR setting: fine-tune ViT-B/16 on CIFAR and cache features for the ladder.
 
 Same checkpoint as the ImageNet ladder (timm vit_base_patch16_224.orig_in21k_ft_in1k, the
-weights of HF google/vit-base-patch16-224 used by DIRECTOR), new C-way head, 32 px images
+weights of HF google/vit-base-patch16-224; DIRECTOR's own CIFAR-10 ViT-B row uses HF
+aaraki/vit-base-patch16-224-in21k-finetuned-cifar10 instead), new C-way head, 32 px images
 upsampled to 224 (bicubic). Split: 45k fine-tune / 5k held out (calA 2.5k, calB 2.5k) from
 the official training set, official 10k test set.
 

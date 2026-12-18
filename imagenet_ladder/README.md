@@ -2,7 +2,7 @@
 
 This tests Thrust 1 and the proposed regeneration scaffold at foundation-model scale. The four rungs:
 
-1. **FM:** `vit_base_patch16_224.orig_in21k_ft_in1k` (timm; the same weights as HF `google/vit-base-patch16-224`, used by DIRECTOR).
+1. **FM:** `vit_base_patch16_224.orig_in21k_ft_in1k` (timm; the same weights as HF `google/vit-base-patch16-224`). DIRECTOR's own ImageNet run, in the authors' rebuttal, uses ViT-L (`google/vit-large-patch16-224`). Its CIFAR-10 ViT-B row uses `aaraki/vit-base-patch16-224-in21k-finetuned-cifar10`.
 2. **Compiled flow (Thrust 1 Task 1, Eq. 7):** one velocity field F_θ(x, t) is trained by amortized flow matching on linear interpolants between consecutive blocks. A rollout term matches the FM's block states and logits. Two variants:
    - `ode`: all 12 blocks compiled.
    - `ode8`: only blocks 9 to 12 compiled; blocks 1 to 8 run exactly. This mirrors DIRECTOR's large-scale protocol.
@@ -35,8 +35,10 @@ bash run_ladder.sh gpu 0 15000   # compile all 12 blocks, same chain
 
 **Shared GPUs:**
 - GPU stages retry automatically after an out-of-memory error.
-- Compile training resumes from `/ephemeral/trinhpn_uq/ckpt/<tag>_flownet_state.pt`.
-- `pick_gpu` keeps our own jobs on different cards.
+- Compile training resumes from `<ckpt>/<tag>_flownet_state.pt`. `<ckpt>` is `/ephemeral/trinhpn_uq/ckpt`, or `UQ_CKPT_DIR` if set; runs from 12-11 on use `/data/trinhpn/uq_ckpt/imagenet`. Do not rerun a finished tag. The state files of finished runs were deleted on 12-12 to free disk, so a rerun would restart from scratch and overwrite the trained weights.
+- `pick_gpu` (in `inl_common.py`) uses only the cards in `GPU_PREFER`, minus `GPU_EXCLUDE`. The defaults (`GPU_PREFER=2`, `GPU_EXCLUDE` = every other card) are the lab's registration of 2026-12-12.
+  - Several of our jobs may share a card. Memory claimed by our jobs that are still starting up is subtracted.
+  - `GPU_FALLBACK=1` lets it fall back to other cards, keeping our jobs on different cards.
 
 **Feature extraction (already done):** `extract_features.py`, `dropout_baseline.py`.
 
@@ -161,3 +163,65 @@ The FM's training features are never used to calibrate.
 - **Training:** both ladder fields continue for 60k steps on all 1,281,167 images.
 - **Snapshots:** at 15k, 30k and 45k steps. They are not comparable with the 318k-image arm: the cosine schedule runs over 60k steps, so the learning rate at step 15k is still 85% of its peak. `run_full_match15k.sh` trains a separate 15k-step arm on all images with its own schedule for that comparison.
 - **Data access:** the gated dataset needs a token with ImageNet access in `/ephemeral/trinhpn_uq/hf_token`. The tmux window `pnt:full` starts the download, then the whole chain, as soon as that file exists.
+
+## Later runs (27 November – 12 December 2026)
+
+### Longer last-4 training (`run_main_flow.sh`)
+
+Both arms continue `ode8_full120k` for 20k steps on all 1.28M training images, with 16 rollout images per step.
+
+| Arm (10k test) | Agreement with the FM | Top-1 |
+|---|---|---|
+| `ode8_main_ce` (+ 0.3 label CE on the rollout logits) | 84.10 | 78.19 |
+| `ode8_main_noce` (label-free control) | 84.57 | 78.23 |
+
+The labels add nothing. The `roll128` arm (128 rollout images per step) has no result file in the repo.
+
+### Train–test gap (`train_test_gap.py`)
+
+| Field | Agreement: test | Agreement: 2k training images | State error: test | State error: train |
+|---|---|---|---|---|
+| `ode8_main_noce` | 84.57 | 87.75 | 0.275 | 0.272 |
+| `ode_full` | 45.32 | 48.10 | 0.674 | 0.673 |
+
+The relative state error is the same on training and test images, so these fields underfit (capacity or optimization) rather than fail to generalize.
+
+### Known issue: rollout images in `compile_flow.py train()`
+
+The batch indices are sorted before they are split into flow-matching and rollout images. So the rollout images always come from the largest pool indices, i.e. the last cached shards, mostly `train3c`.
+- The split is shuffled only when `COMPILE_EXPERTS` is set (since 12-10).
+- Every earlier ImageNet compile (`ode8*`, `ode_full`, `ode8_main_*`) is affected.
+- `cifar_ladder/compile_director.py` draws a permutation per epoch and is not affected.
+
+### Time-routed experts and depth straightening (CoDeS)
+
+New switches in `compile_flow.py`:
+- **`COMPILE_EXPERTS=E`:** E experts, one ViT block with adaLN each, one per contiguous group of blocks. `COMPILE_EXPERT_INTERP=1` interpolates their weights in depth, so the field is continuous in t. E = 12 reproduces the ViT at initialization.
+- **Controls:**
+  - `COMPILE_NO_ADA=1`: no adaLN and zero new parameters; this is the CoDeS field.
+  - `COMPILE_NO_FM=1`: rollout only.
+  - `COMPILE_DROPPATH`.
+- **Multi-step rollouts:** `COMPILE_ROLL_MULTI=12,24[,48]` rolls out at several step counts.
+- **Others:** `COMPILE_SEED`, `COMPILE_SWEEP_STEPS`.
+
+Runners:
+- `run_experts_imagenet.sh <E>`: 30k steps.
+- `run_controls_imagenet.sh <tag>` and `run_controls_eval.sh`: CoDeS, the no-FM and the label-CE controls.
+- `run_*_1211.sh`: seeds, Euler sweeps and the multi-step fine-tunes for the 12-12 report.
+
+Where the results are:
+- `results/compile_final_ode_exp*.json`;
+- `../colaflow_pilots/results/experts_*.json` and `resolution_eval_*.json`;
+- every table in `../colaflow_pilots/results/experts_tables.md`;
+- the method, CoDeS results and controls in `../colaflow_pilots/DEPTH_STRAIGHTENING.md`.
+
+| ImageNet test, 1× FLOPs at 12 steps | Top-1 @12 | NLL @12 | ECE @12 | Top-1 @24 | @48 | @96 |
+|---|---|---|---|---|---|---|
+| FM (teacher) | 81.66 | 0.695 | 4.01 | | | |
+| 12 interpolated blocks (`ode_exp12i`) | 81.97 | 0.667 | 2.58 | 79.09 | 76.72 | 73.75 |
+| + 12/24-step fine-tune (`ode_exp12i_ms`) | 81.75 | 0.677 | 2.67 | 81.75 | 80.25 | 78.51 |
+| + 12/24/48-step fine-tune (`ode_exp12i_ms48`) | 81.75 | 0.680 | 2.84 | 81.76 | 81.35 | 80.33 |
+| 6 hard-routed experts (`ode_exp6`) | 77.64 | 0.861 | 3.84 | 75.80 | 72.72 | 69.98 |
+| 4 interpolated experts (`ode_exp4i`) | 73.35 | 1.048 | 2.84 | 66.82 | 52.44 | 40.20 |
+
+For comparison, the earlier single shared field over all 12 blocks (`ode_full`) reaches 43.15% top-1.

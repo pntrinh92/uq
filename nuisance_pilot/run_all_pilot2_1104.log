@@ -1,0 +1,147 @@
+done cola s0
+== raw_last: acc orig=80.1 space_toggle=79.6 double_space=76.9 newline=80.3 period_toggle=79.3 capitalize_toggle=80.0 upper=75.8 prefix=80.7 quotes=80.5
+  maha_z      | FARrs   4.7  86.1   6.3  15.1  77.1   4.0   7.8   4.0  10.0 | TPRrs  59.1  91.8  86.0 | AUROC  95.2  98.8  97.6
+  maha_multi  | FARrs   4.7  98.5   6.2  74.3  90.8   4.3  18.8   4.2  86.9 | TPRrs  42.0  92.8  99.9 | AUROC  92.5  98.9  99.2
+  msp         | FARrs   4.9   5.3   9.5   5.1   8.5   5.3  10.0   5.1   4.9 | TPRrs  10.4  25.4   0.0 | AUROC  69.7  84.7  62.3
+  energy      | FARrs   4.9   4.6   7.6   8.0   7.7   5.0   5.8   5.5   4.8 | TPRrs  14.7  40.3   0.0 | AUROC  76.5  87.3  39.9
+== raw_lastc: acc orig=80.1 space_toggle=79.6 double_space=76.9 newline=80.3 period_toggle=79.3 capitalize_toggle=80.0 upper=75.8 prefix=80.7 quotes=80.5
+  maha_z      | FARrs   4.8   4.8   2.6   4.8   4.8   3.5  22.8   3.0   5.0 | TPRrs  51.7  73.6   4.0 | AUROC  90.8  94.3  61.0
+  maha_multi  | FARrs   4.6   4.6   3.5   4.6   4.6   3.5  24.7   2.9   4.5 | TPRrs  55.7  77.3  25.0 | AUROC  93.2  95.9  85.6
+== raw_mean: acc orig=80.1 space_toggle=79.6 double_space=76.9 newline=80.3 period_toggle=79.3 capitalize_toggle=80.0 upper=75.8 prefix=80.7 quotes=80.5
+  maha_z      | FARrs   4.7   2.8   2.9   4.7   8.5   4.1  96.0   2.5   7.9 | TPRrs  64.4  44.9  34.5 | AUROC  91.2  86.7  86.8
+  maha_multi  | FARrs   4.6   2.6  68.8   5.4  12.5   6.7 100.0   4.8  18.7 | TPRrs  32.6  16.1  98.0 | AUROC  81.8  65.3  99.4
+== canon_last: acc orig=79.2 space_toggle=79.2 double_space=79.2 newline=79.2 period_toggle=79.2 capitalize_toggle=78.9 upper=74.2 prefix=79.4 quotes=80.5
+  maha_z      | FARrs   4.8   4.8   4.8   4.8   4.8   3.4  22.0   2.9   0.1 | TPRrs  52.0  64.0   4.2 | AUROC  91.3  90.2  63.2
+  maha_multi  | FARrs   4.7   4.7   4.7   4.7   4.7   3.5  24.1   3.0   0.3 | TPRrs  56.2  70.8  24.8 | AUROC  93.4  92.7  86.2
+  msp         | FARrs   4.9   4.9   4.9   4.9   4.9   4.9   8.9   4.4   3.0 | TPRrs   5.1  14.5   0.0 | AUROC  51.7  75.1  45.2
+  energy      | FARrs   5.0   5.0   5.0   5.0   5.0   4.9   1.3   5.6   2.5 | TPRrs  11.9  33.0   0.0 | AUROC  58.2  78.2  19.5
+== orbit_last: acc orig=80.1 space_toggle=79.6 double_space=76.9 newline=80.3 period_toggle=79.3 capitalize_toggle=80.0 upper=75.8 prefix=80.7 quotes=80.5
+  maha_z      | FARrs   4.9   4.9   4.9   4.9   4.9   3.8  21.8   3.5  42.3 | TPRrs  80.2  79.7  24.3 | AUROC  96.8  96.2  87.1
+  maha_multi  | FARrs   4.9   4.9   4.9   4.9   4.9   4.0  80.3   3.5 100.0 | TPRrs  66.5  80.7  68.4 | AUROC  94.3  96.0  95.6
+  msp         | FARrs   5.0   5.0   5.0   5.0   5.0   5.1  11.2   5.1   4.7 | TPRrs   7.5  11.9   0.0 | AUROC  64.5  80.6  62.4
+  energy      | FARrs   5.0   5.0   5.0   5.0   5.0   5.1   6.9   5.4   4.4 | TPRrs  10.5  16.0   0.0 | AUROC  73.4  81.9  41.4
+[cola s1] orbit8_upper                 n=  2269     1s
+[cola s1] orbit8_prefix                n=  2269     1s
+[cola s1] orbit8_quotes                n=  2269     1s
+done cola s1
+== raw_last: acc orig=80.0 space_toggle=79.5 double_space=78.0 newline=79.8 period_toggle=78.4 capitalize_toggle=79.3 upper=75.0 prefix=80.3 quotes=80.0
+  maha_z      | FARrs   4.8  92.9  24.5  65.3  79.8   3.9  35.5   4.7  19.1 | TPRrs  69.6  93.9  91.3 | AUROC  95.0  98.8  97.9
+  maha_multi  | FARrs   4.7  99.8  10.4  96.6  93.3   4.5  65.7   4.8  96.6 | TPRrs  49.0  94.4 100.0 | AUROC  93.7  99.0  99.2
+  msp         | FARrs   4.6   5.1   7.3   4.5   6.3   4.5   5.3   4.8   4.1 | TPRrs  10.4  11.3   0.2 | AUROC  74.2  77.7  59.4
+  energy      | FARrs   4.6   1.4   7.0   5.1   3.6   4.9   3.9   4.5   5.2 | TPRrs   8.3   8.6   0.5 | AUROC  73.9  71.3  70.1
+== raw_lastc: acc orig=80.0 space_toggle=79.5 double_space=78.0 newline=79.8 period_toggle=78.4 capitalize_toggle=79.3 upper=75.0 prefix=80.3 quotes=80.0
+  maha_z      | FARrs   4.8   4.8   3.5   4.8   4.8   3.2  21.5   3.0   4.2 | TPRrs  50.2  67.6   3.6 | AUROC  90.1  93.2  63.9
+  maha_multi  | FARrs   4.7   4.7   5.5   4.7   4.7   3.5  28.7   3.4   4.6 | TPRrs  56.9  76.4  37.0 | AUROC  92.8  95.5  88.6
+== raw_mean: acc orig=80.0 space_toggle=79.5 double_space=78.0 newline=79.8 period_toggle=78.4 capitalize_toggle=79.3 upper=75.0 prefix=80.3 quotes=80.0
+  maha_z      | FARrs   4.8   3.0   4.0   5.0   8.1   4.5  91.9   3.9   7.5 | TPRrs  47.1  31.3  51.9 | AUROC  85.2  81.0  91.7
+  maha_multi  | FARrs   4.7   2.9  89.0   5.8  13.5   8.2  99.3   6.2  19.9 | TPRrs  23.6  13.5  99.6 | AUROC  76.5  60.0  99.7
+== canon_last: acc orig=78.4 space_toggle=78.4 double_space=78.4 newline=78.4 period_toggle=78.4 capitalize_toggle=78.6 upper=74.4 prefix=79.1 quotes=80.0
+  maha_z      | FARrs   4.8   4.8   4.8   4.8   4.8   3.1  20.1   3.2   0.1 | TPRrs  51.1  59.5   3.2 | AUROC  90.6  90.4  64.7
+  maha_multi  | FARrs   4.7   4.7   4.7   4.7   4.7   3.5  27.4   3.4   0.5 | TPRrs  57.3  71.3  35.6 | AUROC  93.0  92.7  88.5
+  msp         | FARrs   4.7   4.7   4.7   4.7   4.7   4.9   4.6   4.4   2.9 | TPRrs   4.5   8.2   0.1 | AUROC  65.4  69.7  40.3
+  energy      | FARrs   4.9   4.9   4.9   4.9   4.9   5.9   4.1   4.5   6.3 | TPRrs   6.5   9.1   0.6 | AUROC  62.0  63.3  59.7
+== orbit_last: acc orig=80.0 space_toggle=79.5 double_space=78.0 newline=79.8 period_toggle=78.4 capitalize_toggle=79.3 upper=75.0 prefix=80.3 quotes=80.0
+  maha_z      | FARrs   4.8   4.8   4.8   4.8   4.8   2.9  49.1   4.3  40.2 | TPRrs  79.6  74.3  33.6 | AUROC  96.1  95.0  89.0
+  maha_multi  | FARrs   4.9   4.9   4.9   4.9   4.9   3.9  99.3   5.8 100.0 | TPRrs  74.4  83.7  92.8 | AUROC  95.7  96.9  98.4
+  msp         | FARrs   4.7   4.7   4.7   4.7   4.7   5.1   6.5   5.3   5.4 | TPRrs  12.2  10.5   0.1 | AUROC  75.6  76.0  54.2
+  energy      | FARrs   4.7   4.7   4.7   4.7   4.7   5.3   5.2   4.9   5.1 | TPRrs  13.5   8.0   0.1 | AUROC  74.0  70.8  64.5
+[cola s2] orbit8_upper                 n=  2269     1s
+[cola s2] orbit8_prefix                n=  2269     1s
+[cola s2] orbit8_quotes                n=  2269     1s
+done cola s2
+== raw_last: acc orig=80.0 space_toggle=79.6 double_space=78.0 newline=79.8 period_toggle=79.2 capitalize_toggle=80.5 upper=77.5 prefix=80.5 quotes=80.3
+  maha_z      | FARrs   4.6  76.4   8.6  43.1  58.2   3.8  21.1   3.8   5.9 | TPRrs  55.1  88.7  29.6 | AUROC  94.0  98.1  93.6
+  maha_multi  | FARrs   4.7  99.8  13.6  92.6  91.1   4.5  62.7   4.6  93.6 | TPRrs  49.7  94.5 100.0 | AUROC  94.1  99.1  99.3
+  msp         | FARrs   4.9   5.4   7.3   4.9   7.1   5.4   7.8   5.2   4.9 | TPRrs  15.5  20.8   0.2 | AUROC  77.4  80.8  72.2
+  energy      | FARrs   4.9   5.7   7.3   1.6   4.8   5.8   5.7   5.2   3.1 | TPRrs  12.8  11.1   0.7 | AUROC  74.1  72.6  74.0
+== raw_lastc: acc orig=80.0 space_toggle=79.6 double_space=78.0 newline=79.8 period_toggle=79.2 capitalize_toggle=80.5 upper=77.5 prefix=80.5 quotes=80.3
+  maha_z      | FARrs   4.7   4.7   1.2   4.7   4.7   3.2  22.5   2.2   4.0 | TPRrs  32.1  50.7   1.7 | AUROC  86.2  89.9  50.8
+  maha_multi  | FARrs   4.7   4.7   5.4   4.7   4.7   3.8  41.2   3.1   4.9 | TPRrs  51.4  72.7  28.1 | AUROC  92.3  95.2  84.9
+== raw_mean: acc orig=80.0 space_toggle=79.6 double_space=78.0 newline=79.8 period_toggle=79.2 capitalize_toggle=80.5 upper=77.5 prefix=80.5 quotes=80.3
+  maha_z      | FARrs   4.8   3.8   0.8   5.3   7.6   4.6  94.0   2.5   5.8 | TPRrs  43.4  30.3  40.3 | AUROC  84.7  79.8  87.6
+  maha_multi  | FARrs   4.6   3.1  79.1   5.5  11.6   7.0  99.5   5.0  18.4 | TPRrs  25.9  14.9  98.8 | AUROC  80.6  65.5  99.7
+== canon_last: acc orig=78.9 space_toggle=78.9 double_space=78.9 newline=78.9 period_toggle=78.9 capitalize_toggle=79.8 upper=76.8 prefix=79.8 quotes=80.3
+  maha_z      | FARrs   4.7   4.7   4.7   4.7   4.7   3.2  21.4   2.2   0.2 | TPRrs  32.2  43.2   1.6 | AUROC  86.8  87.0  51.8
+  maha_multi  | FARrs   4.8   4.8   4.8   4.8   4.8   3.7  40.0   3.1   0.6 | TPRrs  52.2  67.8  27.1 | AUROC  92.5  92.4  85.2
+  msp         | FARrs   4.9   4.9   4.9   4.9   4.9   5.2   8.3   4.9   3.1 | TPRrs  15.2  14.9   0.1 | AUROC  77.5  75.7  58.4
+  energy      | FARrs   5.0   5.0   5.0   5.0   5.0   5.7   3.2   5.4   3.1 | TPRrs   9.4  11.2   0.7 | AUROC  72.5  69.9  64.5
+== orbit_last: acc orig=80.0 space_toggle=79.6 double_space=78.0 newline=79.8 period_toggle=79.2 capitalize_toggle=80.5 upper=77.5 prefix=80.5 quotes=80.3
+  maha_z      | FARrs   4.9   4.9   4.9   4.9   4.9   3.4  36.0   3.7   2.8 | TPRrs  65.0  52.3   3.6 | AUROC  94.8  92.0  71.4
+  maha_multi  | FARrs   4.7   4.7   4.7   4.7   4.7   3.7  99.4   4.7 100.0 | TPRrs  75.9  84.9  79.9 | AUROC  96.1  97.2  97.0
+  msp         | FARrs   4.8   4.8   4.8   4.8   4.8   4.9  10.6   5.4   5.1 | TPRrs  14.3  11.4   0.1 | AUROC  76.9  75.9  63.2
+  energy      | FARrs   4.8   4.8   4.8   4.8   4.8   5.5   7.6   5.1   5.4 | TPRrs   8.2   4.6   0.3 | AUROC  71.0  68.1  72.2
+[cola s3] orbit8_upper                 n=  2269     1s
+[cola s3] orbit8_prefix                n=  2269     1s
+[cola s3] orbit8_quotes                n=  2269     1s
+done cola s3
+== raw_last: acc orig=79.5 space_toggle=79.7 double_space=77.2 newline=79.2 period_toggle=78.6 capitalize_toggle=79.6 upper=75.7 prefix=80.6 quotes=79.6
+  maha_z      | FARrs   4.7  93.7  23.1  80.6  85.2   4.4  19.6   4.9  25.5 | TPRrs  81.2  97.0  99.7 | AUROC  97.3  99.4  98.8
+  maha_multi  | FARrs   4.7  99.9   9.8  91.1  90.7   4.6  39.0   4.7  90.6 | TPRrs  51.1  94.6 100.0 | AUROC  93.3  99.1  99.5
+  msp         | FARrs   4.8   5.3   8.3   5.4   7.9   5.0   8.2   4.8   4.1 | TPRrs  11.8  20.2   0.1 | AUROC  71.2  79.6  73.7
+  energy      | FARrs   4.8   3.4   5.4   0.1  15.8   5.1   9.7   5.6   3.0 | TPRrs  29.7  58.1   0.0 | AUROC  85.2  89.7  53.0
+== raw_lastc: acc orig=79.5 space_toggle=79.7 double_space=77.2 newline=79.2 period_toggle=78.6 capitalize_toggle=79.6 upper=75.7 prefix=80.6 quotes=79.6
+  maha_z      | FARrs   4.7   4.7   5.9   4.7   4.7   3.6  21.0   3.7   4.5 | TPRrs  69.1  76.2   5.2 | AUROC  94.6  95.5  72.2
+  maha_multi  | FARrs   4.8   4.8   7.4   4.8   4.8   4.3  28.5   3.9   5.1 | TPRrs  73.1  82.1  41.6 | AUROC  95.8  96.8  89.4
+== raw_mean: acc orig=79.5 space_toggle=79.7 double_space=77.2 newline=79.2 period_toggle=78.6 capitalize_toggle=79.6 upper=75.7 prefix=80.6 quotes=79.6
+  maha_z      | FARrs   4.7   3.1   8.2   4.6   7.8   5.0  94.5   6.0   6.4 | TPRrs  75.5  56.1  61.8 | AUROC  94.7  90.4  94.5
+  maha_multi  | FARrs   4.7   2.6  88.1   5.5  11.6   7.8  99.9   6.4  18.6 | TPRrs  51.6  23.2  99.8 | AUROC  89.0  74.9  99.9
+== canon_last: acc orig=78.7 space_toggle=78.7 double_space=78.7 newline=78.7 period_toggle=78.7 capitalize_toggle=78.0 upper=74.8 prefix=79.3 quotes=79.6
+  maha_z      | FARrs   4.8   4.8   4.8   4.8   4.8   3.7  20.9   3.8   0.0 | TPRrs  70.6  68.6   5.5 | AUROC  95.0  93.0  73.7
+  maha_multi  | FARrs   4.9   4.9   4.9   4.9   4.9   4.2  27.5   3.9   0.1 | TPRrs  74.2  76.4  40.7 | AUROC  95.8  93.8  89.8
+  msp         | FARrs   4.8   4.8   4.8   4.8   4.8   5.2   8.0   5.6   2.3 | TPRrs   8.7  12.5   0.1 | AUROC  72.6  72.3  60.0
+  energy      | FARrs   4.7   4.7   4.7   4.7   4.7   4.3   5.5   5.6   0.0 | TPRrs  43.0  44.0   0.0 | AUROC  89.9  84.3  25.3
+== orbit_last: acc orig=79.5 space_toggle=79.7 double_space=77.2 newline=79.2 period_toggle=78.6 capitalize_toggle=79.6 upper=75.7 prefix=80.6 quotes=79.6
+  maha_z      | FARrs   4.9   4.9   4.9   4.9   4.9   4.0  50.8   4.7  82.3 | TPRrs  92.7  90.5  67.0 | AUROC  98.7  98.3  95.3
+  maha_multi  | FARrs   4.8   4.8   4.8   4.8   4.8   4.2  96.1   4.9 100.0 | TPRrs  75.5  87.9  87.5 | AUROC  95.2  97.3  97.6
+  msp         | FARrs   5.0   5.0   5.0   5.0   5.0   5.6  13.2   5.7   5.2 | TPRrs  12.7  11.0   0.1 | AUROC  71.5  74.7  62.4
+  energy      | FARrs   4.8   4.8   4.8   4.8   4.8   5.2  15.6   6.0   6.2 | TPRrs  26.5  15.8   0.0 | AUROC  86.5  80.9  28.0
+[cola s4] orbit8_upper                 n=  2269     1s
+[cola s4] orbit8_prefix                n=  2269     1s
+[cola s4] orbit8_quotes                n=  2269     1s
+done cola s4
+== raw_last: acc orig=78.9 space_toggle=78.8 double_space=74.4 newline=78.6 period_toggle=79.2 capitalize_toggle=78.7 upper=74.3 prefix=80.1 quotes=79.1
+  maha_z      | FARrs   4.6  75.6  12.9  66.4  72.2   3.8  56.4   3.8  14.6 | TPRrs  54.6  91.4  57.1 | AUROC  92.7  98.3  95.5
+  maha_multi  | FARrs   4.8  99.4   8.0  91.8  92.0   4.6  64.9   4.5  92.2 | TPRrs  41.6  93.5 100.0 | AUROC  91.6  98.9  99.0
+  msp         | FARrs   4.7   5.2  12.1   5.2   7.1   5.3   9.6   5.4   5.4 | TPRrs  13.4  21.9   0.0 | AUROC  75.4  81.7  61.5
+  energy      | FARrs   4.7   5.9  12.9   7.2   8.0   5.0  23.1   6.6   7.3 | TPRrs  30.2  55.6   0.0 | AUROC  88.0  90.6  29.7
+== raw_lastc: acc orig=78.9 space_toggle=78.8 double_space=74.4 newline=78.6 period_toggle=79.2 capitalize_toggle=78.7 upper=74.3 prefix=80.1 quotes=79.1
+  maha_z      | FARrs   4.9   4.9   0.5   4.9   4.9   2.1  49.8   2.8   3.4 | TPRrs  31.4  51.6   0.9 | AUROC  82.6  87.9  47.9
+  maha_multi  | FARrs   4.9   4.9   3.1   4.9   4.9   3.3  55.3   3.1   4.7 | TPRrs  46.8  67.8  23.6 | AUROC  89.5  93.1  85.6
+== raw_mean: acc orig=78.9 space_toggle=78.8 double_space=74.4 newline=78.6 period_toggle=79.2 capitalize_toggle=78.7 upper=74.3 prefix=80.1 quotes=79.1
+  maha_z      | FARrs   4.9   3.2   0.2   5.3   8.5   2.2  96.3   2.2   5.4 | TPRrs  37.3  27.9  31.5 | AUROC  79.0  75.8  82.8
+  maha_multi  | FARrs   4.7   2.4  62.0   5.9  13.2   6.0  99.9   4.4  16.2 | TPRrs  21.6  13.1  98.6 | AUROC  74.1  57.5  99.6
+== canon_last: acc orig=79.2 space_toggle=79.2 double_space=79.2 newline=79.2 period_toggle=79.2 capitalize_toggle=78.8 upper=74.4 prefix=79.8 quotes=79.1
+  maha_z      | FARrs   4.9   4.9   4.9   4.9   4.9   2.1  46.6   2.8   0.0 | TPRrs  33.3  46.4   0.8 | AUROC  84.1  84.7  47.7
+  maha_multi  | FARrs   4.9   4.9   4.9   4.9   4.9   3.3  51.1   3.1   0.2 | TPRrs  47.5  62.1  20.9 | AUROC  90.1  89.8  85.7
+  msp         | FARrs   4.8   4.8   4.8   4.8   4.8   5.5   9.2   4.6   3.3 | TPRrs   7.8  13.0   0.1 | AUROC  66.7  74.7  52.9
+  energy      | FARrs   4.8   4.8   4.8   4.8   4.8   4.2  52.9   5.7   4.5 | TPRrs  45.1  46.4   0.0 | AUROC  88.5  84.5  17.9
+== orbit_last: acc orig=78.9 space_toggle=78.8 double_space=74.4 newline=78.6 period_toggle=79.2 capitalize_toggle=78.7 upper=74.3 prefix=80.1 quotes=79.1
+  maha_z      | FARrs   4.7   4.7   4.7   4.7   4.7   2.7  74.5   2.7  28.4 | TPRrs  68.9  65.0  12.0 | AUROC  94.2  92.8  79.3
+  maha_multi  | FARrs   4.7   4.7   4.7   4.7   4.7   3.6  98.6   3.8 100.0 | TPRrs  61.9  78.7  89.2 | AUROC  93.4  96.0  98.0
+  msp         | FARrs   4.6   4.6   4.6   4.6   4.6   5.8  12.7   5.9   1.8 | TPRrs  15.0  13.8   0.0 | AUROC  73.7  78.5  53.7
+  energy      | FARrs   4.6   4.6   4.6   4.6   4.6   5.0  28.5   6.4   2.1 | TPRrs  36.1  27.2   0.0 | AUROC  89.6  82.8  20.5
+[sst2 s0] orbit8_upper                 n=  2257     2s
+[sst2 s0] orbit8_prefix                n=  2257     2s
+[sst2 s0] orbit8_quotes                n=  2257     2s
+done sst2 s0
+== raw_last: acc orig=92.0 space_toggle=91.9 double_space=91.5 newline=92.1 period_toggle=91.8 capitalize_toggle=92.0 upper=88.1 prefix=91.9 quotes=92.0
+  maha_z      | FARrs   4.6  88.9   4.5  84.4   6.5   4.6   9.2   4.3   4.3 | TPRrs  44.7  37.0  37.9 | AUROC  87.7  82.6  84.8
+  maha_multi  | FARrs   4.7 100.0  56.8 100.0  21.2   5.0  24.9   4.0  21.1 | TPRrs  61.2  83.4  88.4 | AUROC  93.4  97.5  98.2
+  msp         | FARrs   4.7   5.5   5.1   4.7   5.0   4.5   8.8   5.2   4.9 | TPRrs  20.2  18.7  16.4 | AUROC  85.2  84.2  87.3
+  energy      | FARrs   4.7   8.7   5.1   7.2   5.2   4.7   8.2   5.1   4.8 | TPRrs  20.5  17.4  11.1 | AUROC  84.4  80.3  81.5
+== raw_lastc: acc orig=92.0 space_toggle=91.9 double_space=91.5 newline=92.1 period_toggle=91.8 capitalize_toggle=92.0 upper=88.1 prefix=91.9 quotes=92.0
+  maha_z      | FARrs   4.6   4.6   2.2   4.6   4.6   4.7   5.8   4.2   4.3 | TPRrs  44.7  33.2  12.4 | AUROC  85.3  75.3  68.8
+  maha_multi  | FARrs   4.7   4.7   3.3   4.7   4.7   4.9   6.3   4.5   4.7 | TPRrs  45.9  34.6  13.6 | AUROC  87.9  81.4  75.6
+== raw_mean: acc orig=92.0 space_toggle=91.9 double_space=91.5 newline=92.1 period_toggle=91.8 capitalize_toggle=92.0 upper=88.1 prefix=91.9 quotes=92.0
+  maha_z      | FARrs   4.7   6.1   0.1   6.0   5.7   5.4  36.5   3.0   3.7 | TPRrs  50.3  24.2  50.6 | AUROC  87.6  73.2  90.8
+  maha_multi  | FARrs   4.6   7.8   6.6   7.6   6.6   5.4  60.7   4.3   4.0 | TPRrs  40.1  11.4  91.9 | AUROC  85.1  59.0  98.5
+== canon_last: acc orig=91.9 space_toggle=91.9 double_space=91.9 newline=91.9 period_toggle=91.9 capitalize_toggle=92.3 upper=88.0 prefix=91.9 quotes=92.0
+  maha_z      | FARrs   4.7   4.7   4.7   4.7   4.7   4.8   9.6   4.7   3.3 | TPRrs  44.0  26.8  29.3 | AUROC  86.8  74.2  77.6
+  maha_multi  | FARrs   4.5   4.5   4.5   4.5   4.5   4.8  28.5   4.0   4.8 | TPRrs  49.4  45.6  40.8 | AUROC  89.5  86.9  89.8
+  msp         | FARrs   4.7   4.7   4.7   4.7   4.7   4.9   8.5   5.2   4.5 | TPRrs  19.5  15.1  15.6 | AUROC  84.7  82.0  86.2
+  energy      | FARrs   4.6   4.6   4.6   4.6   4.6   4.6   7.5   5.0   4.2 | TPRrs  19.1  13.0   9.8 | AUROC  83.9  77.1  79.9
+== orbit_last: acc orig=92.0 space_toggle=91.9 double_space=91.5 newline=92.1 period_toggle=91.8 capitalize_toggle=92.0 upper=88.1 prefix=91.9 quotes=92.0
+  maha_z      | FARrs   4.6   4.6   4.6   4.6   4.6   4.8   9.9   4.6   3.5 | TPRrs  45.3  25.2  31.1 | AUROC  87.6  73.6  78.5
+  maha_multi  | FARrs   4.7   4.7   4.7   4.7   4.7   5.0  27.0   4.0   4.7 | TPRrs  55.5  46.2  54.3 | AUROC  91.3  88.8  93.4
+  msp         | FARrs   4.7   4.7   4.7   4.7   4.7   4.9   9.2   5.2   5.1 | TPRrs  20.8  12.8  17.3 | AUROC  85.1  81.6  86.9
+  energy      | FARrs   4.7   4.7   4.7   4.7   4.7   4.8   8.5   5.2   4.7 | TPRrs  21.8  12.4  11.8 | AUROC  84.5  76.7  80.4
